@@ -1,253 +1,386 @@
 "use client";
 
 import React, { useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import MagneticButton from "./MagneticButton";
+import Navbar from "./Navbar";
+import WhyChooseUs from "./WhyChooseUs";
+import HeroManufacturingConveyor from "./HeroManufacturingConveyor";
 import { Button } from "./ui/Button";
 import Link from "next/link";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
+const TICKER_CONTENT =
+  "/// HIGH-VOLUME OFFSET /// LARGE-FORMAT OFFSET /// FINE BINDERY /// PRE-PRESS ENGINEERING /// END-TO-END CTP TO BINDERY ";
+
 export default function HomeClient({ hero, services, machinery, products }: { hero: any, services: any, machinery: any, products: any }) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
-    // Hero Reveal
-    const tl = gsap.timeline();
-    
-    tl.fromTo(
-      ".hero-bg",
-      { clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0% 100%)" },
-      { clipPath: "polygon(0 0%, 100% 0%, 100% 100%, 0% 100%)", duration: 1.5, ease: "power4.out" }
-    ).fromTo(
-      ".hero-text",
-      { y: 50, opacity: 0 },
-      { y: 0, opacity: 1, duration: 1, stagger: 0.2, ease: "power4.out" },
-      "-=1"
-    );
-
-    // Scroll Reveals
-    const sections = gsap.utils.toArray(".bento-item");
-    sections.forEach((sec: any) => {
-      gsap.fromTo(
-        sec,
-        { opacity: 0, y: 50 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 1,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: sec,
-            start: "top 85%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-      
-      const content = sec.querySelectorAll(".bento-content");
-      if (content.length) {
-        gsap.fromTo(
-          content,
-          { opacity: 0, y: 30 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            stagger: 0.1,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: sec,
-              start: "top 80%",
-              toggleActions: "play none none reverse",
-            },
-          }
-        );
-      }
+    // Industrial SEO Ticker (Seamless Loop)
+    gsap.to(".seo-ticker-track", {
+      xPercent: -50,
+      repeat: -1,
+      ease: "none",
+      duration: 20,
     });
-
-    // Parallax on images
-    const images = gsap.utils.toArray(".parallax-img");
-    images.forEach((img: any) => {
-      gsap.to(img, {
-        yPercent: 15,
-        ease: "none",
-        scrollTrigger: {
-          trigger: img.parentElement,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-    });
-
   }, { scope: containerRef });
 
-  const ACCENT_COLORS = [
-    "hover:bg-[var(--color-print-cyan)] hover:border-[var(--color-print-cyan)]",
-    "hover:bg-[var(--color-print-magenta)] hover:border-[var(--color-print-magenta)]",
-    "hover:bg-[var(--color-print-yellow)] hover:border-[var(--color-print-yellow)] text-black"
-  ];
-
-  const BUTTON_HOVERS = [
-    "hover:bg-[var(--color-print-cyan)] hover:border-[var(--color-print-cyan)] hover:text-white",
-    "hover:bg-[var(--color-print-magenta)] hover:border-[var(--color-print-magenta)] hover:text-white",
-    "hover:bg-[var(--color-print-yellow)] hover:border-[var(--color-print-yellow)] hover:text-black",
+  const CORE_CAPABILITY_FALLBACKS = [
+    {
+      title: "OFFSET PRINTING",
+      badge: "O/P",
+      description: "High-volume, impeccable color fidelity. The industrial standard.",
+      image: "/Aurora Home Services/01 OFFSET PRINTING.webp",
+      accentColor: "#00B7EB",
+      href: "/services",
+    },
+    {
+      title: "COMMERCIAL & BULK PRINT",
+      badge: "C/P",
+      description: "High-volume calendars, brochures, periodicals, and promotional displays.",
+      image: "/Aurora Home Services/02 COMMERCIAL & BULK PRINT.webp",
+      accentColor: "#E30066",
+      href: "/services",
+    },
+    {
+      title: "FINE BINDING",
+      badge: "F/B",
+      description: "Smyth sewing, perfect binding, and foil stamping.",
+      image: "/Aurora Home Services/03 FINE BINDING.webp",
+      accentColor: "#FFD700",
+      href: "/services",
+    },
   ];
 
   return (
-    <div ref={containerRef} className="min-h-screen bg-white text-black p-2 md:p-6 lg:p-8">
+    <div ref={containerRef} className="min-h-screen bg-white text-black p-2 sm:p-4 md:p-6 lg:p-8 overflow-x-hidden">
       {/* Container - Rigid Bento Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-4 md:gap-6 lg:gap-8 max-w-[1800px] mx-auto">
         
         {/* HEADER */}
-        <header className="bento-item col-span-1 md:col-span-2 xl:col-span-12 border-2 border-black p-6 md:p-8 flex justify-between items-center rounded-none bg-white">
-          <h1 className="bento-content text-2xl md:text-5xl font-bold uppercase tracking-tighter">
-            Aurora Fine Arts
-          </h1>
-          <nav className="hidden lg:block bento-content">
-            <ul className="flex gap-8 text-xl font-bold uppercase tracking-wide">
-              <li className="hover:text-[var(--color-print-cyan)] transition-colors cursor-pointer">Services</li>
-              <li className="hover:text-[var(--color-print-magenta)] transition-colors cursor-pointer">Machinery</li>
-              <li className="hover:text-[var(--color-print-yellow)] transition-colors cursor-pointer">Contact</li>
-            </ul>
-          </nav>
-        </header>
+        <Navbar className="col-span-1 md:col-span-2 xl:col-span-12" />
 
         {/* HERO SECTION */}
-        <section className="col-span-1 md:col-span-2 xl:col-span-12 border-2 border-black p-6 md:p-16 min-h-[50vh] md:min-h-[70vh] flex flex-col justify-end rounded-none relative overflow-hidden group">
-          <div className="absolute inset-0 z-0 hero-bg overflow-hidden bg-neutral-100">
-             <img 
-              src={hero.backgroundMediaUrl} 
-              alt="Hero Background" 
-              className="parallax-img w-full h-[120%] object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 absolute -top-[10%]" 
-            />
-          </div>
-          <div className="relative z-10 max-w-4xl bg-white/90 p-6 md:p-10 border-2 border-black">
-            <h2 className="hero-text text-4xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter leading-none mb-4 md:mb-6">
+        <section className="col-span-1 md:col-span-2 xl:col-span-12 relative w-full overflow-hidden border-2 border-black bg-white shadow-[6px_6px_0px_0px_#000] p-6 sm:p-10 md:p-14 lg:p-16 min-h-[460px] sm:min-h-[520px] lg:min-h-[580px] flex flex-col justify-between [contain:content]">
+          {/* Auto-Transitioning Minimalist Background Illustration (z-0) */}
+          <HeroManufacturingConveyor />
+
+          {/* Foreground Hero Typography & CTAs (z-10) */}
+          <div className="relative z-10 max-w-4xl my-auto">
+            <div className="hero-text inline-block bg-black text-white font-mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] px-3 py-1.5 mb-6">
+              /// 100% IN-HOUSE PRINT MANUFACTURING
+            </div>
+            <h1 className="hero-text text-5xl sm:text-7xl md:text-8xl lg:text-[6.25rem] font-black uppercase tracking-tighter leading-[0.92] text-black mb-6">
               {hero.headline}
-            </h2>
-            <p className="hero-text text-lg md:text-2xl lg:text-3xl font-medium max-w-2xl mb-8">
-              {hero.subheadline}
+            </h1>
+            <p className="hero-text max-w-2xl text-base sm:text-lg md:text-xl text-neutral-800 font-medium leading-relaxed mb-8 sm:mb-10">
+              A 30-year legacy of industrial printing. We don&apos;t just offer services; we are the heavy-iron manufacturer behind them. From high-volume commercial offset to precision packaging, if it requires ink, paper, and scale, we engineer and produce it entirely in-house.
             </p>
-            <div className="hero-text">
-              <MagneticButton className="hover:bg-black hover:text-white">Get an Instant Quote</MagneticButton>
+            <div className="hero-text flex flex-wrap items-center gap-4">
+              <Link
+                href="/quote"
+                className="inline-flex items-center justify-center bg-black text-white border-2 border-black px-6 sm:px-8 py-3.5 sm:py-4 font-mono text-xs sm:text-sm font-bold uppercase tracking-wider shadow-[4px_4px_0px_0px_#00B7EB] hover:translate-x-[-1px] hover:translate-y-[-1px] transition-transform"
+              >
+                GET AN INSTANT QUOTE
+              </Link>
+              <Link
+                href="/about"
+                className="inline-flex items-center justify-center bg-white text-black border-2 border-black px-6 sm:px-8 py-3.5 sm:py-4 font-mono text-xs sm:text-sm font-bold uppercase tracking-wider shadow-[4px_4px_0px_0px_#000] hover:bg-neutral-100 transition-colors"
+              >
+                OUR STORY
+              </Link>
             </div>
           </div>
         </section>
 
-        {/* GLIMPSE SECTION (WHAT WE CREATE) */}
-        <section className="bento-item col-span-1 md:col-span-2 xl:col-span-12 border-2 border-black rounded-none flex flex-col xl:flex-row">
-          <div className="p-6 md:p-10 xl:w-1/3 xl:border-r-2 border-b-2 xl:border-b-0 border-black flex flex-col justify-center items-start">
-            <h2 className="bento-content text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-tighter mb-4 leading-none">
-              What We Create
+        {/* INDUSTRIAL SEO TICKER (THE BRIDGE) */}
+        <div
+          aria-label="Industrial Manufacturing Capabilities"
+          className="col-span-1 md:col-span-2 xl:col-span-12 w-full border-y-2 border-black bg-black text-white overflow-hidden py-3 lg:py-4 flex items-center"
+        >
+          <div className="seo-ticker-track flex w-max shrink-0 text-xl md:text-3xl font-black uppercase tracking-widest whitespace-nowrap">
+            <span className="shrink-0 whitespace-pre">{TICKER_CONTENT}</span>
+            <span className="shrink-0 whitespace-pre" aria-hidden="true">
+              {TICKER_CONTENT}
+            </span>
+          </div>
+        </div>
+
+        {/* GLIMPSE SECTION (OUR PRINTING SERVICES) */}
+        <section className="bento-item col-span-1 md:col-span-2 xl:col-span-12 border-2 border-black rounded-none grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 bg-black gap-[2px]">
+          <div className="bg-white p-6 md:p-10 flex flex-col justify-center items-start min-w-0">
+            <h2 className="bento-content text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-black uppercase tracking-tighter mb-4 leading-none break-words">
+              OUR PRINTING SERVICES
             </h2>
-            <p className="bento-content text-lg md:text-xl font-medium mb-8">
-              Our featured products, crafted with meticulous attention to detail and uncompromising quality.
+            <p className="bento-content text-base sm:text-lg md:text-xl font-medium mb-8">
+              Our core manufacturing capabilities, executed with meticulous precision and uncompromising industrial quality.
             </p>
-            <Link href="/products" className="bento-content">
-              <Button>Explore All Products</Button>
+            <Link href="/services" className="bento-content">
+              <Button>EXPLORE OUR SERVICES</Button>
             </Link>
           </div>
-          <div className="xl:w-2/3 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-            {products.slice(0, 3).map((product: any, idx: number) => (
-              <div key={product._id || idx} className={`p-6 border-b-2 md:border-b-0 md:border-r-2 border-black flex flex-col justify-end min-h-[300px] md:min-h-[400px] relative overflow-hidden group hover-cmyk ${idx === 2 ? 'md:border-r-0' : ''}`}>
-                <div className="absolute inset-0 z-0 overflow-hidden bg-neutral-100">
-                  <img src={product.imageUrl} alt={product.title} className="parallax-img w-full h-[120%] object-cover grayscale opacity-50 group-hover:grayscale-0 transition-all duration-500 absolute -top-[10%] cmyk-img" />
+          {products.slice(0, 3).map((product: any, idx: number) => {
+            const cmykOverlayColors = ["#00B7EB", "#E30066", "#FFD700"];
+            const overlayColor =
+              product.accentColor || cmykOverlayColors[idx % cmykOverlayColors.length];
+            const isMagenta = overlayColor === "#E30066";
+            const isYellow = overlayColor === "#FFD700";
+            const indexLabel = `0${idx + 1}`;
+            const badgeBgClass = isMagenta
+              ? "bg-[#E30066] text-white"
+              : isYellow
+                ? "bg-[#FFD700] text-black"
+                : "bg-[#00B7EB] text-black";
+            const labelHoverClasses = isMagenta
+              ? "group-hover:bg-[#E30066] group-hover:text-white"
+              : isYellow
+                ? "group-hover:bg-[#FFD700] group-hover:text-black"
+                : "group-hover:bg-[#00B7EB] group-hover:text-black";
+
+            return (
+              <div
+                key={product._id || idx}
+                className="bg-[#EDEDEA] p-4 sm:p-6 flex flex-col justify-end min-h-[280px] sm:min-h-[340px] lg:min-h-[420px] relative overflow-hidden [contain:content] group hover-cmyk min-w-0"
+              >
+                {/* Layer 1 (z-0): Product Photography */}
+                <div className="absolute inset-0 z-0 w-full h-full overflow-hidden bg-[#EDEDEA]">
+                  <div className="absolute inset-0 w-full h-full smooth-gpu-zoom">
+                    <Image
+                      src={product.imageUrl}
+                      alt={product.alt || product.title}
+                      fill
+                      priority={idx < 3}
+                      quality={82}
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover object-center smooth-gpu-filter"
+                    />
+                  </div>
                 </div>
-                <div className="relative z-10 bg-white border-2 border-black p-4 self-start">
-                  <h3 className="bento-content text-xl md:text-2xl font-bold uppercase">{product.title}</h3>
+
+                {/* Layer 2 (z-10): CMYK Color Hover Glaze Overlay */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-10 opacity-0 group-hover:opacity-25 group-hover:mix-blend-multiply transition-opacity duration-300 ease-out"
+                  style={{ backgroundColor: overlayColor }}
+                />
+
+                {/* Layer 3 (z-20): Floating Bottom-Left Brutalist Label Pill */}
+                <div
+                  className={`relative z-20 flex items-stretch text-xs sm:text-sm font-black uppercase tracking-tight border-2 border-black bg-white text-black self-start max-w-[calc(100%-1rem)] break-words transition-all duration-300 ${labelHoverClasses} group-hover:shadow-[4px_4px_0px_0px_#000] group-hover:translate-x-[-1px] group-hover:translate-y-[-1px]`}
+                >
+                  <div
+                    aria-hidden="true"
+                    className="w-1.5 shrink-0 border-r-2 border-black"
+                    style={{ backgroundColor: overlayColor }}
+                  />
+                  <div className="px-3 py-2 sm:px-4 sm:py-2.5 flex items-center gap-2.5 min-w-0">
+                    <span
+                      className={`shrink-0 border border-black px-1.5 py-0.5 text-[10px] font-mono font-bold leading-none ${badgeBgClass} group-hover:bg-black group-hover:text-white transition-colors duration-300`}
+                    >
+                      {indexLabel}
+                    </span>
+                    <h3 className="bento-content text-base sm:text-xl md:text-2xl font-bold uppercase leading-tight">
+                      {product.title}
+                    </h3>
+                  </div>
                 </div>
               </div>
-            ))}
-          </div>
+            );
+          })}
         </section>
 
-        {/* SERVICES LIST */}
-        {services.map((service: any, index: number) => {
-           const colorClass = ACCENT_COLORS[index % ACCENT_COLORS.length];
-           const btnHover = BUTTON_HOVERS[index % BUTTON_HOVERS.length];
-           return (
-            <div key={service._id || index} className={`bento-item col-span-1 md:col-span-1 xl:col-span-4 border-2 border-black p-6 md:p-10 rounded-none flex flex-col justify-between min-h-[350px] md:min-h-[450px] transition-colors duration-300 relative group overflow-hidden ${colorClass}`}>
-               <div className="absolute inset-0 z-0 opacity-0 group-hover:opacity-20 transition-opacity duration-300 overflow-hidden">
-                  {service.hoverImageUrl && (
-                    <img src={service.hoverImageUrl} alt={service.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                  )}
-               </div>
-               <div className="relative z-10 flex justify-between items-start mb-8 md:mb-16">
-                 <h3 className="bento-content text-2xl md:text-3xl lg:text-4xl font-bold uppercase w-2/3 leading-tight group-hover:text-white transition-colors duration-300">
-                   {service.title}
-                 </h3>
-                 <span className="bento-content text-lg md:text-xl font-bold border-2 border-current px-2 py-1 group-hover:text-white transition-colors duration-300">
-                   {service.icon || `0${index + 1}`}
-                 </span>
-               </div>
-               <div className="relative z-10">
-                 <p className="bento-content text-base md:text-lg lg:text-xl font-medium mb-6 group-hover:text-white transition-colors duration-300">
-                   {service.description}
-                 </p>
-                 <div className="bento-content">
-                   <MagneticButton className={`!border-black bg-white text-black ${btnHover}`}>
-                     View Specs
-                   </MagneticButton>
-                 </div>
-               </div>
-            </div>
-           );
-        })}
+        {/* CORE CAPABILITIES (3-CARD MACHINERY ACTION BENTO ROW) */}
+        <section
+          aria-label="Core Manufacturing Capabilities"
+          className="col-span-1 md:col-span-2 xl:col-span-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          {(services?.length ? services.slice(0, 3) : CORE_CAPABILITY_FALLBACKS).map(
+            (service: any, index: number) => {
+              const fallback =
+                CORE_CAPABILITY_FALLBACKS[index % CORE_CAPABILITY_FALLBACKS.length];
+              const card = {
+                _id: service._id || `capability-${index + 1}`,
+                title: service.title || fallback.title,
+                badge: service.badge || service.icon || fallback.badge,
+                description: service.description || fallback.description,
+                image: service.image || fallback.image,
+                accentColor: service.accentColor || fallback.accentColor,
+                href: service.href || fallback.href,
+              };
+
+              const isMagenta = card.accentColor === "#E30066";
+              const isYellow = card.accentColor === "#FFD700";
+              const accentHoverClasses = isMagenta
+                ? "group-hover:bg-[#E30066] group-hover:text-white"
+                : isYellow
+                  ? "group-hover:bg-[#FFD700] group-hover:text-black"
+                  : "group-hover:bg-[#00B7EB] group-hover:text-black";
+
+              const responsiveColSpan =
+                index === 2
+                  ? "md:col-span-2 lg:col-span-1"
+                  : "md:col-span-1 lg:col-span-1";
+
+              return (
+                <article
+                  key={card._id}
+                  className={`bento-item ${responsiveColSpan} group relative overflow-hidden [contain:content] border-2 border-black bg-[#EDEDEA] min-h-[380px] sm:min-h-[420px] lg:min-h-[460px] flex flex-col justify-between p-4 sm:p-6 rounded-none`}
+                >
+                  {/* Full-Bleed GPU-Accelerated Machinery Action Image */}
+                  <div className="absolute inset-0 z-0 overflow-hidden bg-[#EDEDEA]">
+                    <div className="relative w-full h-full smooth-gpu-zoom">
+                      <Image
+                        src={card.image}
+                        alt={card.title}
+                        fill
+                        decoding="async"
+                        quality={82}
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover object-center smooth-gpu-filter"
+                      />
+                    </div>
+                    {/* Subtle 25% CMYK Duotone Hover Glaze */}
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 opacity-0 group-hover:opacity-25 group-hover:mix-blend-multiply transition-opacity duration-300 ease-out pointer-events-none"
+                      style={{ backgroundColor: card.accentColor }}
+                    />
+                  </div>
+
+                  {/* Top Header Plate (z-10) */}
+                  <div className="relative z-10 border-2 border-black bg-white p-4 sm:p-5 shadow-[4px_4px_0px_0px_#000] transition-transform duration-300 group-hover:-translate-y-0.5 flex items-start justify-between gap-3">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-0 left-0 right-0 h-[4px]"
+                      style={{ backgroundColor: card.accentColor }}
+                    />
+                    <h3 className="bento-content text-lg sm:text-xl font-black uppercase tracking-tight leading-none">
+                      {card.title}
+                    </h3>
+                    <span
+                      className={`bento-content shrink-0 border-2 border-black bg-white text-black px-2 py-1 text-xs font-mono font-bold transition-colors duration-300 ${accentHoverClasses}`}
+                    >
+                      {card.badge}
+                    </span>
+                  </div>
+
+                  {/* Bottom Spec & CTA Plate (z-10) */}
+                  <div className="relative z-10 border-2 border-black bg-white p-4 sm:p-5 shadow-[4px_4px_0px_0px_#000] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <p className="bento-content text-xs sm:text-sm font-medium text-neutral-800 leading-snug max-w-xs">
+                      {card.description}
+                    </p>
+                    <Link
+                      href={card.href}
+                      className={`bento-content self-start sm:self-auto inline-block border-2 border-black bg-white text-black px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider whitespace-nowrap shadow-[3px_3px_0px_0px_#000] transition-all duration-300 group-hover:translate-x-[-1px] group-hover:translate-y-[-1px] group-hover:shadow-[5px_5px_0px_0px_#000] ${accentHoverClasses}`}
+                    >
+                      VIEW SPECS
+                    </Link>
+                  </div>
+                </article>
+              );
+            }
+          )}
+        </section>
+
+        {/* WHY CHOOSE US SECTION */}
+        <WhyChooseUs className="col-span-1 md:col-span-2 xl:col-span-12" />
 
         {/* MACHINERY SECTION */}
         <section className="bento-item col-span-1 md:col-span-2 xl:col-span-12 border-2 border-black rounded-none">
-          <div className="p-6 md:p-10 border-b-2 border-black flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-            <h2 className="bento-content text-3xl md:text-5xl lg:text-6xl font-black uppercase tracking-tighter">
-              Industrial Capacity
-            </h2>
-            <MagneticButton className="bento-content hover:bg-black hover:text-white shrink-0">
-              Explore Machinery
-            </MagneticButton>
+          <div className="p-6 md:p-10 border-b-2 border-black flex flex-col lg:flex-row lg:items-center justify-between gap-4 lg:gap-8">
+            <div className="flex flex-col md:flex-row md:items-center gap-3 md:gap-6 min-w-0 flex-1">
+              <h2 className="bento-content shrink-0 text-3xl md:text-5xl lg:text-6xl font-black uppercase tracking-tighter">
+                Industrial Capacity
+              </h2>
+              <p className="bento-content text-xs sm:text-sm font-mono text-neutral-700 leading-snug max-w-xl md:border-l-2 md:border-black md:pl-5">
+                1 No. Komori Lithrone GL-437 (37&quot; A1+) and 2 Nos. Komori Enthrone 429 4-colour presses—backed by 2 Nos. Thermostar T9 CTP, 3x 4-Hi web offset, and 2x 6-clamp Welbound lines.
+              </p>
+            </div>
+            <Link href="/machinery" className="bento-content shrink-0 self-start lg:self-auto">
+              <MagneticButton className="hover:bg-black hover:text-white">
+                Explore Machinery
+              </MagneticButton>
+            </Link>
           </div>
-          <div className="grid grid-cols-1 xl:grid-cols-2">
-            {machinery.map((mach: any, index: number) => (
-              <div key={mach._id || index} className={`p-6 md:p-10 flex flex-col justify-between min-h-[400px] md:min-h-[500px] relative overflow-hidden group ${index % 2 === 0 ? 'xl:border-r-2 xl:border-black border-b-2 xl:border-b-0 border-black' : ''}`}>
-                <div className="absolute inset-0 z-0 overflow-hidden">
-                  <img 
-                    src={mach.placeholderImageUrl} 
-                    alt={mach.pressName} 
-                    className="parallax-img w-full h-[120%] object-cover grayscale opacity-30 group-hover:opacity-100 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 absolute -top-[10%]" 
-                  />
+          <div className="grid grid-cols-1 lg:grid-cols-2">
+            {machinery.map((mach: any, index: number) => {
+              const machAccentColor = index % 2 === 0 ? "#00B7EB" : "#E30066";
+              const isMagenta = index % 2 !== 0;
+              const pillHoverClasses = isMagenta
+                ? "group-hover:bg-[#E30066] group-hover:text-white"
+                : "group-hover:bg-[#00B7EB] group-hover:text-black";
+              const boxShadowHover = isMagenta
+                ? "group-hover:shadow-[6px_6px_0px_0px_#E30066]"
+                : "group-hover:shadow-[6px_6px_0px_0px_#00B7EB]";
+
+              return (
+                <div
+                  key={mach._id || index}
+                  className={`p-4 sm:p-6 md:p-10 flex flex-col justify-between min-h-[320px] sm:min-h-[380px] lg:min-h-[440px] relative overflow-hidden [contain:content] group ${
+                    index % 2 === 0
+                      ? "lg:border-r-2 lg:border-black border-b-2 lg:border-b-0 border-black"
+                      : ""
+                  }`}
+                >
+                  <div className="absolute inset-0 z-0 overflow-hidden bg-[#EDEDEA]">
+                    <div className="absolute inset-0 w-full h-full smooth-gpu-zoom">
+                      <Image
+                        src={mach.imageUrl || mach.placeholderImageUrl}
+                        alt={
+                          mach.alt ||
+                          mach.machineName ||
+                          mach.pressName
+                        }
+                        fill
+                        decoding="async"
+                        quality={82}
+                        sizes="(max-width: 768px) 100vw, 66vw"
+                        className="object-cover object-center smooth-gpu-filter"
+                      />
+                    </div>
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 z-10 opacity-0 group-hover:opacity-25 group-hover:mix-blend-multiply transition-opacity duration-300 ease-out"
+                      style={{ backgroundColor: machAccentColor }}
+                    />
+                  </div>
+                  <div
+                    className={`relative z-10 bg-white border-2 border-black self-start max-w-full sm:max-w-md shadow-[4px_4px_0px_0px_#000] ${boxShadowHover} group-hover:translate-x-[-1px] group-hover:translate-y-[-1px] transition-all duration-300`}
+                  >
+                    <div
+                      aria-hidden="true"
+                      className="h-1.5 w-full border-b-2 border-black"
+                      style={{ backgroundColor: machAccentColor }}
+                    />
+                    <div className="p-4 sm:p-6">
+                      <h3 className="bento-content text-xl sm:text-2xl md:text-3xl font-black uppercase tracking-tight leading-tight mb-2 break-words">
+                        {mach.machineName || mach.pressName}
+                      </h3>
+                      <p className="bento-content text-sm sm:text-base md:text-lg font-bold mb-4">
+                        {mach.capacity}
+                      </p>
+                      <ul className="bento-content flex flex-wrap gap-1.5 sm:gap-2">
+                        {mach.technicalSpecs?.map((spec: string, i: number) => (
+                          <li
+                            key={i}
+                            className={`text-[10px] sm:text-xs font-mono font-bold border border-black px-2 py-1 uppercase bg-white text-black transition-colors duration-300 ${pillHoverClasses}`}
+                          >
+                            {spec}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
                 </div>
-                <div className="relative z-10 bg-white border-2 border-black p-4 md:p-6 self-start max-w-full">
-                  <h3 className="bento-content text-xl md:text-3xl lg:text-4xl font-black uppercase mb-2">
-                    {mach.pressName}
-                  </h3>
-                  <p className="bento-content text-lg md:text-xl font-bold mb-4">{mach.capacity}</p>
-                  <ul className="bento-content flex flex-wrap gap-2">
-                    {mach.technicalSpecs?.map((spec: string, i: number) => (
-                      <li key={i} className="text-xs md:text-sm font-bold border border-black px-2 py-1 uppercase bg-white">
-                        {spec}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
-
-        {/* FOOTER */}
-        <footer className="bento-item col-span-1 md:col-span-2 xl:col-span-12 border-2 border-black p-6 md:p-10 flex flex-col md:flex-row justify-between items-center gap-4 rounded-none bg-black text-white">
-          <p className="bento-content text-lg md:text-xl font-bold uppercase tracking-wider text-center md:text-left">
-            &copy; 2026 Aurora Fine Arts
-          </p>
-          <MagneticButton className="bento-content !border-white bg-black text-white hover:bg-white hover:text-black">
-            Contact Us
-          </MagneticButton>
-          <p className="bento-content text-lg md:text-xl font-bold uppercase tracking-wider text-center md:text-right">
-            Since 1991
-          </p>
-        </footer>
 
       </div>
     </div>

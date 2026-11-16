@@ -1,16 +1,24 @@
 import type { Metadata } from "next";
-import { Space_Grotesk } from "next/font/google";
+import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
 import LenisWrapper from "@/components/LenisWrapper";
+import Footer from "@/components/Footer";
+import ScrollToTop from "@/components/ScrollToTop";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin", "latin-ext"],
 });
 
 export const metadata: Metadata = {
   title: "Aurora Fine Arts | Print.Work",
-  description: "A completely self-sufficient printing house with a 35-year legacy.",
+  description:
+    "Northeast India's premier B2B offset, web, and commercial print manufacturer since 1996.",
 };
 
 export default function RootLayout({
@@ -21,10 +29,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${spaceGrotesk.variable} font-sans antialiased bg-white text-black`}
+        className={`${spaceGrotesk.variable} ${inter.variable} font-sans antialiased bg-white text-black`}
       >
         <LenisWrapper>
           {children}
+          <Footer />
+          <ScrollToTop />
         </LenisWrapper>
       </body>
     </html>

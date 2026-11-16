@@ -2,15 +2,18 @@
 
 import React, { useRef } from "react";
 import gsap from "gsap";
+import Link from "next/link";
 
 export default function MagneticButton({
   children,
   className = "",
   onClick,
+  href,
 }: {
   children: React.ReactNode;
   className?: string;
   onClick?: () => void;
+  href?: string;
 }) {
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -39,15 +42,28 @@ export default function MagneticButton({
     });
   };
 
-  return (
+  const buttonElement = (
     <button
       ref={buttonRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       onClick={onClick}
-      className={`relative inline-flex items-center justify-center px-6 py-3 border-2 border-black font-bold uppercase transition-colors duration-300 bg-white text-black hover:text-white ${className}`}
+      className={`relative inline-flex items-center justify-center px-6 py-3 border-2 border-black font-bold uppercase transition-colors duration-300 bg-white text-black hover:text-white cursor-pointer ${className}`}
     >
       <span className="relative z-10">{children}</span>
     </button>
   );
+
+  if (href) {
+    return (
+      <Link
+        href={href}
+        className={className.includes("w-full") ? "block w-full" : "inline-block"}
+      >
+        {buttonElement}
+      </Link>
+    );
+  }
+
+  return buttonElement;
 }

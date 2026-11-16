@@ -6,39 +6,72 @@ export const quoteRequestType = defineType({
   type: 'document',
   fields: [
     defineField({
-      name: 'name',
-      title: 'Customer Name',
-      type: 'string',
-    }),
-    defineField({
-      name: 'email',
-      title: 'Customer Email',
-      type: 'string',
-    }),
-    defineField({
       name: 'productType',
-      title: 'Product Type',
+      title: 'Service Category',
       type: 'string',
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: 'dimensions',
       title: 'Dimensions',
       type: 'string',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'paperQuality',
+      title: 'Paper Quality',
+      type: 'string',
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: 'paperGsm',
-      title: 'Paper GSM',
+      title: 'Paper GSM (Legacy)',
       type: 'string',
     }),
     defineField({
       name: 'colorSpace',
       title: 'Color Space',
       type: 'string',
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: 'quantity',
       title: 'Quantity',
       type: 'number',
+      validation: (Rule) => Rule.required().min(1),
+    }),
+    defineField({
+      name: 'customerName',
+      title: 'Customer Name',
+      type: 'string',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'name',
+      title: 'Customer Name (Legacy)',
+      type: 'string',
+    }),
+    defineField({
+      name: 'customerEmail',
+      title: 'Customer Email',
+      type: 'string',
+      validation: (Rule) => Rule.required().email(),
+    }),
+    defineField({
+      name: 'email',
+      title: 'Customer Email (Legacy)',
+      type: 'string',
+    }),
+    defineField({
+      name: 'customerPhone',
+      title: 'Customer Phone',
+      type: 'string',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'artworkUrl',
+      title: 'Artwork URL',
+      type: 'url',
     }),
     defineField({
       name: 'status',
@@ -52,6 +85,11 @@ export const quoteRequestType = defineType({
         ],
       },
       initialValue: 'New',
+    }),
+    defineField({
+      name: 'submittedAt',
+      title: 'Submitted At',
+      type: 'datetime',
     }),
   ],
 })

@@ -2,7 +2,7 @@ import { defineField, defineType } from 'sanity'
 
 export const productType = defineType({
   name: 'product',
-  title: 'Product',
+  title: 'Services',
   type: 'document',
   fields: [
     defineField({
@@ -37,7 +37,7 @@ export const productType = defineType({
       name: 'featured',
       title: 'Featured',
       type: 'boolean',
-      description: 'Show this product on the homepage',
+      description: 'Show this service on the homepage',
       initialValue: false,
     }),
   ],

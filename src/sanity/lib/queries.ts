@@ -14,12 +14,15 @@ export const servicesQuery = groq`*[_type == "service"]{
   "hoverImageUrl": hoverImage.asset->url
 }`
 
-export const machineryQuery = groq`*[_type == "machinery"]{
+export const machineryQuery = groq`*[_type == "machinery"] | order(_createdAt asc) {
   _id,
-  pressName,
+  "machineName": coalesce(machineName, pressName),
+  "pressName": coalesce(pressName, machineName),
   capacity,
   technicalSpecs,
-  "placeholderImageUrl": placeholderImage.asset->url
+  image,
+  "imageUrl": coalesce(image.asset->url, placeholderImage.asset->url),
+  "placeholderImageUrl": coalesce(placeholderImage.asset->url, image.asset->url)
 }`
 
 export const featuredProductsQuery = groq`*[_type == "product" && featured == true]{

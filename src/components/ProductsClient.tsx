@@ -1,12 +1,14 @@
 "use client";
 
 import React, { useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { Button } from "./ui/Button";
 import Link from "next/link";
 import MagneticButton from "./MagneticButton";
+import Navbar from "./Navbar";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -44,15 +46,16 @@ export default function ProductsClient({ products }: { products: any[] }) {
   }, { scope: containerRef });
 
   return (
-    <div ref={containerRef} className="min-h-screen bg-white text-black p-2 md:p-6 lg:p-8 overflow-hidden">
+    <div ref={containerRef} className="min-h-screen bg-white text-black p-2 sm:p-4 md:p-6 lg:p-8 overflow-hidden">
+      <Navbar className="mb-6 max-w-[1800px] mx-auto" />
       {/* Header */}
       <header className="products-header border-2 border-black p-6 md:p-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 rounded-none bg-white mb-6 max-w-[1800px] mx-auto">
         <div>
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-black uppercase tracking-tighter leading-none mb-2">
-            Products Catalog
+            MANUFACTURING SERVICES
           </h1>
           <p className="text-lg md:text-xl font-medium max-w-2xl">
-            A comprehensive showcase of our industrial printing capabilities and bespoke structural designs.
+            Our core manufacturing services — a comprehensive showcase of our industrial printing capabilities and bespoke structural designs.
           </p>
         </div>
         <Link href="/">
@@ -88,11 +91,21 @@ export default function ProductsClient({ products }: { products: any[] }) {
             >
               {/* Image Background */}
               <div className="absolute inset-0 z-0 bg-neutral-100 overflow-hidden">
-                <img 
-                  src={product.imageUrl} 
-                  alt={product.title} 
-                  className="w-full h-full object-cover grayscale opacity-70 group-hover:grayscale-0 transition-all duration-500 cmyk-split" 
-                />
+                <div className="absolute inset-0 w-full h-full smooth-gpu-zoom">
+                  <Image
+                    src={product.imageUrl}
+                    alt={product.title}
+                    fill
+                    priority={index < 3}
+                    quality={82}
+                    sizes={
+                      colSpan.includes("col-span-2")
+                        ? "(max-width: 768px) 100vw, 66vw"
+                        : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    }
+                    className="object-cover object-center smooth-gpu-filter grayscale opacity-70 group-hover:grayscale-0"
+                  />
+                </div>
               </div>
 
               {/* Top Content */}
@@ -107,7 +120,7 @@ export default function ProductsClient({ products }: { products: any[] }) {
 
               {/* Bottom Content / CTA */}
               <div className="relative z-10 mt-auto self-end pt-8">
-                <Link href={`/quote?product=${encodeURIComponent(product.title)}`}>
+                <Link href={`/quote?service=${encodeURIComponent(product.title)}`}>
                   <Button className="btn-die-cut border-black text-black bg-white group-hover:border-current">
                     Inquire
                   </Button>
