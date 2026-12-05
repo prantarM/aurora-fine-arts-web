@@ -1,0 +1,14 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/about/page": "/about",
+  "/api/quote/route": "/api/quote",
+  "/contact/page": "/contact",
+  "/icon.svg/route": "/icon.svg",
+  "/machinery/page": "/machinery",
+  "/maintenance/page": "/maintenance",
+  "/page": "/",
+  "/quote/page": "/quote",
+  "/services/page": "/services",
+  "/studio/[[...tool]]/page": "/studio/[[...tool]]"
+}
