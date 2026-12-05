@@ -16,9 +16,14 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://aurorafinearts.com"),
   title: "Aurora Fine Arts | Print.Work",
   description:
     "Northeast India's premier B2B offset, web, and commercial print manufacturer since 1996.",
+  icons: {
+    icon: [{ url: "/logo.svg", type: "image/svg+xml" }],
+    shortcut: "/logo.svg",
+  },
 };
 
 export default function RootLayout({
