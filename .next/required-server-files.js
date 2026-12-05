@@ -78,7 +78,7 @@ self.__SERVER_FILES_MANIFEST={
         75,
         82
       ],
-      "unoptimized": false,
+      "unoptimized": true,
       "customCacheHandler": false
     },
     "devIndicators": {
