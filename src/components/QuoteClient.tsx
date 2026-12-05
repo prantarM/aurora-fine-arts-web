@@ -393,21 +393,33 @@ export default function QuoteClient() {
                   <div className="bg-black" />
                 </div>
 
-                <div className="mb-6">
+                <div className="mb-6 flex flex-wrap items-center gap-3">
                   <span
                     data-testid="rfq-ticket-badge"
                     className="inline-block border-2 border-black bg-[#FFD700] text-black font-mono text-xs sm:text-sm font-bold uppercase tracking-wider px-3 py-1.5 shadow-[3px_3px_0px_0px_#000]"
                   >
-                    [ RFQ LOGGED // TICKET #{submittedPayload.rfqId} ]
+                    [ INQUIRY LOGGED // REF #{submittedPayload.rfqId} ]
+                  </span>
+                  <span className="inline-block border-2 border-black bg-[#00B7EB] text-black font-mono text-xs font-bold uppercase tracking-wider px-3 py-1.5">
+                    ROUTED TO SALES TEAM
                   </span>
                 </div>
 
                 <h2 className="text-3xl sm:text-5xl md:text-6xl font-black uppercase tracking-tighter leading-none mb-4">
-                  YOUR REQUIREMENTS ARE HEARD.
+                  SPECIFICATIONS RECEIVED.
                 </h2>
 
                 <p className="text-base sm:text-lg font-medium text-neutral-800 leading-relaxed mb-8 max-w-3xl">
-                  We have received your project specifications and contact details. Our production and estimating team at Aurora Fine Arts will review your brief and contact you soon with a tailored commercial quotation.
+                  Thank you,{" "}
+                  <span className="font-bold text-black">
+                    {submittedPayload.contact.fullName}
+                  </span>
+                  . Your specifications have been sent to the{" "}
+                  <span className="font-bold text-black">
+                    Aurora Fine Arts sales team
+                  </span>
+                  . Our sales team will review your specifications and get back
+                  to you regarding your inquiry shortly.
                 </p>
 
                 {/* Logged Manifest Summary */}
@@ -417,7 +429,9 @@ export default function QuoteClient() {
                       LOGGED DISPATCH SUMMARY
                     </span>
                     <span className="font-mono text-xs font-bold uppercase px-2 py-0.5 border border-black bg-white">
-                      {submittedPayload.contact.fullName}
+                      {submittedPayload.mode === "QUICK_BRIEF"
+                        ? "QUICK BRIEF"
+                        : "DETAILED SPECIFICATIONS"}
                     </span>
                   </div>
 
@@ -458,6 +472,120 @@ export default function QuoteClient() {
                         <p className="font-medium whitespace-pre-wrap mt-1 border-l-2 border-black pl-3">
                           {submittedPayload.directBrief}
                         </p>
+                      </div>
+                    )}
+                    {hasAnyDetailedSpecification(
+                      submittedPayload.specifications
+                    ) && (
+                      <div className="sm:col-span-2 pt-3 border-t-2 border-neutral-300 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {(submittedPayload.specifications.workTypes.length > 0 ||
+                          submittedPayload.specifications.customWorkType) && (
+                          <div className="sm:col-span-2">
+                            <span className="block font-mono text-[11px] font-bold uppercase text-neutral-500">
+                              WORK TYPES
+                            </span>
+                            <span className="font-bold">
+                              {[
+                                ...submittedPayload.specifications.workTypes,
+                                ...(submittedPayload.specifications
+                                  .customWorkType
+                                  ? [
+                                      submittedPayload.specifications
+                                        .customWorkType,
+                                    ]
+                                  : []),
+                              ].join(" • ")}
+                            </span>
+                          </div>
+                        )}
+                        {submittedPayload.specifications.quantity && (
+                          <div>
+                            <span className="block font-mono text-[11px] font-bold uppercase text-neutral-500">
+                              QUANTITY / RUN SIZE
+                            </span>
+                            <span className="font-bold">
+                              {submittedPayload.specifications.quantity}
+                            </span>
+                          </div>
+                        )}
+                        {submittedPayload.specifications.pageCount && (
+                          <div>
+                            <span className="block font-mono text-[11px] font-bold uppercase text-neutral-500">
+                              PAGE COUNT
+                            </span>
+                            <span className="font-bold">
+                              {submittedPayload.specifications.pageCount}
+                            </span>
+                          </div>
+                        )}
+                        {(submittedPayload.specifications.dimensions.length >
+                          0 ||
+                          submittedPayload.specifications.customDimensions) && (
+                          <div>
+                            <span className="block font-mono text-[11px] font-bold uppercase text-neutral-500">
+                              FINISHED DIMENSIONS
+                            </span>
+                            <span className="font-bold">
+                              {[
+                                ...submittedPayload.specifications.dimensions,
+                                ...(submittedPayload.specifications
+                                  .customDimensions
+                                  ? [
+                                      submittedPayload.specifications
+                                        .customDimensions,
+                                    ]
+                                  : []),
+                              ].join(" • ")}
+                            </span>
+                          </div>
+                        )}
+                        {(submittedPayload.specifications.paperStock.length >
+                          0 ||
+                          submittedPayload.specifications.customPaperStock) && (
+                          <div>
+                            <span className="block font-mono text-[11px] font-bold uppercase text-neutral-500">
+                              PAPER STOCK &amp; GSM
+                            </span>
+                            <span className="font-bold">
+                              {[
+                                ...submittedPayload.specifications.paperStock,
+                                ...(submittedPayload.specifications
+                                  .customPaperStock
+                                  ? [
+                                      submittedPayload.specifications
+                                        .customPaperStock,
+                                    ]
+                                  : []),
+                              ].join(" • ")}
+                            </span>
+                          </div>
+                        )}
+                        {submittedPayload.specifications.colorMode.length >
+                          0 && (
+                          <div>
+                            <span className="block font-mono text-[11px] font-bold uppercase text-neutral-500">
+                              COLOR MODE
+                            </span>
+                            <span className="font-bold">
+                              {submittedPayload.specifications.colorMode.join(
+                                " • "
+                              )}
+                            </span>
+                          </div>
+                        )}
+                        {submittedPayload.specifications.finishingAndBinding
+                          .length > 0 && (
+                          <div className="sm:col-span-2">
+                            <span className="block font-mono text-[11px] font-bold uppercase text-neutral-500">
+                              BINDING &amp; FINISHING
+                            </span>
+                            <span className="font-bold">
+                              {submittedPayload.specifications.finishingAndBinding.join(
+                                " • "
+                              )}
+                            </span>
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>

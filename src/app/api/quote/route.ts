@@ -474,6 +474,8 @@ export async function POST(request: NextRequest) {
         success: true,
         rfqId: payload.rfqId,
         submittedAt: payload.submittedAt,
+        message:
+          "Your specifications have been sent to the Aurora Fine Arts sales team. Our sales team will review your specifications and get back to you regarding your inquiry.",
         payload,
       },
       { status: 200 }
