@@ -3,7 +3,6 @@ import nodemailer, { type Transporter } from "nodemailer";
 import type SMTPTransport from "nodemailer/lib/smtp-transport";
 import {
   generateRfqId,
-  hasAnyDetailedSpecification,
   validateQuoteSubmission,
   type QuoteSubmissionPayload,
 } from "@/lib/schemas/quoteSchema";
@@ -18,13 +17,15 @@ const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX_ENTRIES = 1_000;
 
 const CONFIRMATION_MESSAGE =
-  "Your specifications have been sent to the Aurora Fine Arts sales team. Our sales team will review your specifications and get back to you regarding your inquiry.";
+  "Your quote request has been received by the Aurora Fine Arts sales and estimating team. We will review your requirements and reach out to you shortly.";
 
 // Bounded sliding-window per-IP rate limiter (max 1,000 tracked IPs, oldest evicted)
 const ipRequestTimestamps = new Map<string, number[]>();
 
-let cachedTransporter: Transporter<SMTPTransport.SentMessageInfo, SMTPTransport.Options> | null =
-  null;
+let cachedTransporter: Transporter<
+  SMTPTransport.SentMessageInfo,
+  SMTPTransport.Options
+> | null = null;
 let cachedTransporterKey = "";
 
 function getClientIp(request: NextRequest): string {
@@ -39,7 +40,10 @@ function getClientIp(request: NextRequest): string {
   return realIp || "unknown";
 }
 
-function checkRateLimit(ip: string, now: number): { allowed: boolean; retryAfterSeconds: number } {
+function checkRateLimit(
+  ip: string,
+  now: number
+): { allowed: boolean; retryAfterSeconds: number } {
   const windowStart = now - RATE_LIMIT_WINDOW_MS;
   const existing = ipRequestTimestamps.get(ip) ?? [];
   const recent = existing.filter((ts) => ts > windowStart);
@@ -114,118 +118,83 @@ function escapeHtml(unsafe: string): string {
     .replace(/'/g, "&#039;");
 }
 
-function normalizeStringArray(val: unknown): string[] {
-  if (!Array.isArray(val)) return [];
-  return val
-    .map((item) => (typeof item === "string" ? item.trim() : ""))
-    .filter(Boolean);
-}
+function buildQuoteDocketPlainText(payload: QuoteSubmissionPayload): string {
+  const lines = [
+    "======================================================================",
+    "AURORA FINE ARTS // QUOTE REQUEST DOCKET",
+    "======================================================================",
+    `RFQ TICKET ID  : ${payload.rfqId}`,
+    `SUBMITTED AT   : ${payload.submittedAt}`,
+  ];
 
-function formatListOrFallback(items: string[], customValue?: string): string {
-  const combined = [...items];
-  if (customValue && customValue.trim()) {
-    combined.push(customValue.trim());
+  if (payload.referenceItem) {
+    lines.push(`REFERENCE      : ${payload.referenceItem}`);
   }
-  return combined.length > 0 ? combined.join(" • ") : "Not Specified";
+
+  lines.push(
+    "",
+    "----------------------------------------------------------------------",
+    "01 // CLIENT CONTACT DETAILS",
+    "----------------------------------------------------------------------",
+    `Full Name      : ${payload.fullName}`,
+    `Company Name   : ${payload.companyName || "Not provided"}`,
+    `Phone/WhatsApp : ${payload.phone}`,
+    `Email Address  : ${payload.email || "Not provided"}`,
+    "",
+    "----------------------------------------------------------------------",
+    "02 // WORK DESCRIPTION",
+    "----------------------------------------------------------------------",
+    payload.workDescription,
+    "======================================================================",
+    "Aurora Fine Arts Press Complex, Industrial Estate, Bamunimaidam, Guwahati, Assam 781021"
+  );
+
+  return lines.join("\n");
 }
 
-function buildProductionDocketPlainText(payload: QuoteSubmissionPayload): string {
-  const { rfqId, submittedAt, mode, contact, directBrief, specifications } = payload;
+function buildQuoteDocketHtml(payload: QuoteSubmissionPayload): string {
+  const formattedDescription = escapeHtml(payload.workDescription).replace(
+    /\r?\n/g,
+    "<br />"
+  );
 
-  const workTypesText = formatListOrFallback(
-    specifications.workTypes,
-    specifications.customWorkType
-  );
-  const dimensionsText = formatListOrFallback(
-    specifications.dimensions,
-    specifications.customDimensions
-  );
-  const paperStockText = formatListOrFallback(
-    specifications.paperStock,
-    specifications.customPaperStock
-  );
-  const colorModeText = formatListOrFallback(specifications.colorMode);
-  const finishingText = formatListOrFallback(specifications.finishingAndBinding);
+  const referenceRowHtml = payload.referenceItem
+    ? `<tr>
+            <td width="34%" style="padding:10px 12px;border-bottom:2px solid #000000;border-right:2px solid #000000;background-color:#FFD700;font-family:'Courier New',Courier,monospace;font-size:12px;font-weight:bold;text-transform:uppercase;color:#000000;">
+              INQUIRY REFERENCE
+            </td>
+            <td style="padding:10px 12px;border-bottom:2px solid #000000;font-weight:bold;color:#000000;">
+              ${escapeHtml(payload.referenceItem)}
+            </td>
+          </tr>`
+    : "";
 
-  return [
-    "======================================================================",
-    "AURORA FINE ARTS // B2B PRODUCTION RFQ DOCKET",
-    "======================================================================",
-    `RFQ TICKET ID  : ${rfqId}`,
-    `SUBMITTED AT   : ${submittedAt}`,
-    `SUBMISSION MODE: ${mode === "QUICK_BRIEF" ? "01 // QUICK REQUIREMENT BRIEF" : "02 // DETAILED SPECIFICATION BUILDER"}`,
-    "",
-    "----------------------------------------------------------------------",
-    "01 // CLIENT & DELIVERY DETAILS",
-    "----------------------------------------------------------------------",
-    `Full Name      : ${contact.fullName}`,
-    `Company / Org  : ${contact.companyName?.trim() || "N/A (Individual / Direct)"}`,
-    `Phone/WhatsApp : ${contact.phone}`,
-    `Email Address  : ${contact.email}`,
-    `Full Address   : ${contact.address}`,
-    "",
-    "----------------------------------------------------------------------",
-    "02 // DIRECT REQUIREMENT BRIEF",
-    "----------------------------------------------------------------------",
-    directBrief.trim()
-      ? directBrief.trim()
-      : "[No freeform brief entered — refer to Technical Specifications below]",
-    "",
-    "----------------------------------------------------------------------",
-    "03 // TECHNICAL SPECIFICATIONS",
-    "----------------------------------------------------------------------",
-    `Work Types     : ${workTypesText}`,
-    `Quantity / Run : ${specifications.quantity?.trim() || "Not Specified"}`,
-    `Page Count     : ${specifications.pageCount?.trim() || "Not Specified"}`,
-    `Dimensions     : ${dimensionsText}`,
-    `Paper & GSM    : ${paperStockText}`,
-    `Color Mode     : ${colorModeText}`,
-    `Binding/Finish : ${finishingText}`,
-    "======================================================================",
-    "Aurora Fine Arts Press Complex, Industrial Estate, Bamunimaidam, Guwahati 781021",
-  ].join("\n");
-}
+  const emailCellHtml = payload.email
+    ? `<a href="mailto:${escapeHtml(payload.email)}" style="color:#000000;text-decoration:underline;">${escapeHtml(payload.email)}</a>`
+    : `<span style="color:#525252;">Not provided</span>`;
 
-function buildProductionDocketHtml(payload: QuoteSubmissionPayload): string {
-  const { rfqId, submittedAt, mode, contact, directBrief, specifications } = payload;
-
-  const workTypesText = formatListOrFallback(
-    specifications.workTypes,
-    specifications.customWorkType
-  );
-  const dimensionsText = formatListOrFallback(
-    specifications.dimensions,
-    specifications.customDimensions
-  );
-  const paperStockText = formatListOrFallback(
-    specifications.paperStock,
-    specifications.customPaperStock
-  );
-  const colorModeText = formatListOrFallback(specifications.colorMode);
-  const finishingText = formatListOrFallback(specifications.finishingAndBinding);
-
-  const formattedBrief = directBrief.trim()
-    ? escapeHtml(directBrief.trim()).replace(/\r?\n/g, "<br />")
-    : `<span style="color:#666666;font-style:italic;">No freeform brief provided — see structured technical specifications below.</span>`;
+  const companyCellHtml = payload.companyName
+    ? escapeHtml(payload.companyName)
+    : `<span style="color:#525252;">Not provided</span>`;
 
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RFQ #${escapeHtml(rfqId)} — Aurora Fine Arts</title>
+  <title>RFQ #${escapeHtml(payload.rfqId)} — Aurora Fine Arts</title>
 </head>
-<body style="margin:0;padding:20px;background-color:#F4F4F0;font-family:'Courier New',Courier,monospace;color:#000000;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:740px;margin:0 auto;background-color:#FFFFFF;border:2px solid #000000;border-collapse:collapse;">
+<body style="margin:0;padding:20px;background-color:#F6F5F0;font-family:'Courier New',Courier,monospace;color:#000000;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:720px;margin:0 auto;background-color:#FFFFFF;border:2px solid #000000;border-collapse:collapse;">
     <!-- CMYK Registration Bar -->
     <tr>
       <td style="padding:0;border-bottom:2px solid #000000;">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
           <tr>
             <td width="25%" style="height:8px;background-color:#00B7EB;"></td>
-            <td width="25%" style="height:8px;background-color:#E30066;"></td>
+            <td width="25%" style="height:8px;background-color:#EC008C;"></td>
             <td width="25%" style="height:8px;background-color:#FFD700;"></td>
-            <td width="25%" style="height:8px;background-color:#000000;"></td>
+            <td width="25%" style="height:8px;background-color:#111114;"></td>
           </tr>
         </table>
       </td>
@@ -233,48 +202,45 @@ function buildProductionDocketHtml(payload: QuoteSubmissionPayload): string {
 
     <!-- Docket Header -->
     <tr>
-      <td style="padding:24px;background-color:#000000;color:#FFFFFF;border-bottom:2px solid #000000;">
+      <td style="padding:24px;background-color:#111114;color:#FFFFFF;border-bottom:2px solid #000000;">
         <div style="font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#FFD700;margin-bottom:6px;">
-          [ AURORA FINE ARTS // B2B PRODUCTION RFQ DOCKET ]
+          [ AURORA FINE ARTS // QUOTE REQUEST DOCKET ]
         </div>
         <h1 style="margin:0 0 8px 0;font-family:Arial,Helvetica,sans-serif;font-size:24px;font-weight:900;letter-spacing:-0.5px;text-transform:uppercase;color:#FFFFFF;">
-          TICKET #${escapeHtml(rfqId)}
+          TICKET #${escapeHtml(payload.rfqId)}
         </h1>
         <div style="font-size:12px;color:#E5E5E5;">
-          LOGGED: ${escapeHtml(submittedAt)} &nbsp;|&nbsp; MODE: ${
-    mode === "QUICK_BRIEF"
-      ? "01 // QUICK REQUIREMENT BRIEF"
-      : "02 // DETAILED SPECIFICATION BUILDER"
-  }
+          LOGGED: ${escapeHtml(payload.submittedAt)}
         </div>
       </td>
     </tr>
 
-    <!-- Section 1: CLIENT & DELIVERY DETAILS -->
+    <!-- Section 1: CLIENT CONTACT DETAILS -->
     <tr>
       <td style="padding:20px 24px 8px 24px;">
         <div style="display:inline-block;background-color:#00B7EB;color:#000000;border:2px solid #000000;padding:4px 10px;font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:1px;">
-          01 // CLIENT &amp; DELIVERY DETAILS
+          01 // CLIENT CONTACT DETAILS
         </div>
       </td>
     </tr>
     <tr>
       <td style="padding:8px 24px 20px 24px;">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:2px solid #000000;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:14px;">
+          ${referenceRowHtml}
           <tr>
             <td width="34%" style="padding:10px 12px;border-bottom:2px solid #000000;border-right:2px solid #000000;background-color:#F8F8F6;font-family:'Courier New',Courier,monospace;font-size:12px;font-weight:bold;text-transform:uppercase;">
-              FULL NAME / CONTACT
+              FULL NAME
             </td>
             <td style="padding:10px 12px;border-bottom:2px solid #000000;font-weight:bold;">
-              ${escapeHtml(contact.fullName)}
+              ${escapeHtml(payload.fullName)}
             </td>
           </tr>
           <tr>
             <td style="padding:10px 12px;border-bottom:2px solid #000000;border-right:2px solid #000000;background-color:#F8F8F6;font-family:'Courier New',Courier,monospace;font-size:12px;font-weight:bold;text-transform:uppercase;">
-              COMPANY / ORG
+              COMPANY NAME
             </td>
             <td style="padding:10px 12px;border-bottom:2px solid #000000;">
-              ${escapeHtml(contact.companyName?.trim() || "—")}
+              ${companyCellHtml}
             </td>
           </tr>
           <tr>
@@ -282,120 +248,41 @@ function buildProductionDocketHtml(payload: QuoteSubmissionPayload): string {
               PHONE / WHATSAPP
             </td>
             <td style="padding:10px 12px;border-bottom:2px solid #000000;font-weight:bold;">
-              <a href="tel:${escapeHtml(contact.phone)}" style="color:#000000;text-decoration:underline;">${escapeHtml(contact.phone)}</a>
-            </td>
-          </tr>
-          <tr>
-            <td style="padding:10px 12px;border-bottom:2px solid #000000;border-right:2px solid #000000;background-color:#F8F8F6;font-family:'Courier New',Courier,monospace;font-size:12px;font-weight:bold;text-transform:uppercase;">
-              EMAIL ADDRESS
-            </td>
-            <td style="padding:10px 12px;border-bottom:2px solid #000000;font-weight:bold;">
-              <a href="mailto:${escapeHtml(contact.email)}" style="color:#000000;text-decoration:underline;">${escapeHtml(contact.email)}</a>
+              <a href="tel:${escapeHtml(payload.phone)}" style="color:#000000;text-decoration:underline;">${escapeHtml(payload.phone)}</a>
             </td>
           </tr>
           <tr>
             <td style="padding:10px 12px;border-right:2px solid #000000;background-color:#F8F8F6;font-family:'Courier New',Courier,monospace;font-size:12px;font-weight:bold;text-transform:uppercase;">
-              BILLING / DELIVERY ADDRESS
+              EMAIL ADDRESS
             </td>
-            <td style="padding:10px 12px;line-height:1.45;">
-              ${escapeHtml(contact.address).replace(/\r?\n/g, "<br />")}
+            <td style="padding:10px 12px;font-weight:bold;">
+              ${emailCellHtml}
             </td>
           </tr>
         </table>
       </td>
     </tr>
 
-    <!-- Section 2: DIRECT REQUIREMENT BRIEF -->
+    <!-- Section 2: WORK DESCRIPTION -->
     <tr>
       <td style="padding:4px 24px 8px 24px;">
         <div style="display:inline-block;background-color:#FFD700;color:#000000;border:2px solid #000000;padding:4px 10px;font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:1px;">
-          02 // DIRECT REQUIREMENT BRIEF
-        </div>
-      </td>
-    </tr>
-    <tr>
-      <td style="padding:8px 24px 20px 24px;">
-        <div style="border:2px solid #000000;background-color:#F8F8F6;padding:16px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#000000;">
-          ${formattedBrief}
-        </div>
-      </td>
-    </tr>
-
-    <!-- Section 3: TECHNICAL SPECIFICATIONS -->
-    <tr>
-      <td style="padding:4px 24px 8px 24px;">
-        <div style="display:inline-block;background-color:#E30066;color:#FFFFFF;border:2px solid #000000;padding:4px 10px;font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:1px;">
-          03 // TECHNICAL SPECIFICATIONS
+          02 // WORK DESCRIPTION
         </div>
       </td>
     </tr>
     <tr>
       <td style="padding:8px 24px 24px 24px;">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:2px solid #000000;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:14px;">
-          <tr>
-            <td width="34%" style="padding:10px 12px;border-bottom:2px solid #000000;border-right:2px solid #000000;background-color:#F8F8F6;font-family:'Courier New',Courier,monospace;font-size:12px;font-weight:bold;text-transform:uppercase;">
-              WORK TYPES
-            </td>
-            <td style="padding:10px 12px;border-bottom:2px solid #000000;font-weight:bold;">
-              ${escapeHtml(workTypesText)}
-            </td>
-          </tr>
-          <tr>
-            <td style="padding:10px 12px;border-bottom:2px solid #000000;border-right:2px solid #000000;background-color:#F8F8F6;font-family:'Courier New',Courier,monospace;font-size:12px;font-weight:bold;text-transform:uppercase;">
-              QUANTITY / RUN SIZE
-            </td>
-            <td style="padding:10px 12px;border-bottom:2px solid #000000;">
-              ${escapeHtml(specifications.quantity?.trim() || "Not Specified")}
-            </td>
-          </tr>
-          <tr>
-            <td style="padding:10px 12px;border-bottom:2px solid #000000;border-right:2px solid #000000;background-color:#F8F8F6;font-family:'Courier New',Courier,monospace;font-size:12px;font-weight:bold;text-transform:uppercase;">
-              PAGE COUNT
-            </td>
-            <td style="padding:10px 12px;border-bottom:2px solid #000000;">
-              ${escapeHtml(specifications.pageCount?.trim() || "Not Specified")}
-            </td>
-          </tr>
-          <tr>
-            <td style="padding:10px 12px;border-bottom:2px solid #000000;border-right:2px solid #000000;background-color:#F8F8F6;font-family:'Courier New',Courier,monospace;font-size:12px;font-weight:bold;text-transform:uppercase;">
-              FINISHED DIMENSIONS
-            </td>
-            <td style="padding:10px 12px;border-bottom:2px solid #000000;">
-              ${escapeHtml(dimensionsText)}
-            </td>
-          </tr>
-          <tr>
-            <td style="padding:10px 12px;border-bottom:2px solid #000000;border-right:2px solid #000000;background-color:#F8F8F6;font-family:'Courier New',Courier,monospace;font-size:12px;font-weight:bold;text-transform:uppercase;">
-              PAPER STOCK &amp; GSM
-            </td>
-            <td style="padding:10px 12px;border-bottom:2px solid #000000;">
-              ${escapeHtml(paperStockText)}
-            </td>
-          </tr>
-          <tr>
-            <td style="padding:10px 12px;border-bottom:2px solid #000000;border-right:2px solid #000000;background-color:#F8F8F6;font-family:'Courier New',Courier,monospace;font-size:12px;font-weight:bold;text-transform:uppercase;">
-              COLOR &amp; PRINT MODE
-            </td>
-            <td style="padding:10px 12px;border-bottom:2px solid #000000;">
-              ${escapeHtml(colorModeText)}
-            </td>
-          </tr>
-          <tr>
-            <td style="padding:10px 12px;border-right:2px solid #000000;background-color:#F8F8F6;font-family:'Courier New',Courier,monospace;font-size:12px;font-weight:bold;text-transform:uppercase;">
-              BINDING &amp; FINISHING
-            </td>
-            <td style="padding:10px 12px;">
-              ${escapeHtml(finishingText)}
-            </td>
-          </tr>
-        </table>
+        <div style="border:2px solid #000000;background-color:#F8F8F6;padding:16px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#000000;">
+          ${formattedDescription}
+        </div>
       </td>
     </tr>
 
     <!-- Docket Footer -->
     <tr>
-      <td style="padding:14px 24px;background-color:#000000;color:#FFFFFF;border-top:2px solid #000000;font-size:11px;letter-spacing:1px;text-transform:uppercase;">
-        AURORA FINE ARTS PRESS COMPLEX // BAMUNIMAIDAM INDUSTRIAL ESTATE, GUWAHATI 781021
+      <td style="padding:14px 24px;background-color:#111114;color:#FFFFFF;border-top:2px solid #000000;font-size:11px;letter-spacing:1px;text-transform:uppercase;">
+        AURORA FINE ARTS PRESS COMPLEX // INDUSTRIAL ESTATE, BAMUNIMAIDAM, GUWAHATI 781021
       </td>
     </tr>
   </table>
@@ -413,7 +300,7 @@ export async function POST(request: NextRequest) {
         {
           success: false,
           error:
-            "TOO MANY INQUIRIES SUBMITTED RECENTLY. PLEASE WAIT A FEW MINUTES OR CALL OUR PRESS DESK DIRECTLY.",
+            "Too many inquiries submitted recently. Please wait a few minutes or call our press desk directly.",
         },
         {
           status: 429,
@@ -432,7 +319,7 @@ export async function POST(request: NextRequest) {
         return NextResponse.json(
           {
             success: false,
-            error: "REQUEST PAYLOAD EXCEEDS MAXIMUM ALLOWED SIZE (32 KB).",
+            error: "Request payload exceeds maximum allowed size (32 KB).",
           },
           { status: 413 }
         );
@@ -444,7 +331,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          error: "REQUEST PAYLOAD EXCEEDS MAXIMUM ALLOWED SIZE (32 KB).",
+          error: "Request payload exceeds maximum allowed size (32 KB).",
         },
         { status: 413 }
       );
@@ -464,18 +351,18 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          error: "INVALID JSON PAYLOAD.",
+          error: "Invalid JSON payload.",
         },
         { status: 400 }
       );
     }
 
     // 2. Silently accept honeypot-tripped bot submissions without invoking SMTP
-    const honeypot =
-      typeof body.honeypot === "string" ? body.honeypot.trim() : "";
     const companyWebsite =
       typeof body.companyWebsite === "string" ? body.companyWebsite.trim() : "";
-    if (honeypot.length > 0 || companyWebsite.length > 0) {
+    const legacyHoneypot =
+      typeof body.honeypot === "string" ? body.honeypot.trim() : "";
+    if (companyWebsite.length > 0 || legacyHoneypot.length > 0) {
       const silentRfqId = generateRfqId();
       const silentSubmittedAt = new Date().toISOString();
       return NextResponse.json(
@@ -489,67 +376,30 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 3. Construct normalized ERP-ready QuoteSubmissionPayload (always server-generated rfqId & timestamp)
-    const rawSpecs =
-      body.specifications &&
-      typeof body.specifications === "object" &&
-      !Array.isArray(body.specifications)
-        ? (body.specifications as Record<string, unknown>)
-        : {};
-    const rawContact =
-      body.contact &&
-      typeof body.contact === "object" &&
-      !Array.isArray(body.contact)
-        ? (body.contact as Record<string, unknown>)
-        : {};
-
-    const specifications: QuoteSubmissionPayload["specifications"] = {
-      workTypes: normalizeStringArray(rawSpecs.workTypes),
-      customWorkType:
-        typeof rawSpecs.customWorkType === "string"
-          ? rawSpecs.customWorkType.trim()
-          : undefined,
-      quantity:
-        typeof rawSpecs.quantity === "string" ? rawSpecs.quantity.trim() : undefined,
-      pageCount:
-        typeof rawSpecs.pageCount === "string"
-          ? rawSpecs.pageCount.trim()
-          : undefined,
-      dimensions: normalizeStringArray(rawSpecs.dimensions),
-      customDimensions:
-        typeof rawSpecs.customDimensions === "string"
-          ? rawSpecs.customDimensions.trim()
-          : undefined,
-      paperStock: normalizeStringArray(rawSpecs.paperStock),
-      customPaperStock:
-        typeof rawSpecs.customPaperStock === "string"
-          ? rawSpecs.customPaperStock.trim()
-          : undefined,
-      colorMode: normalizeStringArray(rawSpecs.colorMode),
-      finishingAndBinding: normalizeStringArray(rawSpecs.finishingAndBinding),
-    };
-
-    const contact: QuoteSubmissionPayload["contact"] = {
-      fullName:
-        typeof rawContact.fullName === "string" ? rawContact.fullName.trim() : "",
-      phone: typeof rawContact.phone === "string" ? rawContact.phone.trim() : "",
-      email: typeof rawContact.email === "string" ? rawContact.email.trim() : "",
-      companyName:
-        typeof rawContact.companyName === "string" && rawContact.companyName.trim()
-          ? rawContact.companyName.trim()
-          : undefined,
-      address:
-        typeof rawContact.address === "string" ? rawContact.address.trim() : "",
-    };
-
-    const directBrief =
-      typeof body.directBrief === "string" ? body.directBrief.trim() : "";
-
-    const mode: QuoteSubmissionPayload["mode"] =
-      body.mode === "DETAILED_SPECS" ||
-      (!directBrief && hasAnyDetailedSpecification(specifications))
-        ? "DETAILED_SPECS"
-        : "QUICK_BRIEF";
+    // 3. Normalize fields (strip CR/LF from single-line fields) and assign strictly server-generated rfqId & submittedAt
+    const fullName =
+      typeof body.fullName === "string"
+        ? sanitizeHeaderValue(body.fullName)
+        : "";
+    const companyName =
+      typeof body.companyName === "string" && sanitizeHeaderValue(body.companyName)
+        ? sanitizeHeaderValue(body.companyName)
+        : undefined;
+    const phone =
+      typeof body.phone === "string" ? sanitizeHeaderValue(body.phone) : "";
+    const email =
+      typeof body.email === "string" && sanitizeHeaderValue(body.email)
+        ? sanitizeHeaderValue(body.email)
+        : undefined;
+    const workDescription =
+      typeof body.workDescription === "string"
+        ? body.workDescription.trim()
+        : "";
+    const referenceItem =
+      typeof body.referenceItem === "string" &&
+      sanitizeHeaderValue(body.referenceItem)
+        ? sanitizeHeaderValue(body.referenceItem)
+        : undefined;
 
     const rfqId = generateRfqId();
     const submittedAt = new Date().toISOString();
@@ -557,18 +407,20 @@ export async function POST(request: NextRequest) {
     const payload: QuoteSubmissionPayload = {
       rfqId,
       submittedAt,
-      mode,
-      contact,
-      directBrief,
-      specifications,
+      fullName,
+      companyName,
+      phone,
+      email,
+      workDescription,
+      referenceItem,
     };
 
-    // 4. Server-side validation on required contact, requirement & length bounds
+    // 4. Server-side validation on required fields, optional email format, and length bounds
     const validation = validateQuoteSubmission(payload);
     if (!validation.valid) {
       const firstError =
         Object.values(validation.errors).find(Boolean) ||
-        "MISSING REQUIRED RFQ FIELDS.";
+        "Please check the required fields and try again.";
       return NextResponse.json(
         {
           success: false,
@@ -588,12 +440,14 @@ export async function POST(request: NextRequest) {
       process.env.QUOTE_RECEIVER_EMAIL || process.env.SMTP_USER;
 
     if (!smtpHost || !smtpUser || !smtpPass || !receiverEmail) {
-      console.error("[POST /api/quote] SMTP environment variables are not configured.");
+      console.error(
+        "[POST /api/quote] SMTP environment variables are not configured."
+      );
       return NextResponse.json(
         {
           success: false,
           error:
-            "UNABLE TO DISPATCH YOUR INQUIRY RIGHT NOW. PLEASE TRY AGAIN LATER OR CONTACT OUR PRESS DESK DIRECTLY.",
+            "Unable to dispatch your inquiry right now. Please try again later or contact our press desk directly.",
         },
         { status: 500 }
       );
@@ -607,11 +461,13 @@ export async function POST(request: NextRequest) {
     });
 
     const safeRfqId = sanitizeHeaderValue(rfqId);
-    const safeFullName = sanitizeHeaderValue(payload.contact.fullName);
-    const safeCompanyName = payload.contact.companyName
-      ? sanitizeHeaderValue(payload.contact.companyName)
+    const safeFullName = sanitizeHeaderValue(payload.fullName);
+    const safeCompanyName = payload.companyName
+      ? sanitizeHeaderValue(payload.companyName)
       : "";
-    const safeReplyTo = sanitizeHeaderValue(payload.contact.email);
+    const safeReplyTo = payload.email
+      ? sanitizeHeaderValue(payload.email)
+      : undefined;
     const safeFromUser = sanitizeHeaderValue(smtpUser);
     const safeReceiver = sanitizeHeaderValue(receiverEmail);
 
@@ -621,13 +477,13 @@ export async function POST(request: NextRequest) {
       }`
     );
 
-    const text = buildProductionDocketPlainText(payload);
-    const html = buildProductionDocketHtml(payload);
+    const text = buildQuoteDocketPlainText(payload);
+    const html = buildQuoteDocketHtml(payload);
 
     await transporter.sendMail({
       from: `"Aurora Fine Arts RFQ System" <${safeFromUser}>`,
       to: safeReceiver,
-      replyTo: safeReplyTo,
+      ...(safeReplyTo ? { replyTo: safeReplyTo } : {}),
       subject,
       text,
       html,
@@ -649,7 +505,7 @@ export async function POST(request: NextRequest) {
       {
         success: false,
         error:
-          "UNABLE TO DISPATCH YOUR INQUIRY RIGHT NOW. PLEASE TRY AGAIN OR CONTACT OUR PRESS DESK DIRECTLY.",
+          "Unable to dispatch your inquiry right now. Please try again or contact our press desk directly.",
       },
       { status: 500 }
     );

@@ -70,13 +70,13 @@ const MOBILE_DRAWER_ITEMS: NavItem[] = [
   {
     label: "GET A QUOTE",
     href: "/quote",
-    hoverTextClass: "hover:text-[#E30066]",
+    hoverTextClass: "hover:text-black",
     activeUnderlineClass:
-      "underline decoration-[3px] underline-offset-8 decoration-[#E30066]",
-    dotClass: "bg-[#E30066]",
+      "underline decoration-[3px] underline-offset-8 decoration-black",
+    dotClass: "bg-black",
     mobileHoverClass:
-      "hover:bg-[#E30066] active:bg-[#E30066] hover:text-white active:text-white",
-    mobileActiveClass: "bg-[#E30066]/15 text-black",
+      "hover:bg-[#00B7EB] active:bg-[#00B7EB] hover:text-black active:text-black",
+    mobileActiveClass: "bg-[#FFD700] text-black",
   },
 ];
 
@@ -239,11 +239,7 @@ export function Navbar({ className = "" }: NavbarProps) {
                   href="/quote"
                   scroll={true}
                   aria-current={isQuoteActive ? "page" : undefined}
-                  className={`inline-flex items-center justify-center gap-2 min-h-11 border-2 border-black px-3 lg:px-4 py-2 font-mono text-xs lg:text-sm font-bold uppercase tracking-wider rounded-none shadow-[2px_2px_0px_0px_#000] transition-colors duration-200 whitespace-nowrap ${
-                    isQuoteActive
-                      ? "bg-[#FFD700] text-black"
-                      : "bg-white text-black hover:bg-[#FFD700] hover:text-black"
-                  }`}
+                  className="inline-flex items-center justify-center gap-2 min-h-11 border-2 border-black bg-[#FFD700] text-black hover:bg-[#00B7EB] hover:text-black px-3.5 lg:px-4 py-2 font-mono text-xs lg:text-sm font-black uppercase tracking-wider rounded-none shadow-[3px_3px_0_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-colors duration-200 whitespace-nowrap"
                 >
                   {isQuoteActive && (
                     <span
@@ -282,28 +278,34 @@ export function Navbar({ className = "" }: NavbarProps) {
             data-testid="mobile-sidebar"
             className="md:hidden mt-2 w-full border-2 border-black bg-white shadow-[4px_4px_0px_0px_#000] flex flex-col overflow-y-auto max-h-[calc(100dvh-6rem)]"
           >
-            <div className="border-b-2 border-black bg-neutral-100 px-4 py-2 flex items-center justify-between shrink-0">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-neutral-600">
-                INDEX // NAVIGATION
+            <div className="border-b-2 border-black bg-[#F6F5F0] px-4 py-2 flex items-center justify-between shrink-0">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-neutral-700">
+                NAVIGATION
               </span>
-              <span className="font-mono text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 border border-black bg-white">
-                CMYK
+              <span className="inline-flex items-center gap-1" aria-hidden="true">
+                <span className="w-2 h-2 border border-black bg-[#00B7EB]" />
+                <span className="w-2 h-2 border border-black bg-[#EC008C]" />
+                <span className="w-2 h-2 border border-black bg-[#FFD700]" />
+                <span className="w-2 h-2 border border-black bg-black" />
               </span>
             </div>
 
             <nav aria-label="Mobile Navigation Links" className="flex flex-col">
               {MOBILE_DRAWER_ITEMS.map((item) => {
                 const active = isPathActive(pathname, item.href);
+                const isQuoteLink = item.href === "/quote";
                 return (
                   <Link
                     key={`${item.label}-${item.href}`}
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     onClick={() => setIsOpen(false)}
-                    className={`mobile-nav-link w-full min-h-11 border-b-2 last:border-b-0 border-black px-4 py-3.5 font-mono text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center justify-between transition-colors duration-200 rounded-none ${
-                      active
-                        ? `${item.mobileActiveClass} font-black`
-                        : `bg-white text-black ${item.mobileHoverClass}`
+                    className={`mobile-nav-link w-full min-h-11 border-b-2 last:border-b-0 border-black px-4 py-3.5 font-mono text-xs sm:text-sm uppercase tracking-wider flex items-center justify-between transition-colors duration-200 rounded-none ${
+                      isQuoteLink
+                        ? "bg-[#FFD700] text-black font-black hover:bg-[#00B7EB] active:bg-[#00B7EB] hover:text-black"
+                        : active
+                          ? `${item.mobileActiveClass} font-black`
+                          : `bg-white text-black font-bold ${item.mobileHoverClass}`
                     }`}
                   >
                     <span className="flex items-center gap-2.5 min-w-0">

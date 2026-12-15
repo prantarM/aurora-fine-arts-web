@@ -10,7 +10,7 @@ const NAV_LINKS = [
   {
     label: "About",
     href: "/about",
-    hoverClasses: "hover:bg-[#E30066] hover:text-white",
+    hoverClasses: "hover:bg-[#EC008C] hover:text-white",
   },
   {
     label: "Services",
@@ -25,7 +25,7 @@ const NAV_LINKS = [
   {
     label: "Contact",
     href: "/contact",
-    hoverClasses: "hover:bg-[#E30066] hover:text-white",
+    hoverClasses: "hover:bg-[#EC008C] hover:text-white",
   },
   {
     label: "Request Quote",
@@ -38,47 +38,62 @@ export default function Footer() {
   return (
     <footer
       data-testid="global-footer"
-      className="w-full border-t-2 border-black bg-white text-black font-sans rounded-none overflow-hidden"
+      className="w-full border-t-2 border-black bg-[#111114] text-white font-sans rounded-none overflow-hidden"
     >
-      {/* Main 3-Zone Responsive Bento Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-12">
-        {/* Zone 1: Brand & Legacy */}
+      {/* CMYK Top Accent Bar */}
+      <div
+        className="grid grid-cols-4 h-1.5 border-b border-neutral-800"
+        aria-hidden="true"
+      >
+        <div className="bg-[#00B7EB]" />
+        <div className="bg-[#EC008C]" />
+        <div className="bg-[#FFD700]" />
+        <div className="bg-black" />
+      </div>
+
+      {/* Main 3-Zone Responsive Grid */}
+      <div className="max-w-[1800px] mx-auto grid grid-cols-1 md:grid-cols-12">
+        {/* Zone 1: Brand & Heritage */}
         <div
           data-testid="footer-zone-brand"
-          className="footer-zone md:col-span-5 border-b-2 md:border-b-0 md:border-r-2 border-black p-8 md:p-12 flex flex-col justify-between gap-8 min-w-0"
+          className="footer-zone md:col-span-5 border-b md:border-b-0 md:border-r border-neutral-800 p-7 sm:p-8 md:p-12 flex flex-col justify-between gap-8 min-w-0"
         >
           <div>
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tighter leading-[0.92] mb-6">
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tighter leading-[0.92] text-white mb-5">
               AURORA FINE ARTS
             </h2>
-            <p className="text-base md:text-lg font-medium text-neutral-800 leading-relaxed max-w-xl">
-              Northeast India&apos;s premier B2B print manufacturer. From
-              high-volume commercial offset to precision packaging, we engineer
-              physical output at absolute scale.
+            <p className="text-base md:text-lg font-medium text-neutral-300 leading-relaxed max-w-xl">
+              Northeast India&apos;s trusted commercial printing press. From
+              high-volume offset books and publications to precision packaging,
+              we deliver consistent quality at scale.
             </p>
           </div>
 
-          <div className="inline-block self-start border-2 border-black bg-neutral-100 px-3 py-1.5 text-xs font-black uppercase tracking-widest rounded-none">
-            [ EST. 1996 // GUWAHATI, ASSAM ]
+          <div className="inline-flex items-center gap-2.5 self-start border border-neutral-700 bg-[#1B1B20] px-3.5 py-2 text-xs font-mono font-bold uppercase tracking-wider text-neutral-100">
+            <span
+              aria-hidden="true"
+              className="w-2.5 h-2.5 shrink-0 bg-[#FFD700] border border-black"
+            />
+            <span>EST. 1983 &bull; GUWAHATI, ASSAM</span>
           </div>
         </div>
 
-        {/* Zone 2: Navigation Map */}
+        {/* Zone 2: Navigation */}
         <div
           data-testid="footer-zone-nav"
-          className="footer-zone md:col-span-3 border-b-2 md:border-b-0 md:border-r-2 border-black p-8 md:p-12 flex flex-col justify-between gap-6 min-w-0"
+          className="footer-zone md:col-span-3 border-b md:border-b-0 md:border-r border-neutral-800 p-7 sm:p-8 md:p-12 flex flex-col justify-between gap-6 min-w-0"
         >
           <div>
-            <h3 className="text-xs font-black tracking-widest uppercase text-neutral-600 mb-6">
-              INDEX
+            <h3 className="text-xs font-mono font-bold tracking-widest uppercase text-neutral-300 mb-5">
+              NAVIGATION
             </h3>
             <nav aria-label="Footer Navigation">
-              <ul className="flex flex-col gap-2">
+              <ul className="flex flex-col gap-1.5">
                 {NAV_LINKS.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className={`min-h-11 flex items-center px-3 py-2 -mx-3 text-xl lg:text-2xl font-black uppercase tracking-tight rounded-none transition-colors duration-75 ${item.hoverClasses}`}
+                      className={`min-h-11 flex items-center px-3 py-2 -mx-3 text-xl lg:text-2xl font-black uppercase tracking-tight text-white rounded-none transition-colors duration-100 ${item.hoverClasses}`}
                     >
                       {item.label}
                     </Link>
@@ -89,84 +104,136 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Zone 3: Support Desk */}
+        {/* Zone 3: Contact Details */}
         <div
           data-testid="footer-zone-support"
-          className="footer-zone md:col-span-4 p-8 md:p-12 flex flex-col justify-between gap-6 min-w-0"
+          className="footer-zone md:col-span-4 p-7 sm:p-8 md:p-12 flex flex-col justify-between gap-5 min-w-0"
         >
           <div>
-            <h3 className="text-xs font-black tracking-widest uppercase text-neutral-600 mb-6">
-              DIRECT DISPATCH
+            <h3 className="text-xs font-mono font-bold tracking-widest uppercase text-neutral-300 mb-5">
+              CONTACT US
             </h3>
 
-            <div className="flex flex-col gap-4">
-              {/* Clickable Bento-Box Button: Email */}
-              <a
-                href="mailto:aurorafinearts14@gmail.com"
-                data-testid="footer-email-btn"
-                className="group border-2 border-black rounded-none p-4 bg-white text-black hover:bg-[#00B7EB] hover:text-black transition-colors duration-150 shadow-[4px_4px_0px_0px_#000000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none flex items-center justify-between gap-3 min-w-0"
-              >
-                <div className="min-w-0">
-                  <span className="block text-[10px] font-black uppercase tracking-widest opacity-70 mb-1">
-                    EMAIL DISPATCH
-                  </span>
-                  <span className="block text-sm lg:text-base font-black break-all">
-                    aurorafinearts14@gmail.com
-                  </span>
-                </div>
-                <span
-                  aria-hidden="true"
-                  className="shrink-0 border-2 border-current px-2 py-0.5 text-xs font-black uppercase"
-                >
-                  ↗
-                </span>
-              </a>
-
-              {/* Clickable Bento-Box Button: Phone */}
+            <div className="flex flex-col gap-3.5">
+              {/* Phone — Cyan Icon Badge */}
               <a
                 href="tel:+917002034353"
                 data-testid="footer-phone-btn"
-                className="group border-2 border-black rounded-none p-4 bg-white text-black hover:bg-[#E30066] hover:text-white transition-colors duration-150 shadow-[4px_4px_0px_0px_#000000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none flex items-center justify-between gap-3 min-w-0"
+                className="group border border-neutral-700 bg-[#1B1B20] hover:border-[#00B7EB] p-3.5 min-h-[64px] flex items-center gap-3.5 transition-colors min-w-0"
               >
-                <div className="min-w-0">
-                  <span className="block text-[10px] font-black uppercase tracking-widest opacity-70 mb-1">
-                    PRESS DESK LINE
+                <div
+                  aria-hidden="true"
+                  className="w-11 h-11 shrink-0 bg-[#00B7EB] text-black border border-black flex items-center justify-center"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="22"
+                    height="22"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="square"
+                    strokeLinejoin="miter"
+                  >
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </div>
+                <div className="min-w-0 flex-1">
+                  <span className="block text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-300">
+                    Phone / WhatsApp
                   </span>
-                  <span className="block text-base lg:text-lg font-black uppercase tracking-tight">
+                  <span className="block text-base lg:text-lg font-black tracking-tight text-white group-hover:text-[#00B7EB] transition-colors whitespace-nowrap">
                     +91 70020 34353
                   </span>
                 </div>
-                <span
+              </a>
+
+              {/* Email — Magenta Icon Badge */}
+              <a
+                href="mailto:aurorafinearts14@gmail.com"
+                data-testid="footer-email-btn"
+                className="group border border-neutral-700 bg-[#1B1B20] hover:border-[#EC008C] p-3.5 min-h-[64px] flex items-center gap-3.5 transition-colors min-w-0"
+              >
+                <div
                   aria-hidden="true"
-                  className="shrink-0 border-2 border-current px-2 py-0.5 text-xs font-black uppercase"
+                  className="w-11 h-11 shrink-0 bg-[#EC008C] text-white border border-black flex items-center justify-center"
                 >
-                  ↗
-                </span>
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="22"
+                    height="22"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="square"
+                    strokeLinejoin="miter"
+                  >
+                    <rect x="2" y="4" width="20" height="16" />
+                    <path d="m22 7-10 6L2 7" />
+                  </svg>
+                </div>
+                <div className="min-w-0 flex-1">
+                  <span className="block text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-300">
+                    Email
+                  </span>
+                  <span className="block text-[13px] sm:text-sm lg:text-base font-black text-white group-hover:text-[#FFD700] transition-colors break-normal">
+                    aurorafinearts14@gmail.com
+                  </span>
+                </div>
+              </a>
+
+              {/* Plant Address — Yellow Icon Badge */}
+              <a
+                href="https://maps.google.com/?q=Aurora+Fine+Arts+Press+Complex+Bamunimaidam+Guwahati"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group border border-neutral-700 bg-[#1B1B20] hover:border-[#FFD700] p-3.5 min-h-[72px] flex items-start gap-3.5 transition-colors min-w-0"
+              >
+                <div
+                  aria-hidden="true"
+                  className="w-11 h-11 shrink-0 bg-[#FFD700] text-black border border-black flex items-center justify-center mt-0.5"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="22"
+                    height="22"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="square"
+                    strokeLinejoin="miter"
+                  >
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </div>
+                <div className="min-w-0 flex-1">
+                  <span className="block text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-300">
+                    Printing Plant
+                  </span>
+                  <address className="not-italic text-sm font-bold text-neutral-100 group-hover:text-[#FFD700] transition-colors leading-snug mt-0.5">
+                    Aurora Fine Arts Press Complex, Industrial Estate,
+                    Bamunimaidam, Guwahati, Assam 781021
+                  </address>
+                </div>
               </a>
             </div>
-          </div>
-
-          {/* Address */}
-          <div className="pt-4 border-t-2 border-black">
-            <span className="block text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-1">
-              PLANT LOCATION
-            </span>
-            <address className="not-italic text-sm font-bold text-neutral-900 leading-snug">
-              Aurora Fine Arts Press Complex, Bamunimaidam, Guwahati, Assam 781021
-            </address>
           </div>
         </div>
       </div>
 
-      {/* Bottom Bar (Sub-Footer) */}
+      {/* Bottom Bar (Preserving pb-20 clearance for floating controls) */}
       <div
         data-testid="footer-bottom-bar"
-        className="border-t-2 border-black flex flex-col md:flex-row justify-between items-center gap-2 px-8 md:px-12 pt-4 pb-20 bg-black text-white text-xs md:text-sm font-bold tracking-widest uppercase text-center md:text-left"
+        className="border-t border-neutral-800 bg-black text-neutral-300"
       >
-        <span>
-          © {new Date().getFullYear()} AURORA FINE ARTS. ALL RIGHTS RESERVED.
-        </span>
-        <span>ENGINEERED IN GUWAHATI.</span>
+        <div className="max-w-[1800px] mx-auto flex flex-col md:flex-row justify-between items-center gap-2 px-7 sm:px-8 md:px-12 pt-5 pb-20 text-xs md:text-sm font-bold tracking-wider uppercase text-center md:text-left">
+          <span>
+            &copy; {new Date().getFullYear()} Aurora Fine Arts. All rights
+            reserved.
+          </span>
+          <span>Bamunimaidam, Guwahati, Assam</span>
+        </div>
       </div>
     </footer>
   );
