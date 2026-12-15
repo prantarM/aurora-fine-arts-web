@@ -1,91 +1,26 @@
-"use client";
-
-import React, { useRef } from "react";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
+import type { Metadata } from "next";
+import React from "react";
 import { Button } from "@/components/ui/Button";
 
-gsap.registerPlugin(useGSAP);
+export const metadata: Metadata = {
+  title: "Contact Us",
+  description:
+    "Connect directly with Aurora Fine Arts Press Complex at Bamunimaidam Industrial Estate, Guwahati — email, phone, plant address, and B2B print manufacturing inquiries.",
+  alternates: {
+    canonical: "/contact",
+  },
+  openGraph: {
+    title: "Contact Us | Aurora Fine Arts",
+    description:
+      "Connect directly with our master press engineers and estimating desk at Bamunimaidam Industrial Estate, Guwahati, Assam.",
+    url: "/contact",
+    type: "website",
+  },
+};
 
 export default function ContactPage() {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      // Transform/opacity-only entrance animations (no layout geometry shift / 0 CLS)
-      gsap.fromTo(
-        ".left-pane-reveal",
-        { y: 12, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.65,
-          stagger: 0.08,
-          ease: "power3.out",
-        }
-      );
-
-      gsap.fromTo(
-        ".svg-blueprint-panel",
-        { y: 10, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.65,
-          stagger: 0.1,
-          ease: "power3.out",
-        }
-      );
-
-      gsap.fromTo(
-        ".contact-bento-item",
-        { y: 12, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.65,
-          stagger: 0.08,
-          ease: "power3.out",
-        }
-      );
-
-      // Continuous mechanical rotation for registration marks & press rollers
-      gsap.to(".svg-rotate-cw", {
-        rotation: 360,
-        duration: 24,
-        repeat: -1,
-        ease: "none",
-        transformOrigin: "50% 50%",
-      });
-
-      gsap.to(".svg-rotate-ccw", {
-        rotation: -360,
-        duration: 18,
-        repeat: -1,
-        ease: "none",
-        transformOrigin: "50% 50%",
-      });
-
-      // Continuous mechanical pulse for CMYK halftone & registration rings
-      gsap.to(".svg-pulse", {
-        scale: 1.08,
-        opacity: 0.8,
-        duration: 1.8,
-        repeat: -1,
-        yoyo: true,
-        stagger: 0.2,
-        ease: "sine.inOut",
-        transformOrigin: "50% 50%",
-      });
-    },
-    { scope: containerRef }
-  );
-
   return (
-    <div
-      ref={containerRef}
-      className="min-h-screen bg-white text-black p-2 sm:p-4 md:p-6 lg:p-8 overflow-x-clip font-sans"
-    >
+    <div className="min-h-screen bg-white text-black p-2 sm:p-4 md:p-6 lg:p-8 overflow-x-clip font-sans">
       <div className="max-w-[1800px] mx-auto w-full flex flex-col gap-6 lg:gap-8">
         {/* MAIN SPLIT-PANE BENTO ARCHITECTURE (grid-cols-1 xl:grid-cols-12) */}
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 lg:gap-8 items-stretch">
@@ -109,7 +44,7 @@ export default function ContactPage() {
               </p>
             </div>
 
-            {/* Quiet, Ambient Mechanical SVG Illustrations at the Bottom */}
+            {/* Quiet, Ambient Mechanical SVG Illustrations at the Bottom (Pure CSS Motion) */}
             <div className="mt-auto pt-8 border-t-2 border-neutral-200 grid grid-cols-1 sm:grid-cols-2 gap-4 opacity-60 hover:opacity-90 transition-opacity duration-300">
               {/* SVG Panel 1: Optical Registration Mark */}
               <div className="svg-blueprint-panel border border-neutral-300 rounded-none p-4 bg-neutral-50/60 flex items-center justify-between gap-4">
@@ -144,7 +79,7 @@ export default function ContactPage() {
                     stroke="#000000"
                     strokeWidth="2"
                   />
-                  <g className="svg-rotate-cw">
+                  <g className="animate-contact-rotate-cw">
                     <circle
                       cx="110"
                       cy="110"
@@ -171,7 +106,7 @@ export default function ContactPage() {
                       fill="#000000"
                     />
                   </g>
-                  <g className="svg-rotate-ccw">
+                  <g className="animate-contact-rotate-ccw">
                     <circle
                       cx="110"
                       cy="110"
@@ -186,7 +121,7 @@ export default function ContactPage() {
                     cy="110"
                     r="9"
                     fill="#E30066"
-                    className="svg-pulse"
+                    className="animate-contact-pulse"
                   />
                 </svg>
               </div>
@@ -214,7 +149,7 @@ export default function ContactPage() {
                     stroke="#000000"
                     strokeWidth="3.5"
                   />
-                  <g className="svg-rotate-cw" style={{ transformOrigin: "82px 62px" }}>
+                  <g className="animate-contact-rotate-cw">
                     <circle
                       cx="82"
                       cy="62"
@@ -227,7 +162,7 @@ export default function ContactPage() {
                     <line x1="82" y1="32" x2="82" y2="92" stroke="#000000" strokeWidth="2" />
                     <line x1="52" y1="62" x2="112" y2="62" stroke="#000000" strokeWidth="2" />
                   </g>
-                  <g className="svg-rotate-ccw" style={{ transformOrigin: "136px 134px" }}>
+                  <g className="animate-contact-rotate-ccw">
                     <circle
                       cx="136"
                       cy="134"
@@ -240,7 +175,7 @@ export default function ContactPage() {
                     <line x1="136" y1="100" x2="136" y2="168" stroke="#000000" strokeWidth="2" />
                     <line x1="102" y1="134" x2="170" y2="134" stroke="#000000" strokeWidth="2" />
                   </g>
-                  <g className="svg-pulse">
+                  <g className="animate-contact-pulse">
                     <circle cx="190" cy="48" r="6" fill="#00B7EB" />
                     <circle cx="212" cy="48" r="4.5" fill="#E30066" />
                     <circle cx="190" cy="70" r="4.5" fill="#E30066" />

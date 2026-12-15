@@ -83,6 +83,26 @@ body {
   }
 }
 
+@keyframes seoTickerMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes contactPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.8;
+  }
+}
+
 @layer utilities {
   .bento-border {
     @apply border-2 border-black;
@@ -127,6 +147,24 @@ body {
   .animate-bindery-clamp {
     animation: binderyClampPress 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   }
+  .animate-seo-ticker {
+    animation: seoTickerMarquee 20s linear infinite;
+  }
+  .animate-contact-rotate-cw {
+    animation: rollerSpinCW 24s linear infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .animate-contact-rotate-ccw {
+    animation: rollerSpinCCW 18s linear infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .animate-contact-pulse {
+    animation: contactPulse 3.6s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -136,7 +174,11 @@ body {
   .animate-roller-ccw,
   .animate-sheet-flow,
   .animate-sheet-flow-delayed,
-  .animate-bindery-clamp {
+  .animate-bindery-clamp,
+  .animate-seo-ticker,
+  .animate-contact-rotate-cw,
+  .animate-contact-rotate-ccw,
+  .animate-contact-pulse {
     animation: none !important;
   }
 }

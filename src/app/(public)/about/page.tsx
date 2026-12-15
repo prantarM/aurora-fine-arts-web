@@ -1,24 +1,30 @@
-"use client";
-
-import React, { useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+import type { Metadata } from "next";
+import React from "react";
 import ResponsiveImage from "@/components/ResponsiveImage";
 import MagneticButton from "@/components/MagneticButton";
 import { Button } from "@/components/ui/Button";
+import {
+  AboutCapabilitiesClient,
+  AboutTimelineClient,
+  type CapabilityCardData,
+  type TimelineMilestone,
+} from "@/components/AboutInteractiveClient";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
-
-interface TimelineMilestone {
-  year: string;
-  title: string;
-  code: string;
-  cmykChannel: "C" | "M" | "Y" | "K";
-  floodBg: string;
-  floodText: string;
-  detail: string;
-}
+export const metadata: Metadata = {
+  title: "About Us",
+  description:
+    "Founded by Munin Misra and Uddhab Pathak, Aurora Fine Arts operates an 18,000 sq. ft. offset, web, digital, and bindery facility at Bamunimaidam Industrial Estate, Guwahati.",
+  alternates: {
+    canonical: "/about",
+  },
+  openGraph: {
+    title: "About Us | Aurora Fine Arts",
+    description:
+      "Over three decades of B2B industrial printing heritage across Northeast India — 18,000 sq. ft. pressroom, 100+ skilled personnel in Guwahati.",
+    url: "/about",
+    type: "website",
+  },
+};
 
 const TIMELINE_MILESTONES: TimelineMilestone[] = [
   {
@@ -73,17 +79,6 @@ const TIMELINE_MILESTONES: TimelineMilestone[] = [
   },
 ];
 
-interface CapabilityCardData {
-  id: string;
-  indexLabel: string;
-  title: string;
-  description: string;
-  channel: string;
-  accentHex: string;
-  hoverClasses: string;
-  badgeHoverClasses: string;
-}
-
 const CAPABILITIES: CapabilityCardData[] = [
   {
     id: "high-volume-offset",
@@ -127,126 +122,8 @@ const CAPABILITIES: CapabilityCardData[] = [
 ];
 
 export default function AboutPage() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const timelineWrapperRef = useRef<HTMLDivElement>(null);
-  const timelineLineFillRef = useRef<HTMLDivElement>(null);
-  const capabilityCardRefs = useRef<(HTMLElement | null)[]>([]);
-
-  const { contextSafe } = useGSAP(
-    () => {
-      // Chronological Timeline ScrollTrigger Animation (non-blocking: all cards start at opacity: 1)
-      if (timelineWrapperRef.current && timelineLineFillRef.current) {
-        const nodes = gsap.utils.toArray<HTMLElement>(".timeline-node-square");
-        const yearBadges = gsap.utils.toArray<HTMLElement>(".timeline-year-badge");
-
-        gsap.set(timelineLineFillRef.current, { height: "0%" });
-        gsap.set(nodes, {
-          backgroundColor: "#FFFFFF",
-          color: "#000000",
-        });
-        gsap.set(yearBadges, {
-          backgroundColor: "#FFFFFF",
-          color: "#000000",
-        });
-
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: timelineWrapperRef.current,
-            start: "top 75%",
-            end: "bottom 65%",
-            scrub: 0.35,
-          },
-        });
-
-        tl.to(
-          timelineLineFillRef.current,
-          {
-            height: "100%",
-            ease: "none",
-            duration: 1,
-          },
-          0
-        );
-
-        const thresholds = [0.02, 0.25, 0.5, 0.75, 0.94];
-
-        TIMELINE_MILESTONES.forEach((milestone, index) => {
-          const atTime = thresholds[index];
-          const nodeEl = nodes[index];
-          const badgeEl = yearBadges[index];
-
-          if (nodeEl) {
-            tl.to(
-              nodeEl,
-              {
-                backgroundColor: milestone.floodBg,
-                color: milestone.floodText,
-                duration: 0.08,
-                ease: "power3.out",
-              },
-              atTime
-            );
-          }
-
-          if (badgeEl) {
-            tl.to(
-              badgeEl,
-              {
-                backgroundColor: milestone.floodBg,
-                color: milestone.floodText,
-                duration: 0.08,
-                ease: "power4.out",
-              },
-              atTime
-            );
-          }
-        });
-      }
-    },
-    { scope: containerRef }
-  );
-
-  // Magnetic Hover Physics for Section 3 Capability Cards
-  const handleCardMouseMove = contextSafe(
-    (e: React.MouseEvent<HTMLElement>, index: number) => {
-      const card = capabilityCardRefs.current[index];
-      if (!card) return;
-
-      const rect = card.getBoundingClientRect();
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + rect.height / 2;
-
-      const deltaX = (e.clientX - centerX) * 0.12;
-      const deltaY = (e.clientY - centerY) * 0.12;
-
-      gsap.to(card, {
-        x: deltaX,
-        y: deltaY,
-        duration: 0.4,
-        ease: "power3.out",
-        overwrite: "auto",
-      });
-    }
-  );
-
-  const handleCardMouseLeave = contextSafe((index: number) => {
-    const card = capabilityCardRefs.current[index];
-    if (!card) return;
-
-    gsap.to(card, {
-      x: 0,
-      y: 0,
-      duration: 0.7,
-      ease: "elastic.out(1, 0.3)",
-      overwrite: "auto",
-    });
-  });
-
   return (
-    <div
-      ref={containerRef}
-      className="min-h-screen bg-white text-black p-2 sm:p-4 md:p-6 lg:p-8 overflow-x-clip font-sans"
-    >
+    <div className="min-h-screen bg-white text-black p-2 sm:p-4 md:p-6 lg:p-8 overflow-x-clip font-sans">
       <div className="max-w-[1800px] mx-auto w-full flex flex-col">
         <div className="flex flex-col">
           {/* ================================================================= */}
@@ -310,12 +187,12 @@ export default function AboutPage() {
               </div>
             </div>
 
-            {/* Right Pane (lg:col-span-5) — Large Image Placeholder (Bento Box) */}
+            {/* Right Pane (lg:col-span-5) — Large Pressroom Image (Bento Box) */}
             <div
               data-testid="about-image-placeholder"
               className="summary-reveal col-span-1 lg:col-span-5 border-2 border-black rounded-none bg-[#EDEDEA] relative min-h-[380px] sm:min-h-[460px] lg:min-h-full overflow-hidden [contain:content] flex flex-col justify-between p-6 sm:p-8 group"
             >
-              {/* Industrial Pressroom Photography + Blueprint Grid Overlay */}
+              {/* Industrial Pressroom Photography */}
               <div className="absolute inset-0 w-full h-full smooth-gpu-zoom">
                 <ResponsiveImage
                   basePath="/images/machinery/10-offset-press-komori-lithrone-gl-437"
@@ -368,7 +245,7 @@ export default function AboutPage() {
             aria-label="History and Animated Chronology"
             className="foundation-section flex flex-col lg:flex-row items-start gap-12 mt-24"
           >
-            {/* Left Side (Narrative) */}
+            {/* Left Side (Static Narrative RSC) */}
             <div className="w-full lg:w-5/12 static lg:sticky lg:top-32 self-start border-2 border-black rounded-none bg-white p-6 sm:p-10 md:p-12">
               <div className="foundation-reveal inline-block border-2 border-black px-3 py-1 mb-6 bg-[#FFD700] text-black text-xs font-black uppercase tracking-widest rounded-none">
                 CHRONOLOGY // 1983 — PRESENT
@@ -413,71 +290,8 @@ export default function AboutPage() {
               </div>
             </div>
 
-            {/* Right Side (The Vertical Chronological Timeline) */}
-            <div
-              ref={timelineWrapperRef}
-              data-testid="chronology-timeline"
-              className="w-full lg:w-7/12 relative pl-12 sm:pl-16 md:pl-20 py-2"
-            >
-              {/* Vertical Track Container */}
-              <div
-                aria-hidden="true"
-                className="absolute left-5 sm:left-6 md:left-8 top-0 bottom-0 w-1 bg-neutral-200 -translate-x-1/2"
-              >
-                {/* Solid Vertical Black Line that animates height from 0% to 100% */}
-                <div
-                  ref={timelineLineFillRef}
-                  data-testid="timeline-progress-line"
-                  className="w-full bg-black origin-top"
-                  style={{ height: "0%" }}
-                />
-              </div>
-
-              {/* 5 Chronological Nodes */}
-              <div className="flex flex-col gap-10 sm:gap-12">
-                {TIMELINE_MILESTONES.map((item, idx) => (
-                  <div
-                    key={item.year}
-                    data-testid={`timeline-node-${idx}`}
-                    className="relative flex items-start"
-                  >
-                    {/* Geometric Node Square positioned directly on the vertical line */}
-                    <div
-                      className="timeline-node-square absolute -left-7 sm:-left-10 md:-left-12 top-6 -translate-x-1/2 w-10 h-10 sm:w-12 sm:h-12 border-2 border-black rounded-none bg-white text-black flex items-center justify-center font-black text-xs sm:text-sm z-10 shadow-[4px_4px_0px_0px_#000000]"
-                      aria-hidden="true"
-                    >
-                      {item.cmykChannel}
-                    </div>
-
-                    {/* Horizontal Connector Tick */}
-                    <div
-                      aria-hidden="true"
-                      className="absolute -left-2 sm:-left-4 md:-left-6 top-11 w-2 sm:w-4 md:w-6 h-[2px] bg-black"
-                    />
-
-                    {/* Node Bento Card */}
-                    <article className="timeline-node-content w-full min-w-0 border-2 border-black rounded-none bg-white p-5 sm:p-8 shadow-[6px_6px_0px_0px_#000000]">
-                      <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 mb-4 pb-3 border-b-2 border-black">
-                        <span className="timeline-year-badge text-lg sm:text-2xl font-black uppercase tracking-tighter px-2.5 sm:px-3 py-1 border-2 border-black rounded-none bg-white text-black">
-                          {item.year}
-                        </span>
-                        <span className="text-[11px] sm:text-xs font-black uppercase tracking-widest text-neutral-600">
-                          {item.code}
-                        </span>
-                      </div>
-
-                      <h3 className="text-xl sm:text-3xl font-black uppercase tracking-tight leading-tight mb-3 break-words">
-                        {item.title}
-                      </h3>
-
-                      <p className="text-base sm:text-lg font-medium text-neutral-800 leading-relaxed">
-                        {item.detail}
-                      </p>
-                    </article>
-                  </div>
-                ))}
-              </div>
-            </div>
+            {/* Right Side (Interactive GSAP Scroll-Linked Chronology Island) */}
+            <AboutTimelineClient milestones={TIMELINE_MILESTONES} />
           </section>
 
           {/* ================================================================= */}
@@ -487,7 +301,7 @@ export default function AboutPage() {
             aria-label="Our Manufacturing Capabilities"
             className="capabilities-section mt-24"
           >
-            {/* Section Header Bento Bar */}
+            {/* Section Header Bento Bar (Static RSC) */}
             <div className="border-2 border-black rounded-none bg-white p-6 sm:p-10 mb-6 lg:mb-8 flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
               <div>
                 <span className="inline-block text-xs font-black uppercase tracking-widest border-2 border-black px-3 py-1 mb-4 bg-white">
@@ -502,59 +316,12 @@ export default function AboutPage() {
               </p>
             </div>
 
-            {/* 3-Column Bento-Box Grid (grid-cols-1 md:grid-cols-3) */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-              {CAPABILITIES.map((cap, idx) => (
-                <article
-                  key={cap.id}
-                  ref={(el) => {
-                    capabilityCardRefs.current[idx] = el;
-                  }}
-                  onMouseMove={(e) => handleCardMouseMove(e, idx)}
-                  onMouseLeave={() => handleCardMouseLeave(idx)}
-                  data-testid={`capability-card-${idx}`}
-                  className={`capability-card group border-2 border-black rounded-none bg-white p-8 sm:p-10 flex flex-col justify-between min-h-[320px] sm:min-h-[360px] transition-colors duration-200 cursor-pointer will-change-transform ${cap.hoverClasses}`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 pb-4 mb-6 border-b-2 border-black">
-                      <span
-                        className={`text-xs font-black uppercase tracking-widest px-3 py-1 border-2 border-black rounded-none bg-white text-black transition-colors duration-200 ${cap.badgeHoverClasses}`}
-                      >
-                        {cap.indexLabel}
-                      </span>
-                      <span className="text-xs font-black uppercase tracking-widest text-neutral-500 group-hover:text-black transition-colors">
-                        {cap.channel}
-                      </span>
-                    </div>
-
-                    <h3 className="text-3xl sm:text-4xl font-black uppercase tracking-tighter leading-none mb-4">
-                      {cap.title}
-                    </h3>
-
-                    <p className="text-lg sm:text-xl font-medium text-neutral-900 leading-relaxed">
-                      {cap.description}
-                    </p>
-                  </div>
-
-                  <div className="pt-6 mt-8 border-t-2 border-black flex items-center justify-between">
-                    <span className="text-xs font-black uppercase tracking-widest">
-                      SPECIFICATION READY
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="w-6 h-6 border-2 border-black flex items-center justify-center font-black text-xs transition-transform duration-200 group-hover:translate-x-1"
-                      style={{ backgroundColor: cap.accentHex }}
-                    >
-                      &rarr;
-                    </span>
-                  </div>
-                </article>
-              ))}
-            </div>
+            {/* Interactive 3-Column Bento Grid Island */}
+            <AboutCapabilitiesClient capabilities={CAPABILITIES} />
           </section>
 
           {/* ================================================================= */}
-          {/* BOTTOM CTA BENTO BLOCK                                            */}
+          {/* BOTTOM CTA BENTO BLOCK (Static RSC)                               */}
           {/* ================================================================= */}
           <section className="mt-24 border-2 border-black rounded-none bg-black text-white p-6 sm:p-10 flex flex-col md:flex-row justify-between items-center gap-6">
             <div>

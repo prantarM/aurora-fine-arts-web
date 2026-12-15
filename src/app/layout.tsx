@@ -10,9 +10,18 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aurorafinearts.com"),
-  title: "Aurora Fine Arts | Print.Work",
+  title: {
+    default: "Aurora Fine Arts | Industrial Offset, Web & Commercial Printing",
+    template: "%s | Aurora Fine Arts",
+  },
   description:
     "Northeast India's premier B2B offset, web, and commercial print manufacturer since 1996.",
+  openGraph: {
+    siteName: "Aurora Fine Arts",
+    type: "website",
+    locale: "en_IN",
+    url: "https://aurorafinearts.com",
+  },
   icons: {
     icon: [{ url: "/logo.svg", type: "image/svg+xml" }],
     shortcut: "/logo.svg",

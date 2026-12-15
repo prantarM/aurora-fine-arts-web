@@ -1,18 +1,32 @@
-import { client } from "@/sanity/lib/client";
-import { heroQuery, machineryQuery, servicesQuery, featuredProductsQuery } from "@/sanity/lib/queries";
+import type { Metadata } from "next";
 import HomeClient from "@/components/HomeClient";
 
-// Revalidate every 60 seconds
-export const revalidate = 60;
+export const metadata: Metadata = {
+  title: {
+    absolute: "Aurora Fine Arts | Industrial Offset, Web & Commercial Printing",
+  },
+  description:
+    "Northeast India's premier B2B offset, web, digital, and commercial print manufacturer since 1996. Operating an 18,000 sq. ft. facility in Bamunimaidam, Guwahati.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Aurora Fine Arts | Industrial Offset, Web & Commercial Printing",
+    description:
+      "Northeast India's premier B2B offset, web, digital, and commercial print manufacturer since 1996.",
+    url: "/",
+    type: "website",
+  },
+};
 
-const MOCK_HERO = {
+const HERO_DATA = {
   headline: "AURORA FINE ARTS.",
   subheadline:
     "A 30-year legacy of industrial printing. We don't just offer services; we are the heavy-iron manufacturer behind them. From high-volume commercial offset to precision packaging, if it requires ink, paper, and scale, we engineer and produce it entirely in-house.",
   backgroundMediaUrl: "",
 };
 
-const MOCK_SERVICES = [
+const CORE_SERVICES = [
   {
     _id: "1",
     title: "OFFSET PRINTING",
@@ -28,7 +42,8 @@ const MOCK_SERVICES = [
   {
     _id: "2",
     title: "COMMERCIAL & BULK PRINT",
-    description: "High-volume calendars, brochures, periodicals, and promotional displays.",
+    description:
+      "High-volume calendars, brochures, periodicals, and promotional displays.",
     icon: "C/P",
     badge: "C/P",
     image: "/images/home/02-commercial-bulk-print",
@@ -51,7 +66,7 @@ const MOCK_SERVICES = [
   },
 ];
 
-const MOCK_MACHINERY = [
+const FEATURED_MACHINERY = [
   {
     _id: "m1",
     pressName: "KOMORI LITHRONE GL-437 (GL37)",
@@ -84,7 +99,7 @@ const MOCK_MACHINERY = [
   },
 ];
 
-const MOCK_PRODUCTS = [
+const FEATURED_PRODUCTS = [
   {
     _id: "p1",
     title: "Premium Calendars",
@@ -111,76 +126,13 @@ const MOCK_PRODUCTS = [
   },
 ];
 
-export default async function Home() {
-  let hero,
-    services,
-    machinery: Record<string, unknown>[] | undefined,
-    products: Record<string, unknown>[] | undefined;
-
-  try {
-    hero = await client.fetch(heroQuery);
-    services = await client.fetch(servicesQuery);
-    machinery = await client.fetch(machineryQuery);
-    products = await client.fetch(featuredProductsQuery);
-  } catch (e) {
-    console.warn("Sanity fetch failed, using mock data.");
-  }
-
-  // Fallback to mock data if empty (e.g. project uninitialized)
-  const activeHero = {
-    ...(hero || MOCK_HERO),
-    backgroundMediaUrl: "",
-  };
-  const rawServices = services?.length ? services : MOCK_SERVICES;
-  const activeServices = rawServices.slice(0, 3).map((s: any, idx: number) => {
-    const fallback = MOCK_SERVICES[idx] || MOCK_SERVICES[0];
-    const isLegacyPackaging =
-      typeof s?.title === "string" &&
-      s.title.trim().toUpperCase() === "CUSTOM PACKAGING";
-
-    return {
-      ...fallback,
-      ...s,
-      title: isLegacyPackaging
-        ? "COMMERCIAL & BULK PRINT"
-        : s?.title || fallback.title,
-      description: isLegacyPackaging
-        ? "High-volume calendars, brochures, periodicals, and promotional displays."
-        : s?.description || fallback.description,
-      icon: isLegacyPackaging ? "C/P" : s?.icon || fallback.icon,
-      badge: isLegacyPackaging ? "C/P" : s?.badge || s?.icon || fallback.badge,
-      image: fallback.image,
-      hoverImageUrl: fallback.hoverImageUrl,
-      has1200: fallback.has1200,
-      accentColor: fallback.accentColor,
-      href: s?.href || fallback.href,
-    };
-  });
-  const activeMachinery = MOCK_MACHINERY.map((fallback, idx) => {
-    const remote = machinery?.[idx];
-    return {
-      ...remote,
-      ...fallback,
-      imageUrl: fallback.imageUrl,
-      placeholderImageUrl: fallback.placeholderImageUrl,
-      has1200: fallback.has1200,
-    };
-  });
-  const activeProducts = MOCK_PRODUCTS.map((fallback, idx) => {
-    const remote = products?.[idx];
-    return {
-      ...remote,
-      ...fallback,
-      imageUrl: fallback.imageUrl,
-    };
-  });
-
+export default function Home() {
   return (
-    <HomeClient 
-      hero={activeHero} 
-      services={activeServices} 
-      machinery={activeMachinery} 
-      products={activeProducts}
+    <HomeClient
+      hero={HERO_DATA}
+      services={CORE_SERVICES}
+      machinery={FEATURED_MACHINERY}
+      products={FEATURED_PRODUCTS}
     />
   );
 }

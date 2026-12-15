@@ -3,12 +3,20 @@ import Link from "next/link";
 import MagneticButton from "@/components/MagneticButton";
 import ResponsiveImage from "@/components/ResponsiveImage";
 
-export const revalidate = 60;
-
 export const metadata: Metadata = {
-  title: "Manufacturing Services | Aurora Fine Arts",
+  title: "Manufacturing Services",
   description:
     "Our core manufacturing services — a comprehensive showcase of our high-volume offset, web, digital, and automated bindery capabilities.",
+  alternates: {
+    canonical: "/services",
+  },
+  openGraph: {
+    title: "Manufacturing Services | Aurora Fine Arts",
+    description:
+      "High-volume offset, web, digital, and automated bindery manufacturing services in Bamunimaidam, Guwahati.",
+    url: "/services",
+    type: "website",
+  },
 };
 
 export interface ServiceCardItem {
@@ -171,7 +179,7 @@ export const EXTENDED_CAPABILITIES: ExtendedCapabilitySpec[] = [
   },
 ];
 
-export default async function ServicesPage() {
+export default function ServicesPage() {
   return (
     <div className="min-h-screen bg-white text-black p-2 sm:p-4 md:p-6 lg:p-8 overflow-x-clip font-sans">
       <div className="max-w-[1800px] mx-auto pb-20">

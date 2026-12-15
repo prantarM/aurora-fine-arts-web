@@ -1,69 +1,100 @@
-"use client";
-
-import React, { useRef } from "react";
+import React from "react";
+import Link from "next/link";
 import ResponsiveImage from "./ResponsiveImage";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import MagneticButton from "./MagneticButton";
 import WhyChooseUs from "./WhyChooseUs";
 import HeroManufacturingConveyor from "./HeroManufacturingConveyor";
 import { Button } from "./ui/Button";
-import Link from "next/link";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+export interface HomeHeroData {
+  headline: string;
+  subheadline: string;
+  backgroundMediaUrl?: string;
+}
+
+export interface HomeServiceItem {
+  _id?: string;
+  title: string;
+  description: string;
+  icon?: string;
+  badge?: string;
+  image?: string;
+  hoverImageUrl?: string;
+  has1200?: boolean;
+  accentColor?: string;
+  href?: string;
+}
+
+export interface HomeMachineryItem {
+  _id?: string;
+  pressName?: string;
+  machineName?: string;
+  alt?: string;
+  capacity?: string;
+  technicalSpecs?: string[];
+  imageUrl?: string;
+  placeholderImageUrl?: string;
+  has1200?: boolean;
+}
+
+export interface HomeProductItem {
+  _id?: string;
+  title: string;
+  alt?: string;
+  shortDescription?: string;
+  imageUrl: string;
+  has1200?: boolean;
+  accentColor?: string;
+}
 
 const TICKER_CONTENT =
   "/// HIGH-VOLUME OFFSET /// LARGE-FORMAT OFFSET /// FINE BINDERY /// PRE-PRESS ENGINEERING /// END-TO-END CTP TO BINDERY ";
 
-export default function HomeClient({ hero, services, machinery, products }: { hero: any, services: any, machinery: any, products: any }) {
-  const containerRef = useRef<HTMLDivElement>(null);
+const CORE_CAPABILITY_FALLBACKS: HomeServiceItem[] = [
+  {
+    title: "OFFSET PRINTING",
+    badge: "O/P",
+    description: "High-volume, impeccable color fidelity. The industrial standard.",
+    image: "/images/home/01-offset-printing",
+    has1200: true,
+    accentColor: "#00B7EB",
+    href: "/services",
+  },
+  {
+    title: "COMMERCIAL & BULK PRINT",
+    badge: "C/P",
+    description: "High-volume calendars, brochures, periodicals, and promotional displays.",
+    image: "/images/home/02-commercial-bulk-print",
+    has1200: false,
+    accentColor: "#E30066",
+    href: "/services",
+  },
+  {
+    title: "FINE BINDING",
+    badge: "F/B",
+    description: "Smyth sewing, perfect binding, and foil stamping.",
+    image: "/images/home/03-fine-binding",
+    has1200: false,
+    accentColor: "#FFD700",
+    href: "/services",
+  },
+];
 
-  useGSAP(() => {
-    // Industrial SEO Ticker (Seamless Loop)
-    gsap.to(".seo-ticker-track", {
-      xPercent: -50,
-      repeat: -1,
-      ease: "none",
-      duration: 20,
-    });
-  }, { scope: containerRef });
-
-  const CORE_CAPABILITY_FALLBACKS = [
-    {
-      title: "OFFSET PRINTING",
-      badge: "O/P",
-      description: "High-volume, impeccable color fidelity. The industrial standard.",
-      image: "/images/home/01-offset-printing",
-      has1200: true,
-      accentColor: "#00B7EB",
-      href: "/services",
-    },
-    {
-      title: "COMMERCIAL & BULK PRINT",
-      badge: "C/P",
-      description: "High-volume calendars, brochures, periodicals, and promotional displays.",
-      image: "/images/home/02-commercial-bulk-print",
-      has1200: false,
-      accentColor: "#E30066",
-      href: "/services",
-    },
-    {
-      title: "FINE BINDING",
-      badge: "F/B",
-      description: "Smyth sewing, perfect binding, and foil stamping.",
-      image: "/images/home/03-fine-binding",
-      has1200: false,
-      accentColor: "#FFD700",
-      href: "/services",
-    },
-  ];
-
+export default function HomeClient({
+  hero,
+  services,
+  machinery,
+  products,
+}: {
+  hero: HomeHeroData;
+  services: HomeServiceItem[];
+  machinery: HomeMachineryItem[];
+  products: HomeProductItem[];
+}) {
   return (
-    <div ref={containerRef} className="min-h-screen bg-white text-black p-2 sm:p-4 md:p-6 lg:p-8 overflow-x-clip">
+    <div className="min-h-screen bg-white text-black p-2 sm:p-4 md:p-6 lg:p-8 overflow-x-clip">
       {/* Container - Rigid Bento Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-4 md:gap-6 lg:gap-8 max-w-[1800px] mx-auto">
-        
         {/* HERO SECTION */}
         <section className="col-span-1 md:col-span-2 xl:col-span-12 relative w-full overflow-hidden border-2 border-black bg-white shadow-[6px_6px_0px_0px_#000] p-6 sm:p-10 md:p-14 lg:p-16 min-h-[460px] sm:min-h-[520px] lg:min-h-[580px] flex flex-col justify-between [contain:content]">
           {/* Auto-Transitioning Minimalist Background Illustration (z-0) */}
@@ -72,7 +103,7 @@ export default function HomeClient({ hero, services, machinery, products }: { he
           {/* Foreground Hero Typography & CTAs (z-10) */}
           <div className="relative z-10 max-w-4xl my-auto">
             <div className="hero-text inline-block bg-black text-white font-mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] px-3 py-1.5 mb-6">
-              /// 100% IN-HOUSE PRINT MANUFACTURING
+              {"/// 100% IN-HOUSE PRINT MANUFACTURING"}
             </div>
             <h1 className="hero-text text-5xl sm:text-7xl md:text-8xl lg:text-[6.25rem] font-black uppercase tracking-tighter leading-[0.92] text-black mb-6">
               {hero.headline}
@@ -97,12 +128,12 @@ export default function HomeClient({ hero, services, machinery, products }: { he
           </div>
         </section>
 
-        {/* INDUSTRIAL SEO TICKER (THE BRIDGE) */}
+        {/* INDUSTRIAL SEO TICKER (THE BRIDGE) — Pure GPU CSS Marquee */}
         <div
           aria-label="Industrial Manufacturing Capabilities"
           className="col-span-1 md:col-span-2 xl:col-span-12 w-full border-y-2 border-black bg-black text-white overflow-hidden py-3 lg:py-4 flex items-center"
         >
-          <div className="seo-ticker-track flex w-max shrink-0 text-xl md:text-3xl font-black uppercase tracking-widest whitespace-nowrap">
+          <div className="seo-ticker-track animate-seo-ticker flex w-max shrink-0 text-xl md:text-3xl font-black uppercase tracking-widest whitespace-nowrap">
             <span className="shrink-0 whitespace-pre">{TICKER_CONTENT}</span>
             <span className="shrink-0 whitespace-pre" aria-hidden="true">
               {TICKER_CONTENT}
@@ -123,7 +154,7 @@ export default function HomeClient({ hero, services, machinery, products }: { he
               EXPLORE OUR SERVICES
             </Button>
           </div>
-          {products.slice(0, 3).map((product: any, idx: number) => {
+          {products.slice(0, 3).map((product, idx) => {
             const cmykOverlayColors = ["#00B7EB", "#E30066", "#FFD700"];
             const overlayColor =
               product.accentColor || cmykOverlayColors[idx % cmykOverlayColors.length];
@@ -197,18 +228,18 @@ export default function HomeClient({ hero, services, machinery, products }: { he
           className="col-span-1 md:col-span-2 xl:col-span-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
           {(services?.length ? services.slice(0, 3) : CORE_CAPABILITY_FALLBACKS).map(
-            (service: any, index: number) => {
+            (service, index) => {
               const fallback =
                 CORE_CAPABILITY_FALLBACKS[index % CORE_CAPABILITY_FALLBACKS.length];
               const card = {
                 _id: service._id || `capability-${index + 1}`,
                 title: service.title || fallback.title,
-                badge: service.badge || service.icon || fallback.badge,
+                badge: service.badge || service.icon || fallback.badge || "",
                 description: service.description || fallback.description,
-                image: service.image || fallback.image,
-                has1200: service.has1200 ?? fallback.has1200,
-                accentColor: service.accentColor || fallback.accentColor,
-                href: service.href || fallback.href,
+                image: service.image || fallback.image || "",
+                has1200: service.has1200 ?? Boolean(fallback.has1200),
+                accentColor: service.accentColor || fallback.accentColor || "#00B7EB",
+                href: service.href || fallback.href || "/services",
               };
 
               const isMagenta = card.accentColor === "#E30066";
@@ -229,7 +260,7 @@ export default function HomeClient({ hero, services, machinery, products }: { he
                   key={card._id}
                   className={`bento-item ${responsiveColSpan} group relative overflow-hidden [contain:content] border-2 border-black bg-[#EDEDEA] min-h-[380px] sm:min-h-[420px] lg:min-h-[460px] flex flex-col justify-between p-4 sm:p-6 rounded-none`}
                 >
-                  {/* Full-Bleed GPU-Accelerated Machinery Action Image */}
+                  {/* Full-Bleed Machinery Action Image */}
                   <div className="absolute inset-0 z-0 overflow-hidden bg-[#EDEDEA]">
                     <div className="relative w-full h-full smooth-gpu-zoom">
                       <ResponsiveImage
@@ -309,7 +340,7 @@ export default function HomeClient({ hero, services, machinery, products }: { he
             </MagneticButton>
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-2">
-            {machinery.map((mach: any, index: number) => {
+            {machinery.map((mach, index) => {
               const machAccentColor = index % 2 === 0 ? "#00B7EB" : "#E30066";
               const isMagenta = index % 2 !== 0;
               const pillHoverClasses = isMagenta
@@ -331,12 +362,13 @@ export default function HomeClient({ hero, services, machinery, products }: { he
                   <div className="absolute inset-0 z-0 overflow-hidden bg-[#EDEDEA]">
                     <div className="absolute inset-0 w-full h-full smooth-gpu-zoom">
                       <ResponsiveImage
-                        basePath={mach.imageUrl || mach.placeholderImageUrl}
+                        basePath={mach.imageUrl || mach.placeholderImageUrl || ""}
                         has1200={Boolean(mach.has1200)}
                         alt={
                           mach.alt ||
                           mach.machineName ||
-                          mach.pressName
+                          mach.pressName ||
+                          "Industrial Press"
                         }
                         sizes="(max-width: 1024px) 100vw, 50vw"
                         className="w-full h-full object-cover object-center smooth-gpu-filter"
@@ -364,7 +396,7 @@ export default function HomeClient({ hero, services, machinery, products }: { he
                         {mach.capacity}
                       </p>
                       <ul className="bento-content flex flex-wrap gap-1.5 sm:gap-2">
-                        {mach.technicalSpecs?.map((spec: string, i: number) => (
+                        {mach.technicalSpecs?.map((spec, i) => (
                           <li
                             key={i}
                             className={`text-[10px] sm:text-xs font-mono font-bold border border-black px-2 py-1 uppercase bg-white text-black transition-colors duration-300 ${pillHoverClasses}`}
@@ -380,7 +412,6 @@ export default function HomeClient({ hero, services, machinery, products }: { he
             })}
           </div>
         </section>
-
       </div>
     </div>
   );

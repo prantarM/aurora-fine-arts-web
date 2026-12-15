@@ -9,5 +9,7 @@
   "/_not-found/page": "/_not-found",
   "/api/quote/route": "/api/quote",
   "/maintenance/page": "/maintenance",
+  "/robots.txt/route": "/robots.txt",
+  "/sitemap.xml/route": "/sitemap.xml",
   "/studio/[[...tool]]/page": "/studio/[[...tool]]"
 }

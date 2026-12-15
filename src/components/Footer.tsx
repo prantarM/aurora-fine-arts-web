@@ -1,12 +1,5 @@
-"use client";
-
-import React, { useRef } from "react";
+import React from "react";
 import Link from "next/link";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const NAV_LINKS = [
   {
@@ -42,32 +35,8 @@ const NAV_LINKS = [
 ];
 
 export default function Footer() {
-  const footerRef = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const zones = gsap.utils.toArray<HTMLElement>(".footer-zone");
-      gsap.set(zones, { y: 50, opacity: 0 });
-
-      gsap.to(zones, {
-        y: 0,
-        opacity: 1,
-        duration: 0.8,
-        stagger: 0.15,
-        ease: "power4.out",
-        scrollTrigger: {
-          trigger: footerRef.current,
-          start: "top 92%",
-          toggleActions: "play none none none",
-        },
-      });
-    },
-    { scope: footerRef }
-  );
-
   return (
     <footer
-      ref={footerRef}
       data-testid="global-footer"
       className="w-full border-t-2 border-black bg-white text-black font-sans rounded-none overflow-hidden"
     >
@@ -135,7 +104,7 @@ export default function Footer() {
               <a
                 href="mailto:aurorafinearts14@gmail.com"
                 data-testid="footer-email-btn"
-                className="group border-2 border-black rounded-none p-4 bg-white text-black hover:bg-[#00B7EB] hover:text-white transition-colors duration-150 shadow-[4px_4px_0px_0px_#000000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none flex items-center justify-between gap-3 min-w-0"
+                className="group border-2 border-black rounded-none p-4 bg-white text-black hover:bg-[#00B7EB] hover:text-black transition-colors duration-150 shadow-[4px_4px_0px_0px_#000000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none flex items-center justify-between gap-3 min-w-0"
               >
                 <div className="min-w-0">
                   <span className="block text-[10px] font-black uppercase tracking-widest opacity-70 mb-1">

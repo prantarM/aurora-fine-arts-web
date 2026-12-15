@@ -1,31 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { groq } from "next-sanity";
-import { client } from "@/sanity/lib/client";
 import FlowingPaperBackground from "@/components/FlowingPaperBackground";
 import { type MachineryItem } from "@/components/MachineryCard";
 import ResponsiveImage from "@/components/ResponsiveImage";
 import { Button } from "@/components/ui/Button";
 
-export const revalidate = 60;
-
 export const metadata: Metadata = {
-  title: "Machinery Inventory | Aurora Fine Arts",
+  title: "Machinery Inventory",
   description:
     "Explore our high-speed industrial offset, digital, prepress, and bindery machinery inventory in Bamunimaidam, Guwahati.",
+  alternates: {
+    canonical: "/machinery",
+  },
+  openGraph: {
+    title: "Machinery Inventory | Aurora Fine Arts",
+    description:
+      "Explore our Komori Lithrone GL-437, Enthrone 429, 4-Hi web offset, Thermostar T9 CTP, Polar 92 EM, and Welbound 6-clamp bindery fleet.",
+    url: "/machinery",
+    type: "website",
+  },
 };
 
 const getMachineryImagePath = (slug: string) =>
   `/images/machinery/${slug}`;
-
-export const MACHINERY_GROQ_QUERY = groq`*[_type == "machinery"] | order(_createdAt asc) {
-  _id,
-  "name": coalesce(machineName, pressName),
-  "machineName": coalesce(machineName, pressName),
-  capacity,
-  technicalSpecs,
-  "imageUrl": coalesce(image.asset->url, placeholderImage.asset->url)
-}`;
 
 export const MACHINERY_INVENTORY: MachineryItem[] = [
   {
@@ -311,26 +308,9 @@ const getAccentBadgeClasses = (accentColor?: string, index = 0) => {
   return cycle[index % cycle.length];
 };
 
-async function getMachineryInventory(): Promise<MachineryItem[]> {
-  try {
-    const data = await client.fetch<MachineryItem[]>(MACHINERY_GROQ_QUERY);
-    if (Array.isArray(data) && data.length === 11) {
-      return MACHINERY_INVENTORY.map((verifiedItem, idx) => ({
-        ...data[idx],
-        ...verifiedItem,
-        imageUrl: verifiedItem.imageUrl || data[idx]?.imageUrl,
-      }));
-    }
-  } catch (error) {
-    console.warn("Sanity fetch fallback triggered for /machinery:", error);
-  }
-  return MACHINERY_INVENTORY;
-}
-
-export default async function MachineryPage() {
-  const machinery = await getMachineryInventory();
-  const flagshipMachine = machinery[0] || MACHINERY_INVENTORY[0];
-  const standardMachines = machinery.slice(1);
+export default function MachineryPage() {
+  const flagshipMachine = MACHINERY_INVENTORY[0];
+  const standardMachines = MACHINERY_INVENTORY.slice(1);
 
   return (
     <div className="relative isolate min-h-screen text-black p-2 sm:p-4 md:p-6 lg:p-8 overflow-x-clip font-sans">
