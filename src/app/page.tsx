@@ -12,21 +12,6 @@ const MOCK_HERO = {
   backgroundMediaUrl: "",
 };
 
-const HOME_SERVICE_IMAGE_ALIASES: Record<string, string> = {
-  "01 OFFSET PRINTING.webp": "01 OFFSET PRINTING.webp",
-  "01  OFFSET PRINTING.webp": "01 OFFSET PRINTING.webp",
-  "01 OFFSET PRINTING.png": "01 OFFSET PRINTING.webp",
-  "02 COMMERCIAL & BULK PRINT.webp": "02 COMMERCIAL & BULK PRINT.webp",
-  "02  COMMERCIAL & BULK PRINT.webp": "02 COMMERCIAL & BULK PRINT.webp",
-  "02 COMMERCIAL & BULK PRINT.png": "02 COMMERCIAL & BULK PRINT.webp",
-  "03 FINE BINDING.webp": "03 FINE BINDING.webp",
-  "03  FINE BINDING.webp": "03 FINE BINDING.webp",
-  "03 FINE BINDING.png": "03 FINE BINDING.webp",
-};
-
-const getHomeServiceImagePath = (file: string) =>
-  `/Aurora Home Services/${HOME_SERVICE_IMAGE_ALIASES[file] ?? file}`;
-
 const MOCK_SERVICES = [
   {
     _id: "1",
@@ -34,8 +19,9 @@ const MOCK_SERVICES = [
     description: "High-volume, impeccable color fidelity. The industrial standard.",
     icon: "O/P",
     badge: "O/P",
-    image: getHomeServiceImagePath("01 OFFSET PRINTING.webp"),
-    hoverImageUrl: getHomeServiceImagePath("01 OFFSET PRINTING.webp"),
+    image: "/images/home/01-offset-printing",
+    hoverImageUrl: "/images/home/01-offset-printing",
+    has1200: true,
     accentColor: "#00B7EB",
     href: "/services",
   },
@@ -45,8 +31,9 @@ const MOCK_SERVICES = [
     description: "High-volume calendars, brochures, periodicals, and promotional displays.",
     icon: "C/P",
     badge: "C/P",
-    image: getHomeServiceImagePath("02 COMMERCIAL & BULK PRINT.webp"),
-    hoverImageUrl: getHomeServiceImagePath("02 COMMERCIAL & BULK PRINT.webp"),
+    image: "/images/home/02-commercial-bulk-print",
+    hoverImageUrl: "/images/home/02-commercial-bulk-print",
+    has1200: false,
     accentColor: "#E30066",
     href: "/services",
   },
@@ -56,8 +43,9 @@ const MOCK_SERVICES = [
     description: "Smyth sewing, perfect binding, and foil stamping.",
     icon: "F/B",
     badge: "F/B",
-    image: getHomeServiceImagePath("03 FINE BINDING.webp"),
-    hoverImageUrl: getHomeServiceImagePath("03 FINE BINDING.webp"),
+    image: "/images/home/03-fine-binding",
+    hoverImageUrl: "/images/home/03-fine-binding",
+    has1200: false,
     accentColor: "#FFD700",
     href: "/services",
   },
@@ -75,10 +63,9 @@ const MOCK_MACHINERY = [
       "PCC SOFTWARE + CIP4",
       "640 × 940 MM",
     ],
-    imageUrl:
-      "/Aurora Machinery/10 OFFSET PRESS KOMORI Lithrone GL 437.webp",
-    placeholderImageUrl:
-      "/Aurora Machinery/10 OFFSET PRESS KOMORI Lithrone GL 437.webp",
+    imageUrl: "/images/machinery/10-offset-press-komori-lithrone-gl-437",
+    placeholderImageUrl: "/images/machinery/10-offset-press-komori-lithrone-gl-437",
+    has1200: true,
   },
   {
     _id: "m2",
@@ -91,24 +78,11 @@ const MOCK_MACHINERY = [
       "PCC + CIP4 PREPRESS LINK",
       "530 × 750 MM",
     ],
-    imageUrl:
-      "/Aurora Machinery/03  OFFSET PRESS Komori Enthrone - 429.webp",
-    placeholderImageUrl:
-      "/Aurora Machinery/03  OFFSET PRESS Komori Enthrone - 429.webp",
+    imageUrl: "/images/machinery/03-offset-press-komori-enthrone-429",
+    placeholderImageUrl: "/images/machinery/03-offset-press-komori-enthrone-429",
+    has1200: false,
   },
 ];
-
-const SERVICE_IMAGE_ALIASES: Record<string, string> = {
-  "01 PREMIUM CALENDARS.webp": "01  PREMIUM CALENDARS.webp",
-  "02 GREETING CARDS.webp": "02  GREETING CARDS.webp",
-  "03 FINE BOOKS.webp": "03  FINE BOOKS.webp",
-  "01 PREMIUM CALENDARS.png": "01  PREMIUM CALENDARS.webp",
-  "02 GREETING CARDS.png": "02  GREETING CARDS.webp",
-  "03 FINE BOOKS.png": "03  FINE BOOKS.webp",
-};
-
-const getServiceImagePath = (file: string) =>
-  `/Aurora Services/${SERVICE_IMAGE_ALIASES[file] ?? file}`;
 
 const MOCK_PRODUCTS = [
   {
@@ -116,7 +90,7 @@ const MOCK_PRODUCTS = [
     title: "Premium Calendars",
     alt: "Premium Calendars printed with large-format offset and UV coating at Aurora Fine Arts",
     shortDescription: "Large-format offset printing with UV coating.",
-    imageUrl: getServiceImagePath("01  PREMIUM CALENDARS.webp"),
+    imageUrl: "/images/services/01-premium-calendars",
     accentColor: "#00B7EB",
   },
   {
@@ -124,7 +98,7 @@ const MOCK_PRODUCTS = [
     title: "Greeting Cards",
     alt: "Die-cut folded Greeting Cards with foil stamping manufactured at Aurora Fine Arts",
     shortDescription: "Die-cut folded cards with foil stamping.",
-    imageUrl: getServiceImagePath("02  GREETING CARDS.webp"),
+    imageUrl: "/images/services/02-greeting-cards",
     accentColor: "#E30066",
   },
   {
@@ -132,7 +106,7 @@ const MOCK_PRODUCTS = [
     title: "Fine Books",
     alt: "Hardcover Smyth-sewn Fine Books printed and bound at Aurora Fine Arts",
     shortDescription: "Hardcover Smyth-sewn binding.",
-    imageUrl: getServiceImagePath("03  FINE BOOKS.webp"),
+    imageUrl: "/images/services/03-fine-books",
     accentColor: "#FFD700",
   },
 ];
@@ -177,6 +151,7 @@ export default async function Home() {
       badge: isLegacyPackaging ? "C/P" : s?.badge || s?.icon || fallback.badge,
       image: fallback.image,
       hoverImageUrl: fallback.hoverImageUrl,
+      has1200: fallback.has1200,
       accentColor: fallback.accentColor,
       href: s?.href || fallback.href,
     };
@@ -188,6 +163,7 @@ export default async function Home() {
       ...fallback,
       imageUrl: fallback.imageUrl,
       placeholderImageUrl: fallback.placeholderImageUrl,
+      has1200: fallback.has1200,
     };
   });
   const activeProducts = MOCK_PRODUCTS.map((fallback, idx) => {

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { groq } from "next-sanity";
 import { client } from "@/sanity/lib/client";
 import FlowingPaperBackground from "@/components/FlowingPaperBackground";
 import { type MachineryItem } from "@/components/MachineryCard";
 import Navbar from "@/components/Navbar";
+import ResponsiveImage from "@/components/ResponsiveImage";
 import { Button } from "@/components/ui/Button";
 
 export const revalidate = 60;
@@ -16,8 +16,8 @@ export const metadata: Metadata = {
     "Explore our high-speed industrial offset, digital, prepress, and bindery machinery inventory in Bamunimaidam, Guwahati.",
 };
 
-const getMachineryImagePath = (fileName: string) =>
-  `/Aurora Machinery/${fileName}`;
+const getMachineryImagePath = (slug: string) =>
+  `/images/machinery/${slug}`;
 
 export const MACHINERY_GROQ_QUERY = groq`*[_type == "machinery"] | order(_createdAt asc) {
   _id,
@@ -35,7 +35,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
     unitCountBadge: "[ 01 UNIT // FLAGSHIP 4-COLOUR ]",
     name: "KOMORI LITHRONE GL-437 (GL37)",
     machineName: "KOMORI LITHRONE GL-437 (GL37)",
-    fileName: "10 OFFSET PRESS KOMORI Lithrone GL 437.webp",
+    fileName: "10-offset-press-komori-lithrone-gl-437",
     capacity: "[ 01 UNIT // FLAGSHIP 4-COLOUR ]",
     outputLine: 'OUTPUT: 1 NO. 37" (A1+) 4-COLOUR // 15,000 S/HR',
     description:
@@ -46,7 +46,8 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
       "CIP4 AUTO INK-ZONE PRESET",
       "640 × 940 MM MAX SHEET",
     ],
-    imageUrl: getMachineryImagePath("10 OFFSET PRESS KOMORI Lithrone GL 437.webp"),
+    imageUrl: getMachineryImagePath("10-offset-press-komori-lithrone-gl-437"),
+    has1200: true,
     accentColor: "#00B7EB",
   },
   {
@@ -55,7 +56,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
     unitCountBadge: "[ 02 UNITS // FULLY CPC 4-COLOUR ]",
     name: "KOMORI ENTHRONE 429",
     machineName: "KOMORI ENTHRONE 429",
-    fileName: "03  OFFSET PRESS Komori Enthrone - 429.webp",
+    fileName: "03-offset-press-komori-enthrone-429",
     capacity: "[ 02 UNITS // FULLY CPC 4-COLOUR ]",
     outputLine: 'OUTPUT: 2 NOS. 29" 4-COLOUR // 26,000 S/HR COMBINED',
     description:
@@ -66,7 +67,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
       "PCC SOFTWARE + CIP4 LINK",
       "530 × 750 MM FORMAT",
     ],
-    imageUrl: getMachineryImagePath("03  OFFSET PRESS Komori Enthrone - 429.webp"),
+    imageUrl: getMachineryImagePath("03-offset-press-komori-enthrone-429"),
     accentColor: "#E30066",
   },
   {
@@ -75,7 +76,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
     unitCountBadge: "[ 03 x 4-HI + 02 MONO UNITS ]",
     name: "WEB OFFSET DIVISION (4-HI & MONO UNITS)",
     machineName: "WEB OFFSET DIVISION (4-HI & MONO UNITS)",
-    fileName: "04  OFFSET PRESS 4Hi Web Offset.webp",
+    fileName: "04-offset-press-4hi-web-offset",
     capacity: "[ 03 x 4-HI + 02 MONO UNITS ]",
     outputLine: "OUTPUT: 3 NOS. 4-HI + 2 NOS. MONO WEB PRESSES",
     description:
@@ -86,7 +87,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
       "BAMUNIMAIDAM BULK PLANT",
       "TEXTBOOKS & PERIODICALS",
     ],
-    imageUrl: getMachineryImagePath("04  OFFSET PRESS 4Hi Web Offset.webp"),
+    imageUrl: getMachineryImagePath("04-offset-press-4hi-web-offset"),
     accentColor: "#FFD700",
   },
   {
@@ -95,7 +96,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
     unitCountBadge: "[ 02 SAKURAI D/DEMY + 01 HEIDELBERG ]",
     name: "SAKURAI & HEIDELBERG SINGLE-COLOUR FLEET",
     machineName: "SAKURAI & HEIDELBERG SINGLE-COLOUR FLEET",
-    fileName: "05  OFFSET PRESS Sakurai SCol D-Demy.webp",
+    fileName: "05-offset-press-sakurai-scol-d-demy",
     capacity: "[ 02 SAKURAI D/DEMY + 01 HEIDELBERG ]",
     outputLine: "OUTPUT: 2 NOS. SAKURAI D/DEMY + 1 NO. HEIDELBERG",
     description:
@@ -106,7 +107,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
       "INSTITUTIONAL FORMS",
       "MONOCHROME BOOK BLOCKS",
     ],
-    imageUrl: getMachineryImagePath("05  OFFSET PRESS Sakurai SCol D-Demy.webp"),
+    imageUrl: getMachineryImagePath("05-offset-press-sakurai-scol-d-demy"),
     accentColor: "#00B7EB",
   },
   {
@@ -115,7 +116,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
     unitCountBadge: "[ 01 UNIT // SHORT-RUN DIGITAL ]",
     name: "KONICA MINOLTA C1060 DIGITAL PRESS",
     machineName: "KONICA MINOLTA C1060 DIGITAL PRESS",
-    fileName: "11  DIGITAL PRESS Konica Minolta Digital Press.webp",
+    fileName: "11-digital-press-konica-minolta",
     capacity: "[ 01 UNIT // SHORT-RUN DIGITAL ]",
     outputLine: "OUTPUT: 1 NO. BIZHUB PRESS C1060 // SHORT-RUN",
     description:
@@ -126,7 +127,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
       "VARIABLE DATA PRINTING",
       "UP TO 300+ GSM MEDIA",
     ],
-    imageUrl: getMachineryImagePath("11  DIGITAL PRESS Konica Minolta Digital Press.webp"),
+    imageUrl: getMachineryImagePath("11-digital-press-konica-minolta"),
     accentColor: "#E30066",
   },
   {
@@ -135,7 +136,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
     unitCountBadge: "[ 02 CTP UNITS + 02 PROCESSORS + 01 AUTO PLATESETTER ]",
     name: "THERMOSTAR T9 THERMAL CTP PRE-PRESS",
     machineName: "THERMOSTAR T9 THERMAL CTP PRE-PRESS",
-    fileName: "01  PRE-PRESS Thermostar CTP.webp",
+    fileName: "01-pre-press-thermostar-ctp",
     capacity: "[ 02 CTP UNITS + 02 PROCESSORS + 01 AUTO PLATESETTER ]",
     outputLine: "OUTPUT: 2 NOS. T9 CTP + 2 PROCESSORS + 1 AUTO PLATESETTER",
     description:
@@ -146,7 +147,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
       "1 NO. AUTO PLATESETTER",
       "CIP4 INK-ZONE PRESETTING",
     ],
-    imageUrl: getMachineryImagePath("01  PRE-PRESS Thermostar CTP.webp"),
+    imageUrl: getMachineryImagePath("01-pre-press-thermostar-ctp"),
     accentColor: "#FFD700",
   },
   {
@@ -155,7 +156,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
     unitCountBadge: "[ 03 POLAR 92 EM + 01 FUJI AUTO + HPM FLEET ]",
     name: "POLAR 92 EM, FUJI & HPM PROGRAMMABLE CUTTING LINE",
     machineName: "POLAR 92 EM, FUJI & HPM PROGRAMMABLE CUTTING LINE",
-    fileName: "07  BINDERY 3 Knife Trimmer.webp",
+    fileName: "07-bindery-3-knife-trimmer",
     capacity: "[ 03 POLAR 92 EM + 01 FUJI AUTO + HPM FLEET ]",
     outputLine: "OUTPUT: 3 NOS. POLAR 92 EM + 1 NO. FUJI AUTO + HPM",
     description:
@@ -166,7 +167,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
       "HPM / SPM CUTTER FLEET",
       "PROGRAMMABLE TRIMMING",
     ],
-    imageUrl: getMachineryImagePath("07  BINDERY 3 Knife Trimmer.webp"),
+    imageUrl: getMachineryImagePath("07-bindery-3-knife-trimmer"),
     accentColor: "#00B7EB",
   },
   {
@@ -175,7 +176,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
     unitCountBadge: "[ 02 x 6-CLAMP WELBOUND + SINGLE-CLAMP UNITS ]",
     name: "WELBOUND AUTOMATED PERFECT BINDING LINE",
     machineName: "WELBOUND AUTOMATED PERFECT BINDING LINE",
-    fileName: "06  BINDERY 6 & 1 Clamp Perfect binder.webp",
+    fileName: "06-bindery-6-1-clamp-perfect-binder",
     capacity: "[ 02 x 6-CLAMP WELBOUND + SINGLE-CLAMP UNITS ]",
     outputLine: "OUTPUT: 2 NOS. 6-CLAMP WELBOUND + SINGLE-CLAMP BINDERS",
     description:
@@ -186,7 +187,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
       "SPINE MILLING & NOTCHING",
       "BULK TEXTBOOK BINDERY",
     ],
-    imageUrl: getMachineryImagePath("06  BINDERY 6 & 1 Clamp Perfect binder.webp"),
+    imageUrl: getMachineryImagePath("06-bindery-6-1-clamp-perfect-binder"),
     accentColor: "#E30066",
   },
   {
@@ -195,7 +196,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
     unitCountBadge: "[ 02 HY-TEK LAMINATORS + 01 UV COATER ]",
     name: "HY-TEK LAMINATION & UV DRIP-OFF COATING SUITE",
     machineName: "HY-TEK LAMINATION & UV DRIP-OFF COATING SUITE",
-    fileName: "02  PRE-PRESS Technova Violet CTP.webp",
+    fileName: "02-pre-press-technova-violet-ctp",
     capacity: "[ 02 HY-TEK LAMINATORS + 01 UV COATER ]",
     outputLine: "OUTPUT: 2 NOS. HY-TEK LAMINATORS + 1 NO. UV COATER",
     description:
@@ -206,7 +207,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
       "SPOT & TEXTURED UV",
       "GLOSS & MATTE THERMAL",
     ],
-    imageUrl: getMachineryImagePath("02  PRE-PRESS Technova Violet CTP.webp"),
+    imageUrl: getMachineryImagePath("02-pre-press-technova-violet-ctp"),
     accentColor: "#FFD700",
   },
   {
@@ -215,7 +216,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
     unitCountBadge: "[ 02 UNITS // IMPORTED AUTO FOLDERS ]",
     name: "IMPORTED AUTO PAPER FOLDING LINE",
     machineName: "IMPORTED AUTO PAPER FOLDING LINE",
-    fileName: "08  BINDERY Auto Paper Folding.webp",
+    fileName: "08-bindery-auto-paper-folding",
     capacity: "[ 02 UNITS // IMPORTED AUTO FOLDERS ]",
     outputLine: "OUTPUT: 2 NOS. IMPORTED AUTO PAPER FOLDERS",
     description:
@@ -226,7 +227,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
       "BUCKLE + KNIFE FOLDING",
       "HIGH-SPEED SUCTION FEED",
     ],
-    imageUrl: getMachineryImagePath("08  BINDERY Auto Paper Folding.webp"),
+    imageUrl: getMachineryImagePath("08-bindery-auto-paper-folding"),
     accentColor: "#00B7EB",
   },
   {
@@ -235,7 +236,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
     unitCountBadge: "[ 01 COMPLETE LINE // CASE MAKER ]",
     name: "HARDCOVER CASE MAKER & BOOKBINDING LINE",
     machineName: "HARDCOVER CASE MAKER & BOOKBINDING LINE",
-    fileName: "09  BINDERY Hard case binder.webp",
+    fileName: "09-bindery-hard-case-binder",
     capacity: "[ 01 COMPLETE LINE // CASE MAKER ]",
     outputLine: "OUTPUT: 1 COMPLETE HARDCOVER CASE MAKER & BINDING LINE",
     description:
@@ -246,7 +247,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
       "1 NO. AUTOPRINT CREASER",
       "INDUSTRIAL DIE-PUNCHING",
     ],
-    imageUrl: getMachineryImagePath("09  BINDERY Hard case binder.webp"),
+    imageUrl: getMachineryImagePath("09-bindery-hard-case-binder"),
     accentColor: "#E30066",
   },
 ];
@@ -428,17 +429,16 @@ export default async function MachineryPage() {
               <div className="md:col-span-7 flex flex-col">
                 <div className="relative w-full aspect-[4/3] md:h-full border-2 border-black bg-[#EDEDEA] overflow-hidden [contain:content]">
                   <div className="absolute inset-0 w-full h-full smooth-gpu-zoom">
-                    <Image
-                      src={
+                    <ResponsiveImage
+                      basePath={
                         flagshipMachine.imageUrl ||
-                        "/Aurora Machinery/10 OFFSET PRESS KOMORI Lithrone GL 437.webp"
+                        "/images/machinery/10-offset-press-komori-lithrone-gl-437"
                       }
+                      has1200={flagshipMachine.has1200 ?? true}
                       alt={flagshipMachine.name}
-                      fill
                       priority
-                      quality={82}
-                      sizes="(max-width: 768px) 100vw, 66vw"
-                      className="object-cover object-center smooth-gpu-filter"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 58vw, 39vw"
+                      className="w-full h-full object-cover object-center smooth-gpu-filter"
                     />
                   </div>
                   <div
@@ -572,15 +572,12 @@ export default async function MachineryPage() {
                   {/* 4:3 Image Wrapper */}
                   <div className="relative w-full aspect-[4/3] border-2 border-black bg-[#EDEDEA] mb-4 sm:mb-5 overflow-hidden [contain:content]">
                     <div className="absolute inset-0 w-full h-full smooth-gpu-zoom">
-                      <Image
-                        src={machine.imageUrl || ""}
+                      <ResponsiveImage
+                        basePath={machine.imageUrl || ""}
+                        has1200={Boolean(machine.has1200)}
                         alt={displayName}
-                        fill
-                        priority={unitIndex === 1}
-                        decoding={unitIndex === 1 ? undefined : "async"}
-                        quality={82}
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover object-center smooth-gpu-filter"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="w-full h-full object-cover object-center smooth-gpu-filter"
                       />
                     </div>
                     <div

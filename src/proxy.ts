@@ -14,20 +14,26 @@ export function proxy(request: NextRequest) {
     return NextResponse.next()
   }
 
-  // Rewrite everything else to the maintenance page when MAINTENANCE_MODE=true
-  return NextResponse.rewrite(new URL('/maintenance', request.url))
+  // Rewrite everything else to the maintenance page with HTTP 503 when MAINTENANCE_MODE=true
+  return NextResponse.rewrite(new URL('/maintenance', request.url), {
+    status: 503,
+    headers: {
+      'Retry-After': '3600',
+      'X-Maintenance-Status': '503',
+    },
+  })
 }
 
 export const config = {
   matcher: [
     /*
-     * Match all request paths except for the ones starting with:
+     * Match all request paths except:
      * - api (API routes)
      * - _next/static (static files)
      * - _next/image (image optimization files)
-     * - favicon.ico, icon.svg, logo.svg, sitemap.xml, robots.txt (metadata/static files)
      * - studio (Sanity Studio routes)
+     * - static file extensions (images, fonts, CSS, JS, maps, metadata)
      */
-    '/((?!api|_next/static|_next/image|favicon.ico|icon.svg|logo.svg|sitemap.xml|robots.txt|studio).*)',
+    '/((?!api|_next/static|_next/image|studio|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|woff2?|css|js|map|txt|xml)$).*)',
   ],
 }

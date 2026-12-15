@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
-import Image from "next/image";
+import ResponsiveImage from "./ResponsiveImage";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -35,7 +35,8 @@ export default function HomeClient({ hero, services, machinery, products }: { he
       title: "OFFSET PRINTING",
       badge: "O/P",
       description: "High-volume, impeccable color fidelity. The industrial standard.",
-      image: "/Aurora Home Services/01 OFFSET PRINTING.webp",
+      image: "/images/home/01-offset-printing",
+      has1200: true,
       accentColor: "#00B7EB",
       href: "/services",
     },
@@ -43,7 +44,8 @@ export default function HomeClient({ hero, services, machinery, products }: { he
       title: "COMMERCIAL & BULK PRINT",
       badge: "C/P",
       description: "High-volume calendars, brochures, periodicals, and promotional displays.",
-      image: "/Aurora Home Services/02 COMMERCIAL & BULK PRINT.webp",
+      image: "/images/home/02-commercial-bulk-print",
+      has1200: false,
       accentColor: "#E30066",
       href: "/services",
     },
@@ -51,7 +53,8 @@ export default function HomeClient({ hero, services, machinery, products }: { he
       title: "FINE BINDING",
       badge: "F/B",
       description: "Smyth sewing, perfect binding, and foil stamping.",
-      image: "/Aurora Home Services/03 FINE BINDING.webp",
+      image: "/images/home/03-fine-binding",
+      has1200: false,
       accentColor: "#FFD700",
       href: "/services",
     },
@@ -150,14 +153,12 @@ export default function HomeClient({ hero, services, machinery, products }: { he
                 {/* Layer 1 (z-0): Product Photography */}
                 <div className="absolute inset-0 z-0 w-full h-full overflow-hidden bg-[#EDEDEA]">
                   <div className="absolute inset-0 w-full h-full smooth-gpu-zoom">
-                    <Image
-                      src={product.imageUrl}
+                    <ResponsiveImage
+                      basePath={product.imageUrl}
+                      has1200={Boolean(product.has1200)}
                       alt={product.alt || product.title}
-                      fill
-                      priority={idx < 3}
-                      quality={82}
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover object-center smooth-gpu-filter"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      className="w-full h-full object-cover object-center smooth-gpu-filter"
                     />
                   </div>
                 </div>
@@ -209,6 +210,7 @@ export default function HomeClient({ hero, services, machinery, products }: { he
                 badge: service.badge || service.icon || fallback.badge,
                 description: service.description || fallback.description,
                 image: service.image || fallback.image,
+                has1200: service.has1200 ?? fallback.has1200,
                 accentColor: service.accentColor || fallback.accentColor,
                 href: service.href || fallback.href,
               };
@@ -234,14 +236,16 @@ export default function HomeClient({ hero, services, machinery, products }: { he
                   {/* Full-Bleed GPU-Accelerated Machinery Action Image */}
                   <div className="absolute inset-0 z-0 overflow-hidden bg-[#EDEDEA]">
                     <div className="relative w-full h-full smooth-gpu-zoom">
-                      <Image
-                        src={card.image}
+                      <ResponsiveImage
+                        basePath={card.image}
+                        has1200={card.has1200}
                         alt={card.title}
-                        fill
-                        decoding="async"
-                        quality={82}
-                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover object-center smooth-gpu-filter"
+                        sizes={
+                          index === 2
+                            ? "(max-width: 1024px) 100vw, 33vw"
+                            : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        }
+                        className="w-full h-full object-cover object-center smooth-gpu-filter"
                       />
                     </div>
                     {/* Subtle 25% CMYK Duotone Hover Glaze */}
@@ -329,18 +333,16 @@ export default function HomeClient({ hero, services, machinery, products }: { he
                 >
                   <div className="absolute inset-0 z-0 overflow-hidden bg-[#EDEDEA]">
                     <div className="absolute inset-0 w-full h-full smooth-gpu-zoom">
-                      <Image
-                        src={mach.imageUrl || mach.placeholderImageUrl}
+                      <ResponsiveImage
+                        basePath={mach.imageUrl || mach.placeholderImageUrl}
+                        has1200={Boolean(mach.has1200)}
                         alt={
                           mach.alt ||
                           mach.machineName ||
                           mach.pressName
                         }
-                        fill
-                        decoding="async"
-                        quality={82}
-                        sizes="(max-width: 768px) 100vw, 66vw"
-                        className="object-cover object-center smooth-gpu-filter"
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        className="w-full h-full object-cover object-center smooth-gpu-filter"
                       />
                     </div>
                     <div

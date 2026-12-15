@@ -4,7 +4,6 @@
   "/about/page": "app/about/page.js",
   "/api/quote/route": "app/api/quote/route.js",
   "/contact/page": "app/contact/page.js",
-  "/icon.svg/route": "app/icon.svg/route.js",
   "/machinery/page": "app/machinery/page.js",
   "/maintenance/page": "app/maintenance/page.js",
   "/page": "app/page.js",

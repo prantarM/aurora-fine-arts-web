@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import nodemailer from "nodemailer";
+import nodemailer, { type Transporter } from "nodemailer";
+import type SMTPTransport from "nodemailer/lib/smtp-transport";
 import {
   generateRfqId,
   hasAnyDetailedSpecification,
@@ -10,6 +11,99 @@ import {
 export type { QuoteSubmissionPayload };
 
 export const runtime = "nodejs";
+
+const MAX_BODY_BYTES = 32_768;
+const RATE_LIMIT_MAX_REQUESTS = 5;
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_MAX_ENTRIES = 1_000;
+
+const CONFIRMATION_MESSAGE =
+  "Your specifications have been sent to the Aurora Fine Arts sales team. Our sales team will review your specifications and get back to you regarding your inquiry.";
+
+// Bounded sliding-window per-IP rate limiter (max 1,000 tracked IPs, oldest evicted)
+const ipRequestTimestamps = new Map<string, number[]>();
+
+let cachedTransporter: Transporter<SMTPTransport.SentMessageInfo, SMTPTransport.Options> | null =
+  null;
+let cachedTransporterKey = "";
+
+function getClientIp(request: NextRequest): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) {
+    const first = forwarded.split(",")[0]?.trim();
+    if (first) return first;
+  }
+  const realIp =
+    request.headers.get("x-real-ip")?.trim() ||
+    request.headers.get("cf-connecting-ip")?.trim();
+  return realIp || "unknown";
+}
+
+function checkRateLimit(ip: string, now: number): { allowed: boolean; retryAfterSeconds: number } {
+  const windowStart = now - RATE_LIMIT_WINDOW_MS;
+  const existing = ipRequestTimestamps.get(ip) ?? [];
+  const recent = existing.filter((ts) => ts > windowStart);
+
+  if (recent.length >= RATE_LIMIT_MAX_REQUESTS) {
+    // Refresh key insertion order so active IPs stay in LRU tail
+    ipRequestTimestamps.delete(ip);
+    ipRequestTimestamps.set(ip, recent);
+    const oldestInWindow = recent[0] ?? now;
+    const retryAfterSeconds = Math.max(
+      1,
+      Math.ceil((oldestInWindow + RATE_LIMIT_WINDOW_MS - now) / 1000)
+    );
+    return { allowed: false, retryAfterSeconds };
+  }
+
+  recent.push(now);
+  ipRequestTimestamps.delete(ip);
+  ipRequestTimestamps.set(ip, recent);
+
+  // Evict oldest entries if map exceeds bounded ceiling
+  while (ipRequestTimestamps.size > RATE_LIMIT_MAX_ENTRIES) {
+    const oldestKey = ipRequestTimestamps.keys().next().value;
+    if (oldestKey === undefined) break;
+    ipRequestTimestamps.delete(oldestKey);
+  }
+
+  return { allowed: true, retryAfterSeconds: 0 };
+}
+
+function sanitizeHeaderValue(value: string): string {
+  return value.replace(/[\r\n]+/g, " ").trim();
+}
+
+function getSmtpTransporter(config: {
+  host: string;
+  port: number;
+  user: string;
+  pass: string;
+}): Transporter<SMTPTransport.SentMessageInfo, SMTPTransport.Options> {
+  const key = `${config.host}|${config.port}|${config.user}|${config.pass}`;
+  if (cachedTransporter && cachedTransporterKey === key) {
+    return cachedTransporter;
+  }
+
+  const transportOptions: SMTPTransport.Options & { pool?: false } = {
+    host: config.host,
+    port: config.port,
+    secure: config.port === 465,
+    pool: false,
+    connectionTimeout: 8000,
+    greetingTimeout: 8000,
+    socketTimeout: 15000,
+    dnsTimeout: 5000,
+    auth: {
+      user: config.user,
+      pass: config.pass,
+    },
+  };
+
+  cachedTransporter = nodemailer.createTransport(transportOptions);
+  cachedTransporterKey = key;
+  return cachedTransporter;
+}
 
 function escapeHtml(unsafe: string): string {
   return unsafe
@@ -311,8 +405,62 @@ function buildProductionDocketHtml(payload: QuoteSubmissionPayload): string {
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json().catch(() => null);
-    if (!body || typeof body !== "object") {
+    // 0. Per-IP sliding-window rate limit (5 requests / 10 min, bounded to 1,000 IPs)
+    const clientIp = getClientIp(request);
+    const rateCheck = checkRateLimit(clientIp, Date.now());
+    if (!rateCheck.allowed) {
+      return NextResponse.json(
+        {
+          success: false,
+          error:
+            "TOO MANY INQUIRIES SUBMITTED RECENTLY. PLEASE WAIT A FEW MINUTES OR CALL OUR PRESS DESK DIRECTLY.",
+        },
+        {
+          status: 429,
+          headers: {
+            "Retry-After": String(rateCheck.retryAfterSeconds),
+          },
+        }
+      );
+    }
+
+    // 1. Enforce strict 32 KB request body ceiling (Content-Length fast check + actual UTF-8 byte length)
+    const declaredLengthHeader = request.headers.get("content-length");
+    if (declaredLengthHeader) {
+      const declaredLength = Number(declaredLengthHeader);
+      if (Number.isFinite(declaredLength) && declaredLength > MAX_BODY_BYTES) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: "REQUEST PAYLOAD EXCEEDS MAXIMUM ALLOWED SIZE (32 KB).",
+          },
+          { status: 413 }
+        );
+      }
+    }
+
+    const rawBody = await request.text();
+    if (Buffer.byteLength(rawBody, "utf8") > MAX_BODY_BYTES) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "REQUEST PAYLOAD EXCEEDS MAXIMUM ALLOWED SIZE (32 KB).",
+        },
+        { status: 413 }
+      );
+    }
+
+    let body: Record<string, unknown> | null = null;
+    try {
+      const parsed = JSON.parse(rawBody);
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        body = parsed as Record<string, unknown>;
+      }
+    } catch {
+      body = null;
+    }
+
+    if (!body) {
       return NextResponse.json(
         {
           success: false,
@@ -322,25 +470,38 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 1. Reject bot submissions where honeypot is populated
-    const honeypot = typeof body.honeypot === "string" ? body.honeypot.trim() : "";
-    if (honeypot.length > 0) {
+    // 2. Silently accept honeypot-tripped bot submissions without invoking SMTP
+    const honeypot =
+      typeof body.honeypot === "string" ? body.honeypot.trim() : "";
+    const companyWebsite =
+      typeof body.companyWebsite === "string" ? body.companyWebsite.trim() : "";
+    if (honeypot.length > 0 || companyWebsite.length > 0) {
+      const silentRfqId = generateRfqId();
+      const silentSubmittedAt = new Date().toISOString();
       return NextResponse.json(
         {
-          success: false,
-          error: "BOT SUBMISSION REJECTED.",
+          success: true,
+          rfqId: silentRfqId,
+          submittedAt: silentSubmittedAt,
+          message: CONFIRMATION_MESSAGE,
         },
-        { status: 400 }
+        { status: 200 }
       );
     }
 
-    // 2. Construct normalized ERP-ready QuoteSubmissionPayload
+    // 3. Construct normalized ERP-ready QuoteSubmissionPayload (always server-generated rfqId & timestamp)
     const rawSpecs =
-      body.specifications && typeof body.specifications === "object"
-        ? body.specifications
+      body.specifications &&
+      typeof body.specifications === "object" &&
+      !Array.isArray(body.specifications)
+        ? (body.specifications as Record<string, unknown>)
         : {};
     const rawContact =
-      body.contact && typeof body.contact === "object" ? body.contact : {};
+      body.contact &&
+      typeof body.contact === "object" &&
+      !Array.isArray(body.contact)
+        ? (body.contact as Record<string, unknown>)
+        : {};
 
     const specifications: QuoteSubmissionPayload["specifications"] = {
       workTypes: normalizeStringArray(rawSpecs.workTypes),
@@ -390,15 +551,8 @@ export async function POST(request: NextRequest) {
         ? "DETAILED_SPECS"
         : "QUICK_BRIEF";
 
-    const rfqId =
-      typeof body.rfqId === "string" && /^AFA-/i.test(body.rfqId.trim())
-        ? body.rfqId.trim().toUpperCase()
-        : generateRfqId();
-
-    const submittedAt =
-      typeof body.submittedAt === "string" && body.submittedAt.trim()
-        ? body.submittedAt.trim()
-        : new Date().toISOString();
+    const rfqId = generateRfqId();
+    const submittedAt = new Date().toISOString();
 
     const payload: QuoteSubmissionPayload = {
       rfqId,
@@ -409,7 +563,7 @@ export async function POST(request: NextRequest) {
       specifications,
     };
 
-    // 3. Server-side validation on required contact & requirement fields
+    // 4. Server-side validation on required contact, requirement & length bounds
     const validation = validateQuoteSubmission(payload);
     if (!validation.valid) {
       const firstError =
@@ -425,7 +579,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 4. Configure Nodemailer SMTP Transport
+    // 5. Acquire lazy singleton Nodemailer SMTP transport with bounded timeouts
     const smtpHost = process.env.SMTP_HOST;
     const smtpPort = Number(process.env.SMTP_PORT || 465);
     const smtpUser = process.env.SMTP_USER;
@@ -433,37 +587,47 @@ export async function POST(request: NextRequest) {
     const receiverEmail =
       process.env.QUOTE_RECEIVER_EMAIL || process.env.SMTP_USER;
 
-    if (!smtpHost || !smtpUser || !smtpPass) {
+    if (!smtpHost || !smtpUser || !smtpPass || !receiverEmail) {
+      console.error("[POST /api/quote] SMTP environment variables are not configured.");
       return NextResponse.json(
         {
           success: false,
-          error: "SMTP CONFIGURATION MISSING ON SERVER.",
+          error:
+            "UNABLE TO DISPATCH YOUR INQUIRY RIGHT NOW. PLEASE TRY AGAIN LATER OR CONTACT OUR PRESS DESK DIRECTLY.",
         },
         { status: 500 }
       );
     }
 
-    const transporter = nodemailer.createTransport({
+    const transporter = getSmtpTransporter({
       host: smtpHost,
       port: smtpPort,
-      secure: smtpPort === 465,
-      auth: {
-        user: smtpUser,
-        pass: smtpPass,
-      },
+      user: smtpUser,
+      pass: smtpPass,
     });
 
-    const subject = `[RFQ #${rfqId}] New Print Inquiry from ${payload.contact.fullName}${
-      payload.contact.companyName ? ` (${payload.contact.companyName})` : ""
-    }`;
+    const safeRfqId = sanitizeHeaderValue(rfqId);
+    const safeFullName = sanitizeHeaderValue(payload.contact.fullName);
+    const safeCompanyName = payload.contact.companyName
+      ? sanitizeHeaderValue(payload.contact.companyName)
+      : "";
+    const safeReplyTo = sanitizeHeaderValue(payload.contact.email);
+    const safeFromUser = sanitizeHeaderValue(smtpUser);
+    const safeReceiver = sanitizeHeaderValue(receiverEmail);
+
+    const subject = sanitizeHeaderValue(
+      `[RFQ #${safeRfqId}] New Print Inquiry from ${safeFullName}${
+        safeCompanyName ? ` (${safeCompanyName})` : ""
+      }`
+    );
 
     const text = buildProductionDocketPlainText(payload);
     const html = buildProductionDocketHtml(payload);
 
     await transporter.sendMail({
-      from: `"Aurora Fine Arts RFQ System" <${process.env.SMTP_USER}>`,
-      to: receiverEmail,
-      replyTo: payload.contact.email,
+      from: `"Aurora Fine Arts RFQ System" <${safeFromUser}>`,
+      to: safeReceiver,
+      replyTo: safeReplyTo,
       subject,
       text,
       html,
@@ -474,8 +638,7 @@ export async function POST(request: NextRequest) {
         success: true,
         rfqId: payload.rfqId,
         submittedAt: payload.submittedAt,
-        message:
-          "Your specifications have been sent to the Aurora Fine Arts sales team. Our sales team will review your specifications and get back to you regarding your inquiry.",
+        message: CONFIRMATION_MESSAGE,
         payload,
       },
       { status: 200 }
@@ -486,9 +649,7 @@ export async function POST(request: NextRequest) {
       {
         success: false,
         error:
-          error instanceof Error
-            ? error.message
-            : "UNEXPECTED SERVER ERROR WHILE DISPATCHING RFQ.",
+          "UNABLE TO DISPATCH YOUR INQUIRY RIGHT NOW. PLEASE TRY AGAIN OR CONTACT OUR PRESS DESK DIRECTLY.",
       },
       { status: 500 }
     );

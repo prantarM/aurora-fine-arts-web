@@ -30,6 +30,19 @@ app
   .then(() => {
     const server = http.createServer(async (req, res) => {
       try {
+        if (process.env.MAINTENANCE_MODE === "true") {
+          const originalWriteHead = res.writeHead.bind(res);
+          res.writeHead = function patchedWriteHead(statusCode, ...args) {
+            if (res.getHeader("x-maintenance-status") === "503") {
+              res.removeHeader("x-maintenance-status");
+              if (statusCode === 200) {
+                statusCode = 503;
+                res.statusCode = 503;
+              }
+            }
+            return originalWriteHead(statusCode, ...args);
+          };
+        }
         await handle(req, res);
       } catch (err) {
         console.error("[server.js] Error handling request:", req.url, err);
@@ -40,6 +53,31 @@ app
         }
       }
     });
+
+    server.keepAliveTimeout = 65000;
+    server.headersTimeout = 66000;
+    server.requestTimeout = 30000;
+
+    let isShuttingDown = false;
+    const shutdown = (signal) => {
+      if (isShuttingDown) return;
+      isShuttingDown = true;
+      console.log(`[server.js] Received ${signal}, draining connections...`);
+
+      const forceExitTimer = setTimeout(() => {
+        console.warn("[server.js] Graceful shutdown timed out after 5000ms; forcing exit.");
+        process.exit(0);
+      }, 5000);
+      forceExitTimer.unref();
+
+      server.close(() => {
+        clearTimeout(forceExitTimer);
+        process.exit(0);
+      });
+    };
+
+    process.on("SIGTERM", () => shutdown("SIGTERM"));
+    process.on("SIGINT", () => shutdown("SIGINT"));
 
     server.on("error", (err) => {
       console.error("[server.js] HTTP server error:", err);

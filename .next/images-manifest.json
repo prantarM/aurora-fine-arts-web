@@ -27,7 +27,6 @@
     "disableStaticImages": false,
     "minimumCacheTTL": 14400,
     "formats": [
-      "image/avif",
       "image/webp"
     ],
     "maximumRedirects": 3,
@@ -42,21 +41,9 @@
         "search": ""
       }
     ],
-    "remotePatterns": [
-      {
-        "protocol": "https",
-        "hostname": "^(?:^(?:images\\.unsplash\\.com)$)$",
-        "pathname": "^(?:(?!(?:^|\\/)\\.{1,2}(?:\\/|$))(?:(?:(?!(?:^|\\/)\\.{1,2}(?:\\/|$)).)*?)\\/?)$"
-      },
-      {
-        "protocol": "https",
-        "hostname": "^(?:^(?:cdn\\.sanity\\.io)$)$",
-        "pathname": "^(?:(?!(?:^|\\/)\\.{1,2}(?:\\/|$))(?:(?:(?!(?:^|\\/)\\.{1,2}(?:\\/|$)).)*?)\\/?)$"
-      }
-    ],
+    "remotePatterns": [],
     "qualities": [
-      75,
-      82
+      75
     ],
     "unoptimized": true,
     "customCacheHandler": false,

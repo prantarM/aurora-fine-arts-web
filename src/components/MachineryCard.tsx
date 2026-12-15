@@ -18,6 +18,7 @@ export interface MachineryItem {
   technicalSpecs: string[];
   imageUrl?: string;
   placeholderImageUrl?: string;
+  has1200?: boolean;
   accentColor?: "#00B7EB" | "#E30066" | "#FFD700";
 }
 

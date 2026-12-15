@@ -1,20 +1,36 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  productionBrowserSourceMaps: false,
   images: {
     unoptimized: true,
-    formats: ["image/avif", "image/webp"],
-    qualities: [75, 82],
-    remotePatterns: [
+  },
+  experimental: {
+    cpus: 2,
+    workerThreads: false,
+  },
+  async headers() {
+    return [
       {
-        protocol: "https",
-        hostname: "images.unsplash.com",
+        source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
       },
       {
-        protocol: "https",
-        hostname: "cdn.sanity.io",
+        source: "/logo.svg",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=604800, stale-while-revalidate=86400",
+          },
+        ],
       },
-    ],
+    ];
   },
 };
 

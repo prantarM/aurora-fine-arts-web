@@ -1,6 +1,4 @@
-:HL["/_next/static/chunks/17hhnnc3dpipz.css","style"]
+:HL["/_next/static/chunks/05xnbxozocovf.css","style"]
 :HL["/_next/static/media/0c89a48fa5027cee-s.p.0rd3rjvnnhw7n.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/_next/static/media/1bffadaabf893a1e-s.p.16ipb6fqu393i.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/_next/static/media/28868e710e86be81-s.p.0rx81dn62y51_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/_next/static/media/83afe278b6a6bb3c-s.p.0q-301v4kxxnr.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"machinery","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"MaMZ9BlyunNr5aMudCWfJ"}
+:HL["/images/machinery/10-offset-press-komori-lithrone-gl-437-960w.webp","image",{"imageSrcSet":"/images/machinery/10-offset-press-komori-lithrone-gl-437-480w.webp 480w, /images/machinery/10-offset-press-komori-lithrone-gl-437-960w.webp 960w, /images/machinery/10-offset-press-komori-lithrone-gl-437-1200w.webp 1200w","imageSizes":"(max-width: 768px) 100vw, (max-width: 1024px) 58vw, 39vw","fetchPriority":"high"}]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"machinery","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"p_12cqyP4MG0qELLDAoi7"}

@@ -20,7 +20,7 @@ self.__SERVER_FILES_MANIFEST={
       "jsx",
       "js"
     ],
-    "poweredByHeader": true,
+    "poweredByHeader": false,
     "compress": true,
     "images": {
       "deviceSizes": [
@@ -49,7 +49,6 @@ self.__SERVER_FILES_MANIFEST={
       "disableStaticImages": false,
       "minimumCacheTTL": 14400,
       "formats": [
-        "image/avif",
         "image/webp"
       ],
       "maximumRedirects": 3,
@@ -64,19 +63,9 @@ self.__SERVER_FILES_MANIFEST={
           "search": ""
         }
       ],
-      "remotePatterns": [
-        {
-          "protocol": "https",
-          "hostname": "images.unsplash.com"
-        },
-        {
-          "protocol": "https",
-          "hostname": "cdn.sanity.io"
-        }
-      ],
+      "remotePatterns": [],
       "qualities": [
-        75,
-        82
+        75
       ],
       "unoptimized": true,
       "customCacheHandler": false
@@ -177,7 +166,7 @@ self.__SERVER_FILES_MANIFEST={
       "proxyPrefetch": "flexible",
       "optimisticClientCache": true,
       "manualClientBasePath": false,
-      "cpus": 15,
+      "cpus": 2,
       "memoryBasedWorkersCount": false,
       "imgOptConcurrency": null,
       "imgOptTimeoutInSeconds": 7,

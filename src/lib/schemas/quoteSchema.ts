@@ -1,5 +1,3 @@
-import { z } from "zod";
-
 export type QuoteMode = "QUICK_BRIEF" | "DETAILED_SPECS";
 
 export interface QuoteContactDetails {
@@ -48,6 +46,7 @@ export interface QuoteSubmissionPayload {
     finishingAndBinding: string[];
   };
   honeypot?: string;
+  companyWebsite?: string;
 }
 
 export const WORK_TYPE_OPTIONS = [
@@ -128,6 +127,17 @@ export interface QuoteValidationErrors {
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+export const QUOTE_FIELD_LIMITS = {
+  fullName: 160,
+  companyName: 160,
+  email: 160,
+  phone: 30,
+  address: 500,
+  directBrief: 4000,
+  specText: 160,
+  maxArrayItems: 15,
+} as const;
+
 export function validateQuoteSubmission(
   input: Omit<QuoteSubmissionPayload, "rfqId" | "submittedAt"> & {
     rfqId?: string;
@@ -140,6 +150,7 @@ export function validateQuoteSubmission(
   const errors: QuoteValidationErrors = {};
 
   const fullName = input.contact?.fullName?.trim() ?? "";
+  const companyName = input.contact?.companyName?.trim() ?? "";
   const phone = input.contact?.phone?.trim() ?? "";
   const email = input.contact?.email?.trim() ?? "";
   const address = input.contact?.address?.trim() ?? "";
@@ -147,28 +158,76 @@ export function validateQuoteSubmission(
 
   if (!fullName || fullName.length < 2) {
     errors.fullName = "FULL NAME / CONTACT PERSON IS REQUIRED (MIN 2 CHARACTERS).";
+  } else if (fullName.length > QUOTE_FIELD_LIMITS.fullName) {
+    errors.fullName = `FULL NAME MUST BE ${QUOTE_FIELD_LIMITS.fullName} CHARACTERS OR FEWER.`;
+  }
+
+  if (companyName.length > QUOTE_FIELD_LIMITS.companyName) {
+    errors.form = `COMPANY / ORGANIZATION NAME MUST BE ${QUOTE_FIELD_LIMITS.companyName} CHARACTERS OR FEWER.`;
   }
 
   const digitCount = phone.replace(/\D/g, "").length;
   if (!phone || digitCount < 10) {
     errors.phone = "VALID PHONE / WHATSAPP NUMBER IS REQUIRED (AT LEAST 10 DIGITS).";
+  } else if (phone.length > QUOTE_FIELD_LIMITS.phone) {
+    errors.phone = `PHONE / WHATSAPP NUMBER MUST BE ${QUOTE_FIELD_LIMITS.phone} CHARACTERS OR FEWER.`;
   }
 
   if (!email || !EMAIL_REGEX.test(email)) {
     errors.email = "VALID EMAIL ADDRESS IS REQUIRED (E.G. NAME@COMPANY.COM).";
+  } else if (email.length > QUOTE_FIELD_LIMITS.email) {
+    errors.email = `EMAIL ADDRESS MUST BE ${QUOTE_FIELD_LIMITS.email} CHARACTERS OR FEWER.`;
   }
 
   if (!address || address.length < 5) {
     errors.address = "FULL BILLING / DELIVERY ADDRESS IS REQUIRED.";
+  } else if (address.length > QUOTE_FIELD_LIMITS.address) {
+    errors.address = `BILLING / DELIVERY ADDRESS MUST BE ${QUOTE_FIELD_LIMITS.address} CHARACTERS OR FEWER.`;
   }
 
-  const specsProvided = input.specifications
-    ? hasAnyDetailedSpecification(input.specifications)
-    : false;
+  if (directBrief.length > QUOTE_FIELD_LIMITS.directBrief) {
+    errors.requirements = `PROJECT REQUIREMENTS BRIEF MUST BE ${QUOTE_FIELD_LIMITS.directBrief} CHARACTERS OR FEWER.`;
+  }
 
-  if (!directBrief && !specsProvided) {
+  const specs = input.specifications;
+  const specsProvided = specs ? hasAnyDetailedSpecification(specs) : false;
+
+  if (!errors.requirements && !directBrief && !specsProvided) {
     errors.requirements =
       "PLEASE ENTER YOUR PROJECT REQUIREMENTS BRIEF OR SELECT AT LEAST ONE TECHNICAL SPECIFICATION.";
+  }
+
+  if (!errors.requirements && specs) {
+    const arrayFields = [
+      specs.workTypes,
+      specs.dimensions,
+      specs.paperStock,
+      specs.colorMode,
+      specs.finishingAndBinding,
+    ];
+    const hasOversizedArray = arrayFields.some(
+      (arr) =>
+        Array.isArray(arr) &&
+        (arr.length > QUOTE_FIELD_LIMITS.maxArrayItems ||
+          arr.some((item) => typeof item === "string" && item.length > QUOTE_FIELD_LIMITS.specText))
+    );
+
+    const textFields = [
+      specs.customWorkType,
+      specs.quantity,
+      specs.pageCount,
+      specs.customDimensions,
+      specs.customPaperStock,
+    ];
+    const hasOversizedSpecText = textFields.some(
+      (val) => typeof val === "string" && val.trim().length > QUOTE_FIELD_LIMITS.specText
+    );
+
+    if (hasOversizedArray) {
+      errors.requirements = `EACH SPECIFICATION CATEGORY SUPPORTS AT MOST ${QUOTE_FIELD_LIMITS.maxArrayItems} SELECTIONS.`;
+    } else if (hasOversizedSpecText) {
+      errors.requirements = `CUSTOM SPECIFICATION FIELDS MUST BE ${QUOTE_FIELD_LIMITS.specText} CHARACTERS OR FEWER.`;
+    }
   }
 
   return {
@@ -188,19 +247,3 @@ export function generateRfqId(date: Date = new Date()): string {
   }
   return `AFA-${yyyy}${mm}${dd}-${suffix}`;
 }
-
-// Legacy schema exports preserved for compatibility
-export const quoteSchema = z.object({
-  productType: z.string().default(""),
-  dimensions: z.string().default(""),
-  paperQuality: z.string().default(""),
-  colorSpace: z.string().default(""),
-  quantity: z.number().default(0),
-  customerName: z.string().default(""),
-  customerEmail: z.string().default(""),
-  customerPhone: z.string().default(""),
-  artworkUrl: z.string().default(""),
-});
-
-export type QuotePayload = z.infer<typeof quoteSchema>;
-export type FieldErrors = Partial<Record<keyof QuotePayload, string>>;

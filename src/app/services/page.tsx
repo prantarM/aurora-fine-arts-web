@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import MagneticButton from "@/components/MagneticButton";
 import Navbar from "@/components/Navbar";
+import ResponsiveImage from "@/components/ResponsiveImage";
 
 export const revalidate = 60;
 
@@ -11,21 +11,6 @@ export const metadata: Metadata = {
   description:
     "Our core manufacturing services — a comprehensive showcase of our high-volume offset, web, digital, and automated bindery capabilities.",
 };
-
-const SERVICE_IMAGE_ALIASES: Record<string, string> = {
-  "01 PREMIUM CALENDARS.webp": "01  PREMIUM CALENDARS.webp",
-  "02 GREETING CARDS.webp": "02  GREETING CARDS.webp",
-  "03 FINE BOOKS.webp": "03  FINE BOOKS.webp",
-  "01 PREMIUM CALENDARS.png": "01  PREMIUM CALENDARS.webp",
-  "02 GREETING CARDS.png": "02  GREETING CARDS.webp",
-  "03 FINE BOOKS.png": "03  FINE BOOKS.webp",
-  "04 POSTERS & POS DISPLAYS.png": "04 POSTERS & POS DISPLAYS.webp",
-  "05 BUSINESS STATIONERY.png": "05 BUSINESS STATIONERY.webp",
-  "06 INSTITUTIONAL & PERIODICALS.png": "06 INSTITUTIONAL & PERIODICALS.webp",
-};
-
-const getServiceImagePath = (fileName: string) =>
-  `/Aurora Services/${SERVICE_IMAGE_ALIASES[fileName] ?? fileName}`;
 
 export interface ServiceCardItem {
   _id: string;
@@ -36,6 +21,7 @@ export interface ServiceCardItem {
   description: string;
   image: string;
   imageUrl: string;
+  has1200?: boolean;
   accentColor: string;
   gridSpan: string;
   priority: boolean;
@@ -51,8 +37,9 @@ export const CORE_MANUFACTURING_SERVICES: ServiceCardItem[] = [
     title: "PREMIUM CALENDARS",
     description:
       "Multi-sheet wall calendars, wire-o executive desk planners, and custom corporate datebooks with spot UV and high-chroma offset reproduction.",
-    image: getServiceImagePath("01 PREMIUM CALENDARS.webp"),
-    imageUrl: getServiceImagePath("01 PREMIUM CALENDARS.webp"),
+    image: "/images/services/01-premium-calendars",
+    imageUrl: "/images/services/01-premium-calendars",
+    has1200: false,
     accentColor: "#00B7EB",
     gridSpan: "col-span-1 min-h-[340px] sm:min-h-[380px] lg:min-h-[400px]",
     priority: true,
@@ -66,11 +53,12 @@ export const CORE_MANUFACTURING_SERVICES: ServiceCardItem[] = [
     title: "BROCHURES, LEAFLETS & CARDS",
     description:
       "High-impact corporate brochures, multi-fold promotional leaflets, product lookbooks, and foil-stamped greeting & invitation suites.",
-    image: getServiceImagePath("02 GREETING CARDS.webp"),
-    imageUrl: getServiceImagePath("02 GREETING CARDS.webp"),
+    image: "/images/services/02-greeting-cards",
+    imageUrl: "/images/services/02-greeting-cards",
+    has1200: false,
     accentColor: "#E30066",
     gridSpan: "col-span-1 min-h-[340px] sm:min-h-[380px] lg:min-h-[400px]",
-    priority: true,
+    priority: false,
     sizes: "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw",
     inquireHref: `/quote?service=${encodeURIComponent("BROCHURES, LEAFLETS & CARDS")}`,
   },
@@ -81,11 +69,12 @@ export const CORE_MANUFACTURING_SERVICES: ServiceCardItem[] = [
     title: "FINE BOOKS & MONOGRAPHS",
     description:
       "Hardcover case-bound coffee-table editions, Smyth-sewn archival volumes, and high-speed 6-clamp perfect-bound trade publications.",
-    image: getServiceImagePath("03 FINE BOOKS.webp"),
-    imageUrl: getServiceImagePath("03 FINE BOOKS.webp"),
+    image: "/images/services/03-fine-books",
+    imageUrl: "/images/services/03-fine-books",
+    has1200: false,
     accentColor: "#FFD700",
     gridSpan: "col-span-1 min-h-[340px] sm:min-h-[380px] lg:min-h-[400px]",
-    priority: true,
+    priority: false,
     sizes: "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw",
     inquireHref: `/quote?service=${encodeURIComponent("FINE BOOKS & MONOGRAPHS")}`,
   },
@@ -97,12 +86,13 @@ export const CORE_MANUFACTURING_SERVICES: ServiceCardItem[] = [
     alt: "Large-Format A1+ Posters, Promotional Banners and Point-of-Sale Displays at Aurora Fine Arts",
     description:
       "Large-format 37-inch A1+ commercial posters, promotional wall charts, retail danglers, table tent cards, and heavy-stock marketing displays printed with high-density offset and spot UV finishes.",
-    image: getServiceImagePath("04 POSTERS & POS DISPLAYS.webp"),
-    imageUrl: getServiceImagePath("04 POSTERS & POS DISPLAYS.webp"),
+    image: "/images/services/04-posters-pos-displays",
+    imageUrl: "/images/services/04-posters-pos-displays",
+    has1200: false,
     accentColor: "#00B7EB",
     gridSpan:
       "col-span-1 md:col-span-2 lg:col-span-1 lg:row-span-2 min-h-[380px] sm:min-h-[420px] lg:min-h-full",
-    priority: true,
+    priority: false,
     sizes: "(max-width: 1024px) 100vw, 25vw",
     inquireHref: `/quote?service=${encodeURIComponent("POSTERS, BANNERS & POS DISPLAYS")}`,
   },
@@ -113,8 +103,9 @@ export const CORE_MANUFACTURING_SERVICES: ServiceCardItem[] = [
     title: "BUSINESS STATIONERY",
     description:
       "Executive letterhead suites, custom window & board envelopes, multi-part NCR carbonless invoice books, corporate folders, and archival cotton stationery.",
-    image: getServiceImagePath("05 BUSINESS STATIONERY.webp"),
-    imageUrl: getServiceImagePath("05 BUSINESS STATIONERY.webp"),
+    image: "/images/services/05-business-stationery",
+    imageUrl: "/images/services/05-business-stationery",
+    has1200: false,
     accentColor: "#E30066",
     gridSpan: "col-span-1 min-h-[340px] sm:min-h-[380px] lg:min-h-[400px]",
     priority: false,
@@ -128,8 +119,9 @@ export const CORE_MANUFACTURING_SERVICES: ServiceCardItem[] = [
     title: "MAGAZINES, TEXTBOOKS & BULK PUBLICATIONS",
     description:
       "Reel-fed 4-Hi web offset and flagship 37-inch sheetfed production for high-circulation magazines, academic textbooks, university syllabi, annual reports, and government tenders.",
-    image: getServiceImagePath("06 INSTITUTIONAL & PERIODICALS.webp"),
-    imageUrl: getServiceImagePath("06 INSTITUTIONAL & PERIODICALS.webp"),
+    image: "/images/services/06-institutional-periodicals",
+    imageUrl: "/images/services/06-institutional-periodicals",
+    has1200: true,
     accentColor: "#FFD700",
     gridSpan:
       "col-span-1 md:col-span-2 lg:col-span-2 min-h-[340px] sm:min-h-[380px] lg:min-h-[400px]",
@@ -246,15 +238,13 @@ export default async function ServicesPage() {
                 {/* Background Image & CMYK Hover Layer */}
                 <div className="absolute inset-0 overflow-hidden bg-[#EDEDEA]">
                   <div className="relative w-full h-full smooth-gpu-zoom">
-                    <Image
-                      src={service.image}
+                    <ResponsiveImage
+                      basePath={service.image}
+                      has1200={service.has1200}
                       alt={service.alt || service.title}
-                      fill
                       priority={service.priority}
-                      decoding={service.priority ? undefined : "async"}
-                      quality={82}
                       sizes={service.sizes}
-                      className="object-cover object-center smooth-gpu-filter"
+                      className="w-full h-full object-cover object-center smooth-gpu-filter"
                     />
                   </div>
                   {/* Subtle CMYK Duotone Glaze Overlay */}

@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useRef } from "react";
-import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import Navbar from "@/components/Navbar";
+import ResponsiveImage from "@/components/ResponsiveImage";
 import MagneticButton from "@/components/MagneticButton";
 import { Button } from "@/components/ui/Button";
 
@@ -321,14 +321,13 @@ export default function AboutPage() {
             >
               {/* Industrial Pressroom Photography + Blueprint Grid Overlay */}
               <div className="absolute inset-0 w-full h-full smooth-gpu-zoom">
-                <Image
-                  src="/Aurora Machinery/10 OFFSET PRESS KOMORI Lithrone GL 437.webp"
+                <ResponsiveImage
+                  basePath="/images/machinery/10-offset-press-komori-lithrone-gl-437"
+                  has1200
                   alt="Aurora Fine Arts Heavy-Iron Offset Pressroom Floor"
-                  fill
                   priority
-                  quality={82}
                   sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover object-center smooth-gpu-filter"
+                  className="w-full h-full object-cover object-center smooth-gpu-filter"
                 />
               </div>
 

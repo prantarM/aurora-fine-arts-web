@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -181,14 +180,15 @@ export function Navbar({ className = "" }: NavbarProps) {
           aria-current={pathname === "/" ? "page" : undefined}
           className="flex items-center gap-2.5 sm:gap-3 group min-w-0 shrink-0"
         >
-          <div className="relative w-7 h-7 sm:w-10 sm:h-10 flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
-            <Image
-              alt="Aurora Fine Arts Logo"
-              className="object-contain"
-              fill
-              priority
-              sizes="(max-width: 640px) 28px, 40px"
-              src="/Aurora Fine Arts Logo.svg"
+          <div className="relative w-7 h-7 sm:w-10 sm:h-10 flex-shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo.svg"
+              alt="Aurora Fine Arts"
+              width={40}
+              height={24}
+              decoding="async"
+              className="w-full h-full object-contain"
             />
           </div>
           <div className="flex flex-col min-w-0">
