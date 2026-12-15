@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import Navbar from "./Navbar";
 import {
   COLOR_MODE_PILL_OPTIONS,
   DIMENSION_PILL_OPTIONS,
@@ -328,11 +327,8 @@ export default function QuoteClient() {
     specifications.finishingAndBinding.length;
 
   return (
-    <div className="min-h-screen bg-white text-black p-2 sm:p-4 md:p-6 lg:p-8 overflow-x-hidden font-sans">
+    <div className="min-h-screen bg-white text-black p-2 sm:p-4 md:p-6 lg:p-8 overflow-x-clip font-sans">
       <div className="max-w-[1800px] mx-auto w-full pb-12">
-        {/* GLOBAL NAVIGATION HEADER */}
-        <Navbar className="mb-6 lg:mb-8" />
-
         {/* PAGE ORIENTATION HEADER */}
         <header
           aria-label="Page Orientation Header"
@@ -348,13 +344,13 @@ export default function QuoteClient() {
             </div>
 
             {referenceTag && (
-              <div className="inline-flex items-center gap-2 border-2 border-black bg-[#FFD700] text-black px-3 py-1 text-xs font-mono font-bold uppercase">
+              <div className="inline-flex items-center gap-1 border-2 border-black bg-[#FFD700] text-black pl-3 pr-0 py-0 text-xs font-mono font-bold uppercase">
                 <span>REF: {referenceTag}</span>
                 <button
                   type="button"
                   onClick={() => setReferenceTag(null)}
                   aria-label="Clear reference tag"
-                  className="ml-1 font-black hover:underline cursor-pointer"
+                  className="min-h-11 min-w-11 inline-flex items-center justify-center font-black text-base leading-none hover:bg-black hover:text-[#FFD700] transition-colors cursor-pointer"
                 >
                   ×
                 </button>
@@ -375,7 +371,7 @@ export default function QuoteClient() {
           {/* =============================================================== */}
           {/* LEFT PANE: DUAL-MODE RFQ BUILDER OR CONFIRMATION (lg:col-span-8) */}
           {/* =============================================================== */}
-          <main
+          <div
             aria-label="B2B Request for Quotation Builder"
             className="col-span-1 lg:col-span-8 w-full min-w-0"
           >
@@ -729,6 +725,7 @@ export default function QuoteClient() {
                     <textarea
                       id="direct-brief-textarea"
                       data-testid="direct-brief-textarea"
+                      data-lenis-prevent
                       rows={6}
                       value={directBrief}
                       onChange={(e) => {
@@ -1099,6 +1096,7 @@ export default function QuoteClient() {
                       <textarea
                         id="detailed-mode-brief-textarea"
                         data-testid="direct-brief-textarea"
+                        data-lenis-prevent
                         rows={4}
                         value={directBrief}
                         onChange={(e) => {
@@ -1266,6 +1264,7 @@ export default function QuoteClient() {
                       <textarea
                         id="contact-address-input"
                         data-testid="input-address"
+                        data-lenis-prevent
                         rows={2}
                         required
                         value={contact.address}
@@ -1318,7 +1317,7 @@ export default function QuoteClient() {
                 </section>
               </form>
             )}
-          </main>
+          </div>
 
           {/* =============================================================== */}
           {/* RIGHT PANE: LIVE SPECIFICATION MANIFEST + PLANT CONTACT CARD    */}
@@ -1326,7 +1325,7 @@ export default function QuoteClient() {
           <aside
             aria-label="Live Specification Manifest and Plant Contact"
             data-testid="support-column"
-            className="col-span-1 lg:col-span-4 w-full min-w-0 lg:sticky lg:top-24 flex flex-col gap-6"
+            className="col-span-1 lg:col-span-4 w-full min-w-0 lg:sticky lg:top-28 flex flex-col gap-6"
           >
             {/* 1. LIVE SPECIFICATION MANIFEST CARD */}
             <div

@@ -1,13 +1,13 @@
 {
+  "/(public)/about/page": "app/(public)/about/page.js",
+  "/(public)/contact/page": "app/(public)/contact/page.js",
+  "/(public)/machinery/page": "app/(public)/machinery/page.js",
+  "/(public)/page": "app/(public)/page.js",
+  "/(public)/quote/page": "app/(public)/quote/page.js",
+  "/(public)/services/page": "app/(public)/services/page.js",
   "/_global-error/page": "app/_global-error/page.js",
   "/_not-found/page": "app/_not-found/page.js",
-  "/about/page": "app/about/page.js",
   "/api/quote/route": "app/api/quote/route.js",
-  "/contact/page": "app/contact/page.js",
-  "/machinery/page": "app/machinery/page.js",
   "/maintenance/page": "app/maintenance/page.js",
-  "/page": "app/page.js",
-  "/quote/page": "app/quote/page.js",
-  "/services/page": "app/services/page.js",
   "/studio/[[...tool]]/page": "app/studio/[[...tool]]/page.js"
 }

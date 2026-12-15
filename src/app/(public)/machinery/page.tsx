@@ -4,7 +4,6 @@ import { groq } from "next-sanity";
 import { client } from "@/sanity/lib/client";
 import FlowingPaperBackground from "@/components/FlowingPaperBackground";
 import { type MachineryItem } from "@/components/MachineryCard";
-import Navbar from "@/components/Navbar";
 import ResponsiveImage from "@/components/ResponsiveImage";
 import { Button } from "@/components/ui/Button";
 
@@ -334,14 +333,11 @@ export default async function MachineryPage() {
   const standardMachines = machinery.slice(1);
 
   return (
-    <main className="relative isolate min-h-screen text-black p-2 sm:p-4 md:p-6 lg:p-8 overflow-x-hidden font-sans">
+    <div className="relative isolate min-h-screen text-black p-2 sm:p-4 md:p-6 lg:p-8 overflow-x-clip font-sans">
       {/* Phase 4.1: Absolute z-index: -10 Flowing Paper Background Engine */}
       <FlowingPaperBackground />
 
       <div className="relative z-10 max-w-[1800px] mx-auto flex flex-col gap-6 md:gap-8">
-        {/* Global Navigation Header */}
-        <Navbar />
-
         {/* Top Navigation & Bento Header */}
         <header className="bg-white border-2 border-black rounded-none p-5 sm:p-8 md:p-12 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
           <div className="min-w-0">
@@ -357,16 +353,20 @@ export default async function MachineryPage() {
           </div>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full lg:w-auto">
-            <Link href="/services" className="w-full sm:w-auto">
-              <Button variant="accent-cyan" className="w-full sm:w-auto rounded-none min-h-[44px]">
-                View Services
-              </Button>
-            </Link>
-            <Link href="/quote" className="w-full sm:w-auto">
-              <Button variant="accent-magenta" className="w-full sm:w-auto rounded-none min-h-[44px]">
-                Instant Quote
-              </Button>
-            </Link>
+            <Button
+              href="/services"
+              variant="accent-cyan"
+              className="w-full sm:w-auto rounded-none min-h-[44px]"
+            >
+              View Services
+            </Button>
+            <Button
+              href="/quote"
+              variant="accent-magenta"
+              className="w-full sm:w-auto rounded-none min-h-[44px]"
+            >
+              Instant Quote
+            </Button>
           </div>
         </header>
 
@@ -703,14 +703,16 @@ export default async function MachineryPage() {
               2 Nos. TechNova Thermostar T9 thermal CTP systems with CIP4 ink-zone presetting, 1 No. Komori Lithrone GL-437 (37&quot;), 2 Nos. Komori Enthrone 429, 3 Nos. 4-Hi web offset presses, and 2 Nos. 6-Clamp Welbound bindery lines operating within our 18,000 sq. ft. industrial footprint in Bamunimaidam, Guwahati.
             </p>
           </div>
-          <Link href="/quote" className="w-full md:w-auto">
-            <Button variant="accent-yellow" className="w-full md:w-auto rounded-none min-h-[44px]">
-              Configure Production Run
-            </Button>
-          </Link>
+          <Button
+            href="/quote"
+            variant="accent-yellow"
+            className="w-full md:w-auto rounded-none min-h-[44px]"
+          >
+            Configure Production Run
+          </Button>
         </footer>
       </div>
-    </main>
+    </div>
   );
 }
 

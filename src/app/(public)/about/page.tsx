@@ -4,7 +4,6 @@ import React, { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import Navbar from "@/components/Navbar";
 import ResponsiveImage from "@/components/ResponsiveImage";
 import MagneticButton from "@/components/MagneticButton";
 import { Button } from "@/components/ui/Button";
@@ -28,7 +27,7 @@ const TIMELINE_MILESTONES: TimelineMilestone[] = [
     code: "NODE // 01 — CYAN",
     cmykChannel: "C",
     floodBg: "#00B7EB",
-    floodText: "#FFFFFF",
+    floodText: "#000000",
     detail:
       "Founders Munin Misra and Uddhab Pathak begin operations in the commercial print and calendar trade, building regional supply networks across Northeast India.",
   },
@@ -58,7 +57,7 @@ const TIMELINE_MILESTONES: TimelineMilestone[] = [
     code: "NODE // 04 — CYAN",
     cmykChannel: "C",
     floodBg: "#00B7EB",
-    floodText: "#FFFFFF",
+    floodText: "#000000",
     detail:
       "Deployment of Double Demy sheetfed offset technology backed by NSIC and SBI, scaling into full-fledged industrial offset manufacturing.",
   },
@@ -97,7 +96,7 @@ const CAPABILITIES: CapabilityCardData[] = [
     hoverClasses:
       "hover:border-[#00B7EB] hover:bg-[#00B7EB]/10 hover:shadow-[8px_8px_0px_0px_#00B7EB]",
     badgeHoverClasses:
-      "group-hover:bg-[#00B7EB] group-hover:text-white group-hover:border-black",
+      "group-hover:bg-[#00B7EB] group-hover:text-black group-hover:border-black",
   },
   {
     id: "structural-packaging",
@@ -249,10 +248,7 @@ export default function AboutPage() {
       className="min-h-screen bg-white text-black p-2 sm:p-4 md:p-6 lg:p-8 overflow-x-clip font-sans"
     >
       <div className="max-w-[1800px] mx-auto w-full flex flex-col">
-        {/* GLOBAL HEADER */}
-        <Navbar className="mb-6 lg:mb-8" />
-
-        <main className="flex flex-col">
+        <div className="flex flex-col">
           {/* ================================================================= */}
           {/* SECTION 1: THE SUMMARY (SPLIT LAYOUT: grid-cols-1 lg:grid-cols-12) */}
           {/* ================================================================= */}
@@ -398,7 +394,7 @@ export default function AboutPage() {
                   PROCESS SEQUENCE // TIMELINE KEY
                 </span>
                 <div className="grid grid-cols-5 border-2 border-black rounded-none overflow-hidden text-[10px] sm:text-xs font-black uppercase">
-                  <div className="p-2 bg-[#00B7EB] text-white text-center border-r-2 border-black">
+                  <div className="p-2 bg-[#00B7EB] text-black text-center border-r-2 border-black">
                     1983 // C
                   </div>
                   <div className="p-2 bg-[#E30066] text-white text-center border-r-2 border-black">
@@ -407,7 +403,7 @@ export default function AboutPage() {
                   <div className="p-2 bg-[#FFD700] text-black text-center border-r-2 border-black">
                     1993 // Y
                   </div>
-                  <div className="p-2 bg-[#00B7EB] text-white text-center border-r-2 border-black">
+                  <div className="p-2 bg-[#00B7EB] text-black text-center border-r-2 border-black">
                     95–96 // C
                   </div>
                   <div className="p-2 bg-black text-white text-center">
@@ -586,7 +582,7 @@ export default function AboutPage() {
               </MagneticButton>
             </div>
           </section>
-        </main>
+        </div>
       </div>
     </div>
   );

@@ -12,7 +12,7 @@ const NAV_LINKS = [
   {
     label: "Home",
     href: "/",
-    hoverClasses: "hover:bg-[#00B7EB] hover:text-white",
+    hoverClasses: "hover:bg-[#00B7EB] hover:text-black",
   },
   {
     label: "About",
@@ -22,17 +22,22 @@ const NAV_LINKS = [
   {
     label: "Services",
     href: "/services",
-    hoverClasses: "hover:bg-[#FFD700] hover:text-white",
+    hoverClasses: "hover:bg-[#FFD700] hover:text-black",
   },
   {
     label: "Machinery",
     href: "/machinery",
-    hoverClasses: "hover:bg-[#00B7EB] hover:text-white",
+    hoverClasses: "hover:bg-[#00B7EB] hover:text-black",
+  },
+  {
+    label: "Contact",
+    href: "/contact",
+    hoverClasses: "hover:bg-[#E30066] hover:text-white",
   },
   {
     label: "Request Quote",
     href: "/quote",
-    hoverClasses: "hover:bg-[#E30066] hover:text-white",
+    hoverClasses: "hover:bg-[#FFD700] hover:text-black",
   },
 ];
 
@@ -104,7 +109,7 @@ export default function Footer() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className={`block px-3 py-2 -mx-3 text-xl lg:text-2xl font-black uppercase tracking-tight rounded-none transition-colors duration-75 ${item.hoverClasses}`}
+                      className={`min-h-11 flex items-center px-3 py-2 -mx-3 text-xl lg:text-2xl font-black uppercase tracking-tight rounded-none transition-colors duration-75 ${item.hoverClasses}`}
                     >
                       {item.label}
                     </Link>
@@ -187,7 +192,7 @@ export default function Footer() {
       {/* Bottom Bar (Sub-Footer) */}
       <div
         data-testid="footer-bottom-bar"
-        className="border-t-2 border-black flex flex-col md:flex-row justify-between items-center gap-2 px-8 md:px-12 py-4 bg-black text-white text-xs md:text-sm font-bold tracking-widest uppercase text-center md:text-left"
+        className="border-t-2 border-black flex flex-col md:flex-row justify-between items-center gap-2 px-8 md:px-12 pt-4 pb-20 bg-black text-white text-xs md:text-sm font-bold tracking-widest uppercase text-center md:text-left"
       >
         <span>
           © {new Date().getFullYear()} AURORA FINE ARTS. ALL RIGHTS RESERVED.

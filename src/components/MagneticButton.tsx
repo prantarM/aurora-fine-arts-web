@@ -4,6 +4,8 @@ import React, { useRef } from "react";
 import gsap from "gsap";
 import Link from "next/link";
 
+const EXTERNAL_HREF_RE = /^(?:https?:|mailto:|tel:)/i;
+
 export default function MagneticButton({
   children,
   className = "",
@@ -15,16 +17,17 @@ export default function MagneticButton({
   onClick?: () => void;
   href?: string;
 }) {
-  const buttonRef = useRef<HTMLButtonElement>(null);
+  const elementRef = useRef<HTMLElement | null>(null);
 
   const handleMouseMove = (e: React.MouseEvent) => {
-    if (!buttonRef.current) return;
+    if (!elementRef.current) return;
     const { clientX, clientY } = e;
-    const { left, top, width, height } = buttonRef.current.getBoundingClientRect();
+    const { left, top, width, height } =
+      elementRef.current.getBoundingClientRect();
     const x = (clientX - (left + width / 2)) * 0.3;
     const y = (clientY - (top + height / 2)) * 0.3;
 
-    gsap.to(buttonRef.current, {
+    gsap.to(elementRef.current, {
       x,
       y,
       duration: 1,
@@ -33,8 +36,8 @@ export default function MagneticButton({
   };
 
   const handleMouseLeave = () => {
-    if (!buttonRef.current) return;
-    gsap.to(buttonRef.current, {
+    if (!elementRef.current) return;
+    gsap.to(elementRef.current, {
       x: 0,
       y: 0,
       duration: 1,
@@ -42,28 +45,54 @@ export default function MagneticButton({
     });
   };
 
-  const buttonElement = (
-    <button
-      ref={buttonRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      onClick={onClick}
-      className={`relative inline-flex items-center justify-center px-6 py-3 border-2 border-black font-bold uppercase transition-colors duration-300 bg-white text-black hover:text-white cursor-pointer ${className}`}
-    >
-      <span className="relative z-10">{children}</span>
-    </button>
-  );
+  const sharedClasses = `relative inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-6 py-3 border-2 border-black font-bold uppercase transition-colors duration-300 bg-white text-black hover:text-white cursor-pointer ${className}`;
 
   if (href) {
+    if (EXTERNAL_HREF_RE.test(href)) {
+      return (
+        <a
+          ref={(el) => {
+            elementRef.current = el;
+          }}
+          href={href}
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+          onClick={onClick}
+          className={sharedClasses}
+        >
+          <span className="relative z-10">{children}</span>
+        </a>
+      );
+    }
+
     return (
       <Link
+        ref={(el) => {
+          elementRef.current = el;
+        }}
         href={href}
-        className={className.includes("w-full") ? "block w-full" : "inline-block"}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        onClick={onClick}
+        className={sharedClasses}
       >
-        {buttonElement}
+        <span className="relative z-10">{children}</span>
       </Link>
     );
   }
 
-  return buttonElement;
+  return (
+    <button
+      ref={(el) => {
+        elementRef.current = el;
+      }}
+      type="button"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      onClick={onClick}
+      className={sharedClasses}
+    >
+      <span className="relative z-10">{children}</span>
+    </button>
+  );
 }

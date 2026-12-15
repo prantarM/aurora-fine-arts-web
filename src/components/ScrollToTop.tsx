@@ -58,8 +58,9 @@ export default function ScrollToTop() {
     };
     if (win.__lenis && typeof win.__lenis.scrollTo === "function") {
       win.__lenis.scrollTo(0);
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
@@ -68,10 +69,14 @@ export default function ScrollToTop() {
       type="button"
       onClick={handleScrollToTop}
       aria-label="Scroll to top"
+      aria-hidden={!isVisible}
+      tabIndex={isVisible ? 0 : -1}
       data-testid="scroll-to-top-btn"
       style={{ opacity: 0, transform: "translateY(20px)" }}
-      className={`fixed bottom-8 right-8 z-50 w-12 h-12 border-2 border-black rounded-none bg-white text-black hover:bg-[#00B7EB] hover:text-white transition-colors duration-200 flex items-center justify-center cursor-pointer shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] ${
-        isVisible ? "pointer-events-auto" : "pointer-events-none"
+      className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-12 h-12 border-2 border-black rounded-none bg-white text-black hover:bg-[#00B7EB] hover:text-black transition-colors duration-200 flex items-center justify-center cursor-pointer shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] ${
+        isVisible
+          ? "visible pointer-events-auto"
+          : "invisible pointer-events-none"
       }`}
     >
       <svg

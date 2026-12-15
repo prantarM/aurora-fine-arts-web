@@ -2,13 +2,14 @@
   "headers": {
     "x-nextjs-stale-time": "300",
     "x-nextjs-prerender": "1",
-    "x-next-cache-tags": "_N_T_/layout,_N_T_/machinery/layout,_N_T_/machinery/page,_N_T_/machinery"
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(public)/layout,_N_T_/(public)/machinery/layout,_N_T_/(public)/machinery/page,_N_T_/machinery"
   },
   "segmentPaths": [
     "/_tree",
     "/_full",
-    "/machinery/__PAGE__",
-    "/machinery",
+    "/!KHB1YmxpYyk/machinery/__PAGE__",
+    "/!KHB1YmxpYyk/machinery",
+    "/!KHB1YmxpYyk",
     "/_index",
     "/_head"
   ]

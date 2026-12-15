@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import MagneticButton from "@/components/MagneticButton";
-import Navbar from "@/components/Navbar";
 import ResponsiveImage from "@/components/ResponsiveImage";
 
 export const revalidate = 60;
@@ -41,9 +40,9 @@ export const CORE_MANUFACTURING_SERVICES: ServiceCardItem[] = [
     imageUrl: "/images/services/01-premium-calendars",
     has1200: false,
     accentColor: "#00B7EB",
-    gridSpan: "col-span-1 min-h-[340px] sm:min-h-[380px] lg:min-h-[400px]",
+    gridSpan: "col-span-1 min-h-[340px] sm:min-h-[380px] xl:min-h-[420px]",
     priority: true,
-    sizes: "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw",
+    sizes: "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw",
     inquireHref: `/quote?service=${encodeURIComponent("PREMIUM CALENDARS")}`,
   },
   {
@@ -57,9 +56,9 @@ export const CORE_MANUFACTURING_SERVICES: ServiceCardItem[] = [
     imageUrl: "/images/services/02-greeting-cards",
     has1200: false,
     accentColor: "#E30066",
-    gridSpan: "col-span-1 min-h-[340px] sm:min-h-[380px] lg:min-h-[400px]",
+    gridSpan: "col-span-1 min-h-[340px] sm:min-h-[380px] xl:min-h-[420px]",
     priority: false,
-    sizes: "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw",
+    sizes: "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw",
     inquireHref: `/quote?service=${encodeURIComponent("BROCHURES, LEAFLETS & CARDS")}`,
   },
   {
@@ -73,9 +72,9 @@ export const CORE_MANUFACTURING_SERVICES: ServiceCardItem[] = [
     imageUrl: "/images/services/03-fine-books",
     has1200: false,
     accentColor: "#FFD700",
-    gridSpan: "col-span-1 min-h-[340px] sm:min-h-[380px] lg:min-h-[400px]",
+    gridSpan: "col-span-1 min-h-[340px] sm:min-h-[380px] xl:min-h-[420px]",
     priority: false,
-    sizes: "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw",
+    sizes: "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw",
     inquireHref: `/quote?service=${encodeURIComponent("FINE BOOKS & MONOGRAPHS")}`,
   },
   {
@@ -90,10 +89,9 @@ export const CORE_MANUFACTURING_SERVICES: ServiceCardItem[] = [
     imageUrl: "/images/services/04-posters-pos-displays",
     has1200: false,
     accentColor: "#00B7EB",
-    gridSpan:
-      "col-span-1 md:col-span-2 lg:col-span-1 lg:row-span-2 min-h-[380px] sm:min-h-[420px] lg:min-h-full",
+    gridSpan: "col-span-1 min-h-[340px] sm:min-h-[380px] xl:min-h-[420px]",
     priority: false,
-    sizes: "(max-width: 1024px) 100vw, 25vw",
+    sizes: "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw",
     inquireHref: `/quote?service=${encodeURIComponent("POSTERS, BANNERS & POS DISPLAYS")}`,
   },
   {
@@ -107,9 +105,9 @@ export const CORE_MANUFACTURING_SERVICES: ServiceCardItem[] = [
     imageUrl: "/images/services/05-business-stationery",
     has1200: false,
     accentColor: "#E30066",
-    gridSpan: "col-span-1 min-h-[340px] sm:min-h-[380px] lg:min-h-[400px]",
+    gridSpan: "col-span-1 xl:col-span-2 min-h-[340px] sm:min-h-[380px] xl:min-h-[420px]",
     priority: false,
-    sizes: "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw",
+    sizes: "(max-width: 768px) 100vw, 50vw",
     inquireHref: `/quote?service=${encodeURIComponent("BUSINESS STATIONERY")}`,
   },
   {
@@ -123,10 +121,9 @@ export const CORE_MANUFACTURING_SERVICES: ServiceCardItem[] = [
     imageUrl: "/images/services/06-institutional-periodicals",
     has1200: true,
     accentColor: "#FFD700",
-    gridSpan:
-      "col-span-1 md:col-span-2 lg:col-span-2 min-h-[340px] sm:min-h-[380px] lg:min-h-[400px]",
+    gridSpan: "col-span-1 xl:col-span-2 min-h-[340px] sm:min-h-[380px] xl:min-h-[420px]",
     priority: false,
-    sizes: "(max-width: 1024px) 100vw, 50vw",
+    sizes: "(max-width: 768px) 100vw, 50vw",
     inquireHref: `/quote?service=${encodeURIComponent("MAGAZINES, TEXTBOOKS & BULK PUBLICATIONS")}`,
   },
 ];
@@ -176,11 +173,8 @@ export const EXTENDED_CAPABILITIES: ExtendedCapabilitySpec[] = [
 
 export default async function ServicesPage() {
   return (
-    <div className="min-h-screen bg-white text-black p-2 sm:p-4 md:p-6 lg:p-8 overflow-x-hidden font-sans">
+    <div className="min-h-screen bg-white text-black p-2 sm:p-4 md:p-6 lg:p-8 overflow-x-clip font-sans">
       <div className="max-w-[1800px] mx-auto pb-20">
-        {/* Global Navigation Header */}
-        <Navbar className="mb-6" />
-
         {/* Header */}
         <header className="products-header border-2 border-black p-6 md:p-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 rounded-none bg-white mb-6">
           <div>
@@ -193,17 +187,18 @@ export default async function ServicesPage() {
               capabilities.
             </p>
           </div>
-          <Link href="/">
-            <MagneticButton className="hover:bg-black hover:text-white shrink-0">
-              Back to Home
-            </MagneticButton>
-          </Link>
+          <MagneticButton
+            href="/"
+            className="hover:bg-black hover:text-white shrink-0 whitespace-nowrap"
+          >
+            Back to Home
+          </MagneticButton>
         </header>
 
-        {/* STEP 1: 6 Core Manufacturing Cards filling all 8 Bento Grid Cells (4x2 Desktop, 2x4 Tablet, 1x6 Mobile) */}
+        {/* STEP 1: 6 Core Manufacturing Cards (4x2 on xl+, 2x3 on md/lg, 1x6 on mobile) */}
         <section
           aria-label="Core Manufacturing Services"
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 grid-flow-row-dense gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6"
         >
           {CORE_MANUFACTURING_SERVICES.map((service) => {
             const isMagenta = service.accentColor === "#E30066";
@@ -283,7 +278,7 @@ export default async function ServicesPage() {
                 <div className="relative z-10 mt-auto self-end">
                   <Link
                     href={service.inquireHref}
-                    className={`btn-die-cut inline-block border-2 border-black bg-white px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider text-black shadow-[3px_3px_0px_0px_#000] transition-all duration-300 ${inquireHoverClasses} group-hover:translate-x-[-1px] group-hover:translate-y-[-1px] group-hover:shadow-[5px_5px_0px_0px_#000]`}
+                    className={`btn-die-cut inline-flex items-center justify-center min-h-11 border-2 border-black bg-white px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider text-black shadow-[3px_3px_0px_0px_#000] transition-all duration-300 ${inquireHoverClasses} group-hover:translate-x-[-1px] group-hover:translate-y-[-1px] group-hover:shadow-[5px_5px_0px_0px_#000]`}
                   >
                     INQUIRE
                   </Link>

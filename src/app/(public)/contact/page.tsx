@@ -3,7 +3,6 @@
 import React, { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import Navbar from "@/components/Navbar";
 import { Button } from "@/components/ui/Button";
 
 gsap.registerPlugin(useGSAP);
@@ -13,45 +12,40 @@ export default function ContactPage() {
 
   useGSAP(
     () => {
-      // Left pane reveal
+      // Transform/opacity-only entrance animations (no layout geometry shift / 0 CLS)
       gsap.fromTo(
         ".left-pane-reveal",
-        { y: 40, opacity: 0 },
+        { y: 12, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.85,
-          stagger: 0.1,
-          ease: "power4.out",
-          clearProps: "transform,opacity",
+          duration: 0.65,
+          stagger: 0.08,
+          ease: "power3.out",
         }
       );
 
-      // SVG illustration entrance reveal on load
       gsap.fromTo(
         ".svg-blueprint-panel",
-        { y: 20, opacity: 0 },
+        { y: 10, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.85,
-          stagger: 0.12,
-          ease: "power4.out",
-          clearProps: "transform,opacity",
+          duration: 0.65,
+          stagger: 0.1,
+          ease: "power3.out",
         }
       );
 
-      // Staggered mechanical slide-in reveal for the right-pane bento boxes
       gsap.fromTo(
         ".contact-bento-item",
-        { y: 50, opacity: 0 },
+        { y: 12, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.8,
-          stagger: 0.1,
-          ease: "power4.out",
-          clearProps: "transform,opacity",
+          duration: 0.65,
+          stagger: 0.08,
+          ease: "power3.out",
         }
       );
 
@@ -90,20 +84,17 @@ export default function ContactPage() {
   return (
     <div
       ref={containerRef}
-      className="min-h-screen bg-white text-black p-2 sm:p-4 md:p-6 lg:p-8 overflow-x-hidden font-sans"
+      className="min-h-screen bg-white text-black p-2 sm:p-4 md:p-6 lg:p-8 overflow-x-clip font-sans"
     >
       <div className="max-w-[1800px] mx-auto w-full flex flex-col gap-6 lg:gap-8">
-        {/* GLOBAL HOVERING CTA HEADER (No redundant badge) */}
-        <Navbar />
-
-        {/* MAIN SPLIT-PANE BENTO ARCHITECTURE (grid-cols-1 lg:grid-cols-12) */}
-        <main className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+        {/* MAIN SPLIT-PANE BENTO ARCHITECTURE (grid-cols-1 xl:grid-cols-12) */}
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           {/* ================================================================= */}
-          {/* LEFT PANE: VISUALS & BRAND (lg:col-span-7)                        */}
+          {/* LEFT PANE: VISUALS & BRAND (xl:col-span-7)                        */}
           {/* ================================================================= */}
           <section
             aria-label="Brand & Prepress Visuals"
-            className="col-span-1 lg:col-span-7 border-2 border-black rounded-none bg-white p-6 sm:p-10 md:p-14 flex flex-col justify-between gap-12 relative overflow-hidden"
+            className="col-span-1 xl:col-span-7 border-2 border-black rounded-none bg-white p-6 sm:p-10 md:p-14 flex flex-col justify-between gap-12 relative overflow-hidden"
           >
             {/* Top Brand Copy — Massive Headline & Subdued Secondary Paragraph */}
             <div>
@@ -261,21 +252,21 @@ export default function ContactPage() {
           </section>
 
           {/* ================================================================= */}
-          {/* RIGHT PANE: CONTACT BENTO & SECONDARY CTAs (lg:col-span-5)        */}
+          {/* RIGHT PANE: CONTACT BENTO & SECONDARY CTAs (xl:col-span-5)        */}
           {/* ================================================================= */}
-          <div className="col-span-1 lg:col-span-5 flex flex-col justify-between gap-6">
+          <div className="col-span-1 xl:col-span-5 flex flex-col justify-between gap-6 [contain:layout_style]">
             {/* Interactive Contact Cards Grid — Ultra-Minimal Labels & Massive Data */}
             <div className="grid grid-cols-1 gap-6">
               {/* 1. EMAIL CARD — Floods Cyan (#00B7EB) */}
               <a
                 href="mailto:aurorafinearts14@gmail.com"
                 data-testid="contact-card-email"
-                className="contact-bento-item group block border-2 border-black rounded-none p-6 sm:p-8 md:p-10 bg-white text-black transition-colors duration-200 hover:bg-[#00B7EB] hover:text-white"
+                className="contact-bento-item group block border-2 border-black rounded-none p-6 sm:p-8 md:p-10 bg-white text-black transition-colors duration-200 hover:bg-[#00B7EB] hover:text-black"
               >
                 <span className="block text-xs font-black uppercase tracking-widest opacity-60 group-hover:opacity-90 mb-3">
                   EMAIL
                 </span>
-                <p className="text-xl sm:text-2xl md:text-3xl xl:text-4xl font-black tracking-tighter leading-tight break-all">
+                <p className="text-lg sm:text-2xl md:text-3xl xl:text-2xl 2xl:text-3xl font-black tracking-tighter leading-tight break-words">
                   aurorafinearts14@gmail.com
                 </p>
               </a>
@@ -289,7 +280,7 @@ export default function ContactPage() {
                 <span className="block text-xs font-black uppercase tracking-widest opacity-60 group-hover:opacity-90 mb-3">
                   PHONE
                 </span>
-                <p className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tighter leading-none">
+                <p className="text-2xl sm:text-4xl md:text-5xl xl:text-4xl 2xl:text-5xl font-black uppercase tracking-tighter leading-none whitespace-nowrap">
                   +91 70020 34353
                 </p>
               </a>
@@ -334,7 +325,7 @@ export default function ContactPage() {
               </div>
             </div>
           </div>
-        </main>
+        </div>
       </div>
     </div>
   );

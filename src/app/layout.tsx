@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Space_Grotesk } from "next/font/google";
 import "./globals.css";
-import LenisWrapper from "@/components/LenisWrapper";
-import Footer from "@/components/Footer";
-import ScrollToTop from "@/components/ScrollToTop";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -32,11 +29,7 @@ export default function RootLayout({
       <body
         className={`${spaceGrotesk.variable} font-sans antialiased bg-white text-black`}
       >
-        <LenisWrapper>
-          {children}
-          <Footer />
-          <ScrollToTop />
-        </LenisWrapper>
+        {children}
       </body>
     </html>
   );

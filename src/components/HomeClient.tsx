@@ -6,7 +6,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import MagneticButton from "./MagneticButton";
-import Navbar from "./Navbar";
 import WhyChooseUs from "./WhyChooseUs";
 import HeroManufacturingConveyor from "./HeroManufacturingConveyor";
 import { Button } from "./ui/Button";
@@ -61,13 +60,10 @@ export default function HomeClient({ hero, services, machinery, products }: { he
   ];
 
   return (
-    <div ref={containerRef} className="min-h-screen bg-white text-black p-2 sm:p-4 md:p-6 lg:p-8 overflow-x-hidden">
+    <div ref={containerRef} className="min-h-screen bg-white text-black p-2 sm:p-4 md:p-6 lg:p-8 overflow-x-clip">
       {/* Container - Rigid Bento Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-4 md:gap-6 lg:gap-8 max-w-[1800px] mx-auto">
         
-        {/* HEADER */}
-        <Navbar className="col-span-1 md:col-span-2 xl:col-span-12" />
-
         {/* HERO SECTION */}
         <section className="col-span-1 md:col-span-2 xl:col-span-12 relative w-full overflow-hidden border-2 border-black bg-white shadow-[6px_6px_0px_0px_#000] p-6 sm:p-10 md:p-14 lg:p-16 min-h-[460px] sm:min-h-[520px] lg:min-h-[580px] flex flex-col justify-between [contain:content]">
           {/* Auto-Transitioning Minimalist Background Illustration (z-0) */}
@@ -123,9 +119,9 @@ export default function HomeClient({ hero, services, machinery, products }: { he
             <p className="bento-content text-base sm:text-lg md:text-xl font-medium mb-8">
               Our core manufacturing capabilities, executed with meticulous precision and uncompromising industrial quality.
             </p>
-            <Link href="/services" className="bento-content">
-              <Button>EXPLORE OUR SERVICES</Button>
-            </Link>
+            <Button href="/services" className="bento-content">
+              EXPLORE OUR SERVICES
+            </Button>
           </div>
           {products.slice(0, 3).map((product: any, idx: number) => {
             const cmykOverlayColors = ["#00B7EB", "#E30066", "#FFD700"];
@@ -280,7 +276,7 @@ export default function HomeClient({ hero, services, machinery, products }: { he
                     </p>
                     <Link
                       href={card.href}
-                      className={`bento-content self-start sm:self-auto inline-block border-2 border-black bg-white text-black px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider whitespace-nowrap shadow-[3px_3px_0px_0px_#000] transition-all duration-300 group-hover:translate-x-[-1px] group-hover:translate-y-[-1px] group-hover:shadow-[5px_5px_0px_0px_#000] ${accentHoverClasses}`}
+                      className={`bento-content self-start sm:self-auto inline-flex items-center justify-center min-h-11 border-2 border-black bg-white text-black px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider whitespace-nowrap shadow-[3px_3px_0px_0px_#000] transition-all duration-300 group-hover:translate-x-[-1px] group-hover:translate-y-[-1px] group-hover:shadow-[5px_5px_0px_0px_#000] ${accentHoverClasses}`}
                     >
                       VIEW SPECS
                     </Link>
@@ -296,20 +292,21 @@ export default function HomeClient({ hero, services, machinery, products }: { he
 
         {/* MACHINERY SECTION */}
         <section className="bento-item col-span-1 md:col-span-2 xl:col-span-12 border-2 border-black rounded-none">
-          <div className="p-6 md:p-10 border-b-2 border-black flex flex-col lg:flex-row lg:items-center justify-between gap-4 lg:gap-8">
+          <div className="p-6 md:p-10 border-b-2 border-black flex flex-col xl:flex-row xl:items-center justify-between gap-4 xl:gap-8">
             <div className="flex flex-col md:flex-row md:items-center gap-3 md:gap-6 min-w-0 flex-1">
-              <h2 className="bento-content shrink-0 text-3xl md:text-5xl lg:text-6xl font-black uppercase tracking-tighter">
+              <h2 className="bento-content shrink-0 text-3xl sm:text-4xl xl:text-5xl 2xl:text-6xl font-black uppercase tracking-tighter">
                 Industrial Capacity
               </h2>
               <p className="bento-content text-xs sm:text-sm font-mono text-neutral-700 leading-snug max-w-xl md:border-l-2 md:border-black md:pl-5">
                 1 No. Komori Lithrone GL-437 (37&quot; A1+) and 2 Nos. Komori Enthrone 429 4-colour presses—backed by 2 Nos. Thermostar T9 CTP, 3x 4-Hi web offset, and 2x 6-clamp Welbound lines.
               </p>
             </div>
-            <Link href="/machinery" className="bento-content shrink-0 self-start lg:self-auto">
-              <MagneticButton className="hover:bg-black hover:text-white">
-                Explore Machinery
-              </MagneticButton>
-            </Link>
+            <MagneticButton
+              href="/machinery"
+              className="bento-content shrink-0 self-start xl:self-auto hover:bg-black hover:text-white"
+            >
+              Explore Machinery
+            </MagneticButton>
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-2">
             {machinery.map((mach: any, index: number) => {

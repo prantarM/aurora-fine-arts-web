@@ -1,13 +1,13 @@
 {
+  "/(public)/about/page": "/about",
+  "/(public)/contact/page": "/contact",
+  "/(public)/machinery/page": "/machinery",
+  "/(public)/page": "/",
+  "/(public)/quote/page": "/quote",
+  "/(public)/services/page": "/services",
   "/_global-error/page": "/_global-error",
   "/_not-found/page": "/_not-found",
-  "/about/page": "/about",
   "/api/quote/route": "/api/quote",
-  "/contact/page": "/contact",
-  "/machinery/page": "/machinery",
   "/maintenance/page": "/maintenance",
-  "/page": "/",
-  "/quote/page": "/quote",
-  "/services/page": "/services",
   "/studio/[[...tool]]/page": "/studio/[[...tool]]"
 }

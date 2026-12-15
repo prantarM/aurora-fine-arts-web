@@ -6,9 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { Button } from "./ui/Button";
-import Link from "next/link";
 import MagneticButton from "./MagneticButton";
-import Navbar from "./Navbar";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -46,8 +44,7 @@ export default function ProductsClient({ products }: { products: any[] }) {
   }, { scope: containerRef });
 
   return (
-    <div ref={containerRef} className="min-h-screen bg-white text-black p-2 sm:p-4 md:p-6 lg:p-8 overflow-hidden">
-      <Navbar className="mb-6 max-w-[1800px] mx-auto" />
+    <div ref={containerRef} className="min-h-screen bg-white text-black p-2 sm:p-4 md:p-6 lg:p-8 overflow-x-clip">
       {/* Header */}
       <header className="products-header border-2 border-black p-6 md:p-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 rounded-none bg-white mb-6 max-w-[1800px] mx-auto">
         <div>
@@ -58,11 +55,12 @@ export default function ProductsClient({ products }: { products: any[] }) {
             Our core manufacturing services — a comprehensive showcase of our industrial printing capabilities and bespoke structural designs.
           </p>
         </div>
-        <Link href="/">
-          <MagneticButton className="hover:bg-black hover:text-white shrink-0">
-            Back to Home
-          </MagneticButton>
-        </Link>
+        <MagneticButton
+          href="/"
+          className="hover:bg-black hover:text-white shrink-0 whitespace-nowrap"
+        >
+          Back to Home
+        </MagneticButton>
       </header>
 
       {/* Grid */}
@@ -120,11 +118,12 @@ export default function ProductsClient({ products }: { products: any[] }) {
 
               {/* Bottom Content / CTA */}
               <div className="relative z-10 mt-auto self-end pt-8">
-                <Link href={`/quote?service=${encodeURIComponent(product.title)}`}>
-                  <Button className="btn-die-cut border-black text-black bg-white group-hover:border-current">
-                    Inquire
-                  </Button>
-                </Link>
+                <Button
+                  href={`/quote?service=${encodeURIComponent(product.title)}`}
+                  className="btn-die-cut border-black text-black bg-white group-hover:border-current"
+                >
+                  Inquire
+                </Button>
               </div>
             </div>
           );

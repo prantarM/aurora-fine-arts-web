@@ -10,6 +10,11 @@
   --color-print-yellow: #FFD700;
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   background-color: var(--color-white);
   color: var(--color-black);

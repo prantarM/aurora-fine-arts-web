@@ -50,11 +50,12 @@ export default function MaintenanceClient() {
             Here for all your printing needs.
           </p>
         </div>
-        <a href="https://aurora-e-reader-jade.vercel.app/" className="shrink-0">
-          <Button className="text-[10px] md:text-sm !px-3 !py-2 md:!px-8 md:!py-4 whitespace-nowrap">
-            E-READER →
-          </Button>
-        </a>
+        <Button
+          href="https://aurora-e-reader-jade.vercel.app/"
+          className="shrink-0 text-[10px] md:text-sm !px-3 !py-2 md:!px-8 md:!py-4 whitespace-nowrap"
+        >
+          E-READER →
+        </Button>
       </header>
 
       {/* Main Status Text */}
@@ -73,16 +74,18 @@ export default function MaintenanceClient() {
           </p>
         </div>
         <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
-          <a href="mailto:aurorafinearts14@gmail.com" className="w-full sm:w-auto">
-            <MagneticButton className="w-full hover:bg-[var(--color-print-cyan)]">
-              aurorafinearts14@gmail.com
-            </MagneticButton>
-          </a>
-          <a href="tel:+917002034353" className="w-full sm:w-auto">
-            <MagneticButton className="w-full hover:bg-[var(--color-print-magenta)]">
-              +91 70020 34353
-            </MagneticButton>
-          </a>
+          <MagneticButton
+            href="mailto:aurorafinearts14@gmail.com"
+            className="w-full sm:w-auto hover:bg-[var(--color-print-cyan)] hover:text-black"
+          >
+            aurorafinearts14@gmail.com
+          </MagneticButton>
+          <MagneticButton
+            href="tel:+917002034353"
+            className="w-full sm:w-auto hover:bg-[var(--color-print-magenta)]"
+          >
+            +91 70020 34353
+          </MagneticButton>
         </div>
       </footer>
       

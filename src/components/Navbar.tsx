@@ -27,7 +27,7 @@ const PRIMARY_NAV_ITEMS: NavItem[] = [
       "underline decoration-[3px] underline-offset-8 decoration-[#00B7EB]",
     dotClass: "bg-[#00B7EB]",
     mobileHoverClass:
-      "hover:bg-[#00B7EB] active:bg-[#00B7EB] hover:text-white active:text-white",
+      "hover:bg-[#00B7EB] active:bg-[#00B7EB] hover:text-black active:text-black",
     mobileActiveClass: "bg-[#00B7EB]/15 text-black",
   },
   {
@@ -52,21 +52,21 @@ const PRIMARY_NAV_ITEMS: NavItem[] = [
       "hover:bg-[#FFD700] active:bg-[#FFD700] hover:text-black active:text-black",
     mobileActiveClass: "bg-[#FFD700]/25 text-black",
   },
-];
-
-const MOBILE_DRAWER_ITEMS = [
-  ...PRIMARY_NAV_ITEMS,
   {
     label: "CONTACT",
-    href: "/quote",
+    href: "/contact",
     hoverTextClass: "hover:text-[#00B7EB]",
     activeUnderlineClass:
       "underline decoration-[3px] underline-offset-8 decoration-[#00B7EB]",
     dotClass: "bg-[#00B7EB]",
     mobileHoverClass:
-      "hover:bg-[#00B7EB] active:bg-[#00B7EB] hover:text-white active:text-white",
+      "hover:bg-[#00B7EB] active:bg-[#00B7EB] hover:text-black active:text-black",
     mobileActiveClass: "bg-[#00B7EB]/15 text-black",
   },
+];
+
+const MOBILE_DRAWER_ITEMS: NavItem[] = [
+  ...PRIMARY_NAV_ITEMS,
   {
     label: "GET A QUOTE",
     href: "/quote",
@@ -89,245 +89,246 @@ function isPathActive(pathname: string | null, href: string): boolean {
 export function Navbar({ className = "" }: NavbarProps) {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
-  const [headerHeight, setHeaderHeight] = useState<number>(0);
-
+  const [openPathname, setOpenPathname] = useState<string | null>(null);
   const isScrolledRef = useRef(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const headerRef = useRef<HTMLElement>(null);
+
+  // Automatically closes mobile drawer whenever pathname changes
+  const isOpen = openPathname !== null && openPathname === pathname;
+
+  const setIsOpen = (next: boolean | ((prev: boolean) => boolean)) => {
+    setOpenPathname((prev) => {
+      const currentlyOpen = prev !== null && prev === pathname;
+      const target = typeof next === "function" ? next(currentlyOpen) : next;
+      return target ? pathname ?? "/" : null;
+    });
+  };
 
   // Instant route scroll reset on page change
   useEffect(() => {
-    setIsOpen(false);
     const win = window as unknown as {
-      __lenis?: { scrollTo: (target: number, options?: { immediate?: boolean }) => void };
+      __lenis?: {
+        scrollTo: (target: number, options?: { immediate?: boolean }) => void;
+      };
     };
     if (win.__lenis && typeof win.__lenis.scrollTo === "function") {
       win.__lenis.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [pathname]);
 
-  // Measure height and track scroll for floating header without layout shift
+  // Track scroll state (paint-only visual elevation, zero geometry/position switch)
   useEffect(() => {
-    const measureHeight = () => {
-      if (headerRef.current && window.scrollY <= 50) {
-        setHeaderHeight(headerRef.current.offsetHeight);
-      }
-    };
-
     const handleScroll = () => {
       const scrolled = window.scrollY > 50;
       if (scrolled !== isScrolledRef.current) {
-        if (!isScrolledRef.current && scrolled && headerRef.current) {
-          setHeaderHeight(headerRef.current.offsetHeight);
-        }
         isScrolledRef.current = scrolled;
         setIsScrolled(scrolled);
       }
     };
 
-    measureHeight();
     handleScroll();
-
     window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", measureHeight, { passive: true });
     return () => {
       window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", measureHeight);
     };
   }, []);
 
-  // Close mobile drawer on Escape key
+  // Lock body & Lenis scrolling while mobile drawer is open, and close on Escape
   useEffect(() => {
     if (!isOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    const win = window as unknown as {
+      __lenis?: { stop?: () => void; start?: () => void };
+    };
+
+    document.body.style.overflow = "hidden";
+    win.__lenis?.stop?.();
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setIsOpen(false);
+        setOpenPathname(null);
       }
     };
+
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      win.__lenis?.start?.();
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [isOpen]);
 
-  const isContactActive =
-    isPathActive(pathname, "/contact") || isPathActive(pathname, "/quote");
+  const isQuoteActive = isPathActive(pathname, "/quote");
 
   return (
     <div
-      ref={containerRef}
-      className={`relative z-[110] ${className}`}
-      style={{
-        minHeight:
-          isScrolled && headerHeight > 0 ? `${headerHeight}px` : undefined,
-      }}
+      className={`fixed top-0 inset-x-0 z-[110] px-2 sm:px-4 md:px-6 lg:px-8 pt-2 sm:pt-3 md:pt-4 pointer-events-none ${className}`}
     >
-      <header
-        ref={headerRef}
-        data-testid="global-header"
-        data-scrolled={isScrolled ? "true" : "false"}
-        className={
-          isScrolled
-            ? "fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-[1800px] z-[110] border-2 border-black bg-white px-4 py-3 md:px-6 md:py-4 shadow-[4px_4px_0px_0px_#000] md:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all duration-300 flex items-center justify-between gap-3 sm:gap-4 rounded-none"
-            : "relative z-[110] w-full border-2 border-black bg-white px-4 py-3 md:px-6 md:py-4 shadow-[4px_4px_0px_0px_#000] transition-all duration-300 flex items-center justify-between gap-3 sm:gap-4 rounded-none"
-        }
-      >
-        {/* BRAND LOGO + WORDMARK */}
-        <Link
-          href="/"
-          scroll={true}
-          onClick={() => setIsOpen(false)}
-          aria-current={pathname === "/" ? "page" : undefined}
-          className="flex items-center gap-2.5 sm:gap-3 group min-w-0 shrink-0"
-        >
-          <div className="relative w-7 h-7 sm:w-10 sm:h-10 flex-shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/logo.svg"
-              alt="Aurora Fine Arts"
-              width={40}
-              height={24}
-              decoding="async"
-              className="w-full h-full object-contain"
-            />
-          </div>
-          <div className="flex flex-col min-w-0">
-            <span className="font-black text-sm sm:text-lg md:text-xl lg:text-2xl uppercase tracking-tight leading-none text-black group-hover:text-[#00B7EB] transition-colors truncate">
-              AURORA FINE ARTS
-            </span>
-            <span className="font-mono text-[10px] sm:text-xs text-neutral-600 tracking-wider uppercase leading-tight mt-0.5 truncate">
-              BAMUNIMAIDAM, GUWAHATI
-            </span>
-          </div>
-        </Link>
-
-        {/* DESKTOP NAVIGATION (md: & lg:) */}
-        <nav
-          aria-label="Primary Navigation"
-          className="hidden md:flex items-center"
-        >
-          <ul className="flex items-center gap-6 lg:gap-8 text-sm lg:text-base font-bold uppercase tracking-wider">
-            {PRIMARY_NAV_ITEMS.map((item) => {
-              const active = isPathActive(pathname, item.href);
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    scroll={true}
-                    aria-current={active ? "page" : undefined}
-                    className={`inline-flex items-center gap-2 py-1 transition-colors cursor-pointer ${
-                      item.hoverTextClass
-                    } ${active ? `${item.activeUnderlineClass} font-black` : ""}`}
-                  >
-                    {active && (
-                      <span
-                        aria-hidden="true"
-                        className={`inline-block w-2 h-2 border border-black ${item.dotClass}`}
-                      />
-                    )}
-                    <span>{item.label}</span>
-                  </Link>
-                </li>
-              );
-            })}
-            <li>
-              <Link
-                href="/quote"
-                scroll={true}
-                aria-current={isContactActive ? "page" : undefined}
-                className={`inline-flex items-center gap-2 border-2 border-black px-4 py-2 font-mono text-xs lg:text-sm font-bold uppercase tracking-wider rounded-none shadow-[2px_2px_0px_0px_#000] transition-colors duration-200 ${
-                  isContactActive
-                    ? "bg-[#00B7EB] text-white"
-                    : "bg-white text-black hover:bg-[#00B7EB] hover:text-white"
-                }`}
-              >
-                {isContactActive && (
-                  <span
-                    aria-hidden="true"
-                    className="inline-block w-2 h-2 border border-black bg-white"
-                  />
-                )}
-                <span>CONTACT</span>
-              </Link>
-            </li>
-          </ul>
-        </nav>
-
-        {/* MOBILE MENU TOGGLE BUTTON (< 768px) */}
-        <button
-          type="button"
-          onClick={() => setIsOpen((prev) => !prev)}
-          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={isOpen}
-          aria-controls="mobile-brutalist-sidebar"
-          data-testid="mobile-menu-toggle"
-          className="md:hidden border-2 border-black px-2.5 py-1 text-xs font-mono font-bold uppercase bg-white text-black hover:bg-black hover:text-white transition-colors duration-200 inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer rounded-none shadow-[2px_2px_0px_0px_#000]"
-        >
-          <span>{isOpen ? "CLOSE" : "MENU"}</span>
-          <span aria-hidden="true" className="text-xs leading-none">
-            {isOpen ? "×" : "≡"}
-          </span>
-        </button>
-      </header>
-
-      {/* BRUTALIST MOBILE DROPDOWN DRAWER (< 768px) */}
-      {isOpen && (
-        <aside
-          id="mobile-brutalist-sidebar"
-          aria-label="Mobile Navigation Drawer"
-          data-testid="mobile-sidebar"
-          className={
+      <div className="max-w-[1800px] mx-auto w-full pointer-events-auto">
+        <header
+          data-testid="global-header"
+          data-scrolled={isScrolled ? "true" : "false"}
+          className={`w-full border-2 border-black bg-white px-3 sm:px-4 lg:px-6 py-2 md:py-2.5 lg:py-3 transition-[background-color,box-shadow,transform] duration-200 flex items-center justify-between gap-2 sm:gap-4 rounded-none ${
             isScrolled
-              ? "md:hidden fixed top-[68px] left-1/2 -translate-x-1/2 w-[95%] max-w-[1800px] z-[109] border-2 border-black bg-white shadow-[4px_4px_0px_0px_#000] flex flex-col overflow-hidden"
-              : "md:hidden w-full border-2 border-t-0 border-black bg-white shadow-[4px_4px_0px_0px_#000] flex flex-col overflow-hidden"
-          }
+              ? "shadow-[6px_6px_0px_0px_#000] md:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]"
+              : "shadow-[4px_4px_0px_0px_#000]"
+          }`}
         >
-          <div className="border-b-2 border-black bg-neutral-100 px-4 py-2 flex items-center justify-between">
-            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-neutral-600">
-              INDEX // NAVIGATION
-            </span>
-            <span className="font-mono text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 border border-black bg-white">
-              CMYK
-            </span>
-          </div>
+          {/* BRAND LOGO + WORDMARK */}
+          <Link
+            href="/"
+            scroll={true}
+            onClick={() => setIsOpen(false)}
+            aria-current={pathname === "/" ? "page" : undefined}
+            className="flex items-center gap-2 sm:gap-3 group min-w-0 flex-1 md:flex-initial min-h-11"
+          >
+            <div className="relative w-7 h-7 sm:w-10 sm:h-10 flex-shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/logo.svg"
+                alt="Aurora Fine Arts"
+                width={40}
+                height={24}
+                decoding="async"
+                className="w-full h-full object-contain"
+              />
+            </div>
+            <div className="flex flex-col min-w-0">
+              <span className="font-black text-sm sm:text-base lg:text-xl xl:text-2xl uppercase tracking-tight leading-none text-black group-hover:text-[#00B7EB] transition-colors truncate">
+                AURORA FINE ARTS
+              </span>
+              <span className="font-mono text-[10px] sm:text-xs text-neutral-600 tracking-wider uppercase leading-tight mt-0.5 truncate">
+                BAMUNIMAIDAM, GUWAHATI
+              </span>
+            </div>
+          </Link>
 
-          <nav aria-label="Mobile Navigation Links" className="flex flex-col">
-            {MOBILE_DRAWER_ITEMS.map((item) => {
-              const active = isPathActive(pathname, item.href);
-              return (
+          {/* DESKTOP NAVIGATION (md: & lg:) */}
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden md:flex items-center shrink-0"
+          >
+            <ul className="flex items-center gap-3 lg:gap-5 xl:gap-7 text-xs lg:text-sm xl:text-base font-bold uppercase tracking-wider">
+              {PRIMARY_NAV_ITEMS.map((item) => {
+                const active = isPathActive(pathname, item.href);
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      scroll={true}
+                      aria-current={active ? "page" : undefined}
+                      className={`inline-flex items-center gap-1.5 min-h-11 px-1 transition-colors cursor-pointer whitespace-nowrap ${
+                        item.hoverTextClass
+                      } ${active ? `${item.activeUnderlineClass} font-black` : ""}`}
+                    >
+                      {active && (
+                        <span
+                          aria-hidden="true"
+                          className={`inline-block w-2 h-2 border border-black ${item.dotClass}`}
+                        />
+                      )}
+                      <span>{item.label}</span>
+                    </Link>
+                  </li>
+                );
+              })}
+              <li>
                 <Link
-                  key={`${item.label}-${item.href}`}
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  onClick={() => setIsOpen(false)}
-                  className={`mobile-nav-link w-full border-b-2 last:border-b-0 border-black px-4 py-3.5 font-mono text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center justify-between transition-colors duration-200 rounded-none ${
-                    active
-                      ? `${item.mobileActiveClass} font-black`
-                      : `bg-white text-black ${item.mobileHoverClass}`
+                  href="/quote"
+                  scroll={true}
+                  aria-current={isQuoteActive ? "page" : undefined}
+                  className={`inline-flex items-center justify-center gap-2 min-h-11 border-2 border-black px-3 lg:px-4 py-2 font-mono text-xs lg:text-sm font-bold uppercase tracking-wider rounded-none shadow-[2px_2px_0px_0px_#000] transition-colors duration-200 whitespace-nowrap ${
+                    isQuoteActive
+                      ? "bg-[#FFD700] text-black"
+                      : "bg-white text-black hover:bg-[#FFD700] hover:text-black"
                   }`}
                 >
-                  <span className="flex items-center gap-2.5 min-w-0">
+                  {isQuoteActive && (
                     <span
                       aria-hidden="true"
-                      className={`inline-block w-2.5 h-2.5 shrink-0 border border-black ${item.dotClass}`}
+                      className="inline-block w-2 h-2 border border-black bg-black"
                     />
-                    <span
-                      className={`truncate ${
-                        active ? "underline decoration-2 underline-offset-4" : ""
-                      }`}
-                    >
-                      {item.label}
-                    </span>
-                  </span>
-                  <span aria-hidden="true" className="font-mono text-xs font-bold shrink-0">
-                    &rarr;
-                  </span>
+                  )}
+                  <span>GET A QUOTE</span>
                 </Link>
-              );
-            })}
+              </li>
+            </ul>
           </nav>
-        </aside>
-      )}
+
+          {/* MOBILE MENU TOGGLE BUTTON (< 768px) */}
+          <button
+            type="button"
+            onClick={() => setIsOpen((prev) => !prev)}
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-brutalist-sidebar"
+            data-testid="mobile-menu-toggle"
+            className="md:hidden min-h-11 min-w-11 border-2 border-black px-3 py-2 text-xs font-mono font-bold uppercase bg-white text-black hover:bg-black hover:text-white transition-colors duration-200 inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer rounded-none shadow-[2px_2px_0px_0px_#000]"
+          >
+            <span>{isOpen ? "CLOSE" : "MENU"}</span>
+            <span aria-hidden="true" className="text-xs leading-none">
+              {isOpen ? "×" : "≡"}
+            </span>
+          </button>
+        </header>
+
+        {/* BRUTALIST MOBILE DROPDOWN DRAWER (< 768px) — Anchored directly beneath fixed header */}
+        {isOpen && (
+          <aside
+            id="mobile-brutalist-sidebar"
+            aria-label="Mobile Navigation Drawer"
+            data-testid="mobile-sidebar"
+            className="md:hidden mt-2 w-full border-2 border-black bg-white shadow-[4px_4px_0px_0px_#000] flex flex-col overflow-y-auto max-h-[calc(100dvh-6rem)]"
+          >
+            <div className="border-b-2 border-black bg-neutral-100 px-4 py-2 flex items-center justify-between shrink-0">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-neutral-600">
+                INDEX // NAVIGATION
+              </span>
+              <span className="font-mono text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 border border-black bg-white">
+                CMYK
+              </span>
+            </div>
+
+            <nav aria-label="Mobile Navigation Links" className="flex flex-col">
+              {MOBILE_DRAWER_ITEMS.map((item) => {
+                const active = isPathActive(pathname, item.href);
+                return (
+                  <Link
+                    key={`${item.label}-${item.href}`}
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => setIsOpen(false)}
+                    className={`mobile-nav-link w-full min-h-11 border-b-2 last:border-b-0 border-black px-4 py-3.5 font-mono text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center justify-between transition-colors duration-200 rounded-none ${
+                      active
+                        ? `${item.mobileActiveClass} font-black`
+                        : `bg-white text-black ${item.mobileHoverClass}`
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5 min-w-0">
+                      <span
+                        aria-hidden="true"
+                        className={`inline-block w-2.5 h-2.5 shrink-0 border border-black ${item.dotClass}`}
+                      />
+                      <span
+                        className={`truncate ${
+                          active ? "underline decoration-2 underline-offset-4" : ""
+                        }`}
+                      >
+                        {item.label}
+                      </span>
+                    </span>
+                    <span aria-hidden="true" className="font-mono text-xs font-bold shrink-0">
+                      &rarr;
+                    </span>
+                  </Link>
+                );
+              })}
+            </nav>
+          </aside>
+        )}
+      </div>
     </div>
   );
 }

@@ -14,6 +14,8 @@ export interface ButtonProps
   children: React.ReactNode;
 }
 
+const EXTERNAL_HREF_RE = /^(?:https?:|mailto:|tel:)/i;
+
 export function Button({
   variant = "primary",
   isSelected = false,
@@ -28,7 +30,7 @@ export function Button({
     switch (variant) {
       case "accent-cyan":
         stateClasses =
-          "bg-[var(--color-print-cyan)] text-white shadow-[6px_6px_0px_0px_#000000]";
+          "bg-[var(--color-print-cyan)] text-black shadow-[6px_6px_0px_0px_#000000]";
         break;
       case "accent-magenta":
         stateClasses =
@@ -48,7 +50,7 @@ export function Button({
     switch (variant) {
       case "accent-cyan":
         stateClasses =
-          "bg-white text-black hover:bg-[var(--color-print-cyan)] hover:text-white";
+          "bg-white text-black hover:bg-[var(--color-print-cyan)] hover:text-black";
         break;
       case "accent-magenta":
         stateClasses =
@@ -68,26 +70,31 @@ export function Button({
     }
   }
 
-  const buttonElement = (
+  const sharedClasses = `inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-none border-2 border-black font-bold uppercase transition-all duration-200 px-6 py-3 md:px-8 md:py-4 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${stateClasses} ${className}`;
+
+  if (href) {
+    if (EXTERNAL_HREF_RE.test(href)) {
+      return (
+        <a href={href} className={sharedClasses}>
+          {children}
+        </a>
+      );
+    }
+
+    return (
+      <Link href={href} className={sharedClasses}>
+        {children}
+      </Link>
+    );
+  }
+
+  return (
     <button
       aria-pressed={isSelected !== undefined ? isSelected : undefined}
-      className={`inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-none border-2 border-black font-bold uppercase transition-all duration-200 px-6 py-3 md:px-8 md:py-4 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${stateClasses} ${className}`}
+      className={sharedClasses}
       {...props}
     >
       {children}
     </button>
   );
-
-  if (href) {
-    return (
-      <Link
-        href={href}
-        className={className.includes("w-full") ? "block w-full" : "inline-block"}
-      >
-        {buttonElement}
-      </Link>
-    );
-  }
-
-  return buttonElement;
 }
