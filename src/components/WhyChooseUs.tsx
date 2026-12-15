@@ -1,55 +1,53 @@
 import React from "react";
+import Link from "next/link";
 import AnimatedStatCounter from "./AnimatedStatCounter";
+import ScrollReveal from "./ScrollReveal";
 
 interface MetricBlockConfig {
   id: string;
-  code: string;
   targetNumber: number;
   hasPlus: boolean;
   label: string;
-  accentHex: string;
-  accentBorderClass: string;
-  hoverAccentClass: string;
-  dotColorClass: string;
+  sublabel: string;
+  surfaceClass: string;
+  topBarHex: string;
   spanClass: string;
+  delay: number;
 }
 
 const METRIC_BLOCKS: MetricBlockConfig[] = [
   {
     id: "metric-legacy",
-    code: "01 // C-100",
-    targetNumber: 30,
+    targetNumber: 40,
     hasPlus: true,
     label: "YEARS OF LEGACY",
-    accentHex: "#00B7EB",
-    accentBorderClass: "border-b-8 border-[#00B7EB] !border-b-[#00B7EB]",
-    hoverAccentClass: "hover:bg-[#00B7EB]/10 hover:shadow-[6px_6px_0px_0px_#00B7EB]",
-    dotColorClass: "bg-[#00B7EB]",
+    sublabel: "Serving Northeast India since 1983",
+    surfaceClass: "bg-[#EBF9FD]",
+    topBarHex: "#00B7EB",
     spanClass: "col-span-1",
+    delay: 80,
   },
   {
     id: "metric-production",
-    code: "02 // M-100",
     targetNumber: 50,
     hasPlus: true,
     label: "DAILY PRODUCTION RUNS",
-    accentHex: "#E30066",
-    accentBorderClass: "border-b-8 border-[#E30066] !border-b-[#E30066]",
-    hoverAccentClass: "hover:bg-[#E30066]/10 hover:shadow-[6px_6px_0px_0px_#E30066]",
-    dotColorClass: "bg-[#E30066]",
+    sublabel: "Offset, digital, and bindery shifts",
+    surfaceClass: "bg-[#FDF0F7]",
+    topBarHex: "#EC008C",
     spanClass: "col-span-1",
+    delay: 160,
   },
   {
     id: "metric-accuracy",
-    code: "03 // Y-100",
     targetNumber: 18000,
     hasPlus: false,
-    label: "SQ. FT. INDUSTRIAL FOOTPRINT",
-    accentHex: "#FFD700",
-    accentBorderClass: "border-b-8 border-[#FFD700] !border-b-[#FFD700]",
-    hoverAccentClass: "hover:bg-[#FFD700]/15 hover:shadow-[6px_6px_0px_0px_#FFD700]",
-    dotColorClass: "bg-[#FFD700]",
+    label: "SQ. FT. PLANT FOOTPRINT",
+    sublabel: "Bamunimaidam Industrial Estate, Guwahati",
+    surfaceClass: "bg-[#FFFBEB]",
+    topBarHex: "#FFD700",
     spanClass: "col-span-1 md:col-span-2 lg:col-span-2",
+    delay: 160,
   },
 ];
 
@@ -65,69 +63,90 @@ export function WhyChooseUs({ className = "" }: WhyChooseUsProps) {
       data-testid="why-choose-us-section"
       className={`scroll-mt-28 md:scroll-mt-32 ${className}`}
     >
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-8">
-        {/* THE HERO BLOCK (Spans 2 columns on lg) */}
-        <div
-          data-testid="why-choose-hero-block"
-          className="why-choose-bento col-span-1 md:col-span-2 lg:col-span-2 lg:row-span-2 bg-white border-2 border-black rounded-none p-8 md:p-12 flex flex-col justify-between gap-8"
-        >
-          <div>
-            <div className="inline-flex items-center gap-2 border-2 border-black px-3 py-1 mb-6 bg-neutral-100 text-xs font-black uppercase tracking-widest rounded-none">
-              <span>REGIONAL TELEMETRY // NORTHEAST INDIA</span>
-              <span className="inline-block w-2 h-2 bg-[#00B7EB]" />
-              <span className="inline-block w-2 h-2 bg-[#E30066]" />
-              <span className="inline-block w-2 h-2 bg-[#FFD700]" />
-              <span className="inline-block w-2 h-2 bg-black" />
-            </div>
-
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-tighter leading-[0.95] mb-6">
-              THE BENCHMARK FOR NORTHEAST INDIA
-            </h2>
-
-            <p className="text-base sm:text-lg md:text-xl font-medium text-neutral-900 leading-relaxed">
-              As the most advanced industrial printing facility in the region,
-              Aurora Fine Arts delivers uncompromising precision, absolute color
-              fidelity, and high-volume scalability. We don&apos;t just print; we
-              engineer output. We are the trusted manufacturing partner for
-              publishers, agencies, and top-tier brands across the North-East.
-            </p>
-          </div>
-
-          <div className="pt-6 border-t-2 border-black flex flex-wrap items-center justify-between gap-4 text-xs font-black uppercase tracking-widest text-neutral-700">
-            <span>GUWAHATI INDUSTRIAL HUB // ASSAM</span>
-            <span className="border-2 border-black px-2.5 py-1 bg-black text-white">
-              EST. 1996 // BAMUNIMAIDAM
-            </span>
-          </div>
-        </div>
-
-        {/* THE METRIC BLOCKS (3 separate bento boxes) */}
-        {METRIC_BLOCKS.map((metric) => (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 items-stretch">
+        {/* THE BENCHMARK HERO BLOCK (Spans 2x2 on lg) */}
+        <ScrollReveal className="col-span-1 md:col-span-2 lg:col-span-2 lg:row-span-2 flex">
           <div
-            key={metric.id}
-            data-testid={metric.id}
-            className={`why-choose-bento ${metric.spanClass} bg-white border-2 border-black ${metric.accentBorderClass} ${metric.hoverAccentClass} rounded-none p-8 md:p-10 lg:p-12 min-h-[220px] md:min-h-[240px] flex flex-col items-center justify-center text-center transition-all duration-200 relative group`}
+            data-testid="why-choose-hero-block"
+            className="why-choose-bento w-full bg-white border-2 border-black shadow-[5px_5px_0_#000] rounded-none flex flex-col justify-between overflow-hidden"
           >
-            <div className="w-full flex items-center justify-between text-[11px] font-black uppercase tracking-widest text-neutral-500 mb-6">
-              <span>{metric.code}</span>
-              <span
-                aria-hidden="true"
-                className={`inline-block w-3 h-3 border border-black ${metric.dotColorClass}`}
-              />
+            {/* 4-Color CMYK Top Bar */}
+            <div
+              className="grid grid-cols-4 h-1.5 border-b border-black/15 shrink-0"
+              aria-hidden="true"
+            >
+              <div className="bg-[#00B7EB]" />
+              <div className="bg-[#EC008C]" />
+              <div className="bg-[#FFD700]" />
+              <div className="bg-[#111114]" />
             </div>
 
-            <div className="my-auto flex flex-col items-center justify-center">
-              <AnimatedStatCounter
-                id={metric.id}
-                targetNumber={metric.targetNumber}
-                hasPlus={metric.hasPlus}
-              />
+            <div className="p-7 sm:p-8 md:p-10 lg:p-12 flex flex-col justify-between flex-1 gap-8">
+              <div>
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tighter leading-[0.95] text-black mb-5">
+                  THE BENCHMARK FOR NORTHEAST INDIA
+                </h2>
 
-              <span className="text-xs sm:text-sm font-black tracking-widest uppercase text-neutral-900">
-                {metric.label}
-              </span>
+                <p className="text-base sm:text-lg font-medium text-neutral-800 leading-relaxed">
+                  Operating from our 18,000 sq. ft. facility in Bamunimaidam,
+                  Guwahati, Aurora Fine Arts runs commercial offset, web,
+                  digital, and automated bindery lines completely in-house.
+                  Publishers, institutions, and brands across Northeast India
+                  rely on us for consistent color accuracy and on-time bulk
+                  delivery.
+                </p>
+              </div>
+
+              <div className="pt-5 border-t border-black/15 flex flex-wrap items-center justify-between gap-4">
+                <span className="font-mono text-xs font-bold uppercase tracking-wider text-neutral-700">
+                  100% IN-HOUSE OFFSET &amp; BINDERY
+                </span>
+                <Link
+                  href="/about"
+                  className="min-h-11 inline-flex items-center justify-center gap-2 border-2 border-black bg-[#111114] text-white hover:bg-[#FFD700] hover:text-black px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider transition-colors"
+                >
+                  <span>OUR STORY</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </Link>
+              </div>
             </div>
           </div>
+        </ScrollReveal>
+
+        {/* THE 3 TINTED CMYK STAT CARDS */}
+        {METRIC_BLOCKS.map((metric) => (
+          <ScrollReveal
+            key={metric.id}
+            delay={metric.delay}
+            className={`${metric.spanClass} flex`}
+          >
+            <div
+              data-testid={metric.id}
+              className={`why-choose-bento w-full ${metric.surfaceClass} border-2 border-black shadow-[5px_5px_0_#000] rounded-none flex flex-col overflow-hidden min-h-[210px] md:min-h-[230px]`}
+            >
+              {/* Bold Resting Colored Top Bar */}
+              <div
+                aria-hidden="true"
+                className="h-2 w-full border-b-2 border-black shrink-0"
+                style={{ backgroundColor: metric.topBarHex }}
+              />
+
+              <div className="p-6 sm:p-8 flex-1 flex flex-col items-center justify-center text-center text-black">
+                <AnimatedStatCounter
+                  id={metric.id}
+                  targetNumber={metric.targetNumber}
+                  hasPlus={metric.hasPlus}
+                />
+
+                <span className="mt-1 text-xs sm:text-sm font-black tracking-wider uppercase text-black">
+                  {metric.label}
+                </span>
+                <span className="mt-1.5 text-xs font-medium text-neutral-700">
+                  {metric.sublabel}
+                </span>
+              </div>
+            </div>
+          </ScrollReveal>
         ))}
       </div>
     </section>
