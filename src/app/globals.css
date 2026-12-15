@@ -109,13 +109,11 @@ body {
   }
 
   .smooth-gpu-zoom {
-    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
-    backface-visibility: hidden;
-    transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 500ms ease-out;
   }
 
   .group:hover .smooth-gpu-zoom {
-    transform: translate3d(0, 0, 0) scale3d(1.05, 1.05, 1);
+    transform: scale(1.05);
   }
 
   .smooth-gpu-filter {
@@ -178,8 +176,17 @@ body {
   .animate-seo-ticker,
   .animate-contact-rotate-cw,
   .animate-contact-rotate-ccw,
-  .animate-contact-pulse {
+  .animate-contact-pulse,
+  .hover-cmyk:hover .cmyk-split {
     animation: none !important;
+  }
+
+  .smooth-gpu-zoom {
+    transition: none !important;
+  }
+
+  .group:hover .smooth-gpu-zoom {
+    transform: none !important;
   }
 }
 

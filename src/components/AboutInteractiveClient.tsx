@@ -38,13 +38,22 @@ export function AboutTimelineClient({
 
   useGSAP(
     () => {
-      if (timelineWrapperRef.current && timelineLineFillRef.current) {
-        const nodes = gsap.utils.toArray<HTMLElement>(".timeline-node-square");
-        const yearBadges = gsap.utils.toArray<HTMLElement>(
-          ".timeline-year-badge"
-        );
+      if (!timelineWrapperRef.current || !timelineLineFillRef.current) return;
 
-        gsap.set(timelineLineFillRef.current, { height: "0%" });
+      const lineFill = timelineLineFillRef.current;
+      const nodes = gsap.utils.toArray<HTMLElement>(".timeline-node-square");
+      const yearBadges = gsap.utils.toArray<HTMLElement>(
+        ".timeline-year-badge"
+      );
+
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.set(lineFill, {
+          scaleY: 0,
+          transformOrigin: "top center",
+          force3D: false,
+        });
         gsap.set(nodes, {
           backgroundColor: "#FFFFFF",
           color: "#000000",
@@ -64,11 +73,12 @@ export function AboutTimelineClient({
         });
 
         tl.to(
-          timelineLineFillRef.current,
+          lineFill,
           {
-            height: "100%",
+            scaleY: 1,
             ease: "none",
             duration: 1,
+            force3D: false,
           },
           0
         );
@@ -76,7 +86,8 @@ export function AboutTimelineClient({
         const thresholds = [0.02, 0.25, 0.5, 0.75, 0.94];
 
         milestones.forEach((milestone, index) => {
-          const atTime = thresholds[index];
+          const atTime =
+            thresholds[index] ?? index / Math.max(milestones.length, 1);
           const nodeEl = nodes[index];
           const badgeEl = yearBadges[index];
 
@@ -106,7 +117,36 @@ export function AboutTimelineClient({
             );
           }
         });
-      }
+      });
+
+      mm.add("(prefers-reduced-motion: reduce)", () => {
+        gsap.set(lineFill, {
+          scaleY: 1,
+          transformOrigin: "top center",
+          force3D: false,
+        });
+
+        milestones.forEach((milestone, index) => {
+          const nodeEl = nodes[index];
+          const badgeEl = yearBadges[index];
+
+          if (nodeEl) {
+            gsap.set(nodeEl, {
+              backgroundColor: milestone.floodBg,
+              color: milestone.floodText,
+            });
+          }
+
+          if (badgeEl) {
+            gsap.set(badgeEl, {
+              backgroundColor: milestone.floodBg,
+              color: milestone.floodText,
+            });
+          }
+        });
+      });
+
+      return () => mm.revert();
     },
     { scope: timelineWrapperRef, dependencies: [milestones] }
   );
@@ -122,12 +162,11 @@ export function AboutTimelineClient({
         aria-hidden="true"
         className="absolute left-5 sm:left-6 md:left-8 top-0 bottom-0 w-1 bg-neutral-200 -translate-x-1/2"
       >
-        {/* Solid Vertical Black Line that animates height from 0% to 100% */}
+        {/* Solid Vertical Black Line animated via GPU-composited scaleY (0 -> 1) */}
         <div
           ref={timelineLineFillRef}
           data-testid="timeline-progress-line"
-          className="w-full bg-black origin-top"
-          style={{ height: "0%" }}
+          className="w-full h-full bg-black origin-top [transform:scaleY(0)]"
         />
       </div>
 
@@ -185,91 +224,188 @@ export function AboutCapabilitiesClient({
   capabilities: CapabilityCardData[];
 }) {
   const gridRef = useRef<HTMLDivElement>(null);
+  const wrapperRefs = useRef<(HTMLDivElement | null)[]>([]);
   const capabilityCardRefs = useRef<(HTMLElement | null)[]>([]);
-  const { contextSafe } = useGSAP({ scope: gridRef });
+  const cachedCentersRef = useRef<
+    Array<{ centerX: number; centerY: number } | null>
+  >([]);
+  const quickXRefs = useRef<Array<gsap.QuickToFunc | null>>([]);
+  const quickYRefs = useRef<Array<gsap.QuickToFunc | null>>([]);
+  const returnTweensRef = useRef<Array<gsap.core.Tween | null>>([]);
+  const tiltEnabledRef = useRef(false);
 
-  const handleCardMouseMove = contextSafe(
-    (e: React.MouseEvent<HTMLElement>, index: number) => {
-      const card = capabilityCardRefs.current[index];
-      if (!card) return;
+  const { contextSafe } = useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
 
-      const rect = card.getBoundingClientRect();
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + rect.height / 2;
+      mm.add(
+        "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+        () => {
+          tiltEnabledRef.current = true;
+          quickXRefs.current = capabilities.map((_, index) => {
+            const card = capabilityCardRefs.current[index];
+            return card
+              ? gsap.quickTo(card, "x", { duration: 0.4, ease: "power3.out" })
+              : null;
+          });
+          quickYRefs.current = capabilities.map((_, index) => {
+            const card = capabilityCardRefs.current[index];
+            return card
+              ? gsap.quickTo(card, "y", { duration: 0.4, ease: "power3.out" })
+              : null;
+          });
 
-      const deltaX = (e.clientX - centerX) * 0.12;
-      const deltaY = (e.clientY - centerY) * 0.12;
+          return () => {
+            tiltEnabledRef.current = false;
+            returnTweensRef.current.forEach((tween) => tween?.kill());
+            returnTweensRef.current = [];
+            quickXRefs.current = [];
+            quickYRefs.current = [];
+            cachedCentersRef.current = [];
+          };
+        }
+      );
 
-      gsap.to(card, {
-        x: deltaX,
-        y: deltaY,
-        duration: 0.4,
-        ease: "power3.out",
-        overwrite: "auto",
+      mm.add("(hover: none), (prefers-reduced-motion: reduce)", () => {
+        tiltEnabledRef.current = false;
+        returnTweensRef.current.forEach((tween) => tween?.kill());
+        returnTweensRef.current = [];
+        quickXRefs.current = [];
+        quickYRefs.current = [];
+        cachedCentersRef.current = [];
+        capabilityCardRefs.current.forEach((card) => {
+          if (card) {
+            gsap.set(card, { clearProps: "x,y,transform" });
+          }
+        });
       });
-    }
+
+      return () => mm.revert();
+    },
+    { scope: gridRef, dependencies: [capabilities] }
   );
 
-  const handleCardMouseLeave = contextSafe((index: number) => {
+  const measureStaticCenter = (index: number) => {
+    const wrapper = wrapperRefs.current[index];
+    if (!wrapper) return null;
+    const rect = wrapper.getBoundingClientRect();
+    const center = {
+      centerX: rect.left + rect.width / 2,
+      centerY: rect.top + rect.height / 2,
+    };
+    cachedCentersRef.current[index] = center;
+    return center;
+  };
+
+  const handleCardPointerEnter = (
+    e: React.PointerEvent<HTMLDivElement>,
+    index: number
+  ) => {
+    if (!tiltEnabledRef.current || e.pointerType === "touch") return;
+
+    const activeReturn = returnTweensRef.current[index];
+    if (activeReturn) {
+      activeReturn.kill();
+      returnTweensRef.current[index] = null;
+      quickXRefs.current[index]?.tween.invalidate();
+      quickYRefs.current[index]?.tween.invalidate();
+    }
+
+    measureStaticCenter(index);
+  };
+
+  const handleCardPointerMove = (
+    e: React.PointerEvent<HTMLDivElement>,
+    index: number
+  ) => {
+    if (!tiltEnabledRef.current || e.pointerType === "touch") return;
+
+    const cached =
+      cachedCentersRef.current[index] ?? measureStaticCenter(index);
+    if (!cached) return;
+
+    const deltaX = (e.clientX - cached.centerX) * 0.12;
+    const deltaY = (e.clientY - cached.centerY) * 0.12;
+
+    quickXRefs.current[index]?.(deltaX);
+    quickYRefs.current[index]?.(deltaY);
+  };
+
+  const handleCardPointerLeave = (index: number) => {
+    cachedCentersRef.current[index] = null;
+    if (!tiltEnabledRef.current) return;
+
     const card = capabilityCardRefs.current[index];
     if (!card) return;
 
-    gsap.to(card, {
-      x: 0,
-      y: 0,
-      duration: 0.7,
-      ease: "elastic.out(1, 0.3)",
-      overwrite: "auto",
-    });
-  });
+    quickXRefs.current[index]?.tween.pause();
+    quickYRefs.current[index]?.tween.pause();
+    returnTweensRef.current[index]?.kill();
+    contextSafe(() => {
+      returnTweensRef.current[index] = gsap.to(card, {
+        x: 0,
+        y: 0,
+        duration: 0.7,
+        ease: "elastic.out(1, 0.3)",
+      });
+    })();
+  };
 
   return (
     <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
       {capabilities.map((cap, idx) => (
-        <article
+        <div
           key={cap.id}
           ref={(el) => {
-            capabilityCardRefs.current[idx] = el;
+            wrapperRefs.current[idx] = el;
           }}
-          onMouseMove={(e) => handleCardMouseMove(e, idx)}
-          onMouseLeave={() => handleCardMouseLeave(idx)}
-          data-testid={`capability-card-${idx}`}
-          className={`capability-card group border-2 border-black rounded-none bg-white p-8 sm:p-10 flex flex-col justify-between min-h-[320px] sm:min-h-[360px] transition-colors duration-200 cursor-pointer will-change-transform ${cap.hoverClasses}`}
+          onPointerEnter={(e) => handleCardPointerEnter(e, idx)}
+          onPointerMove={(e) => handleCardPointerMove(e, idx)}
+          onPointerLeave={() => handleCardPointerLeave(idx)}
+          className="h-full"
         >
-          <div>
-            <div className="flex items-center justify-between gap-2 pb-4 mb-6 border-b-2 border-black">
-              <span
-                className={`text-xs font-black uppercase tracking-widest px-3 py-1 border-2 border-black rounded-none bg-white text-black transition-colors duration-200 ${cap.badgeHoverClasses}`}
-              >
-                {cap.indexLabel}
-              </span>
-              <span className="text-xs font-black uppercase tracking-widest text-neutral-500 group-hover:text-black transition-colors">
-                {cap.channel}
-              </span>
+          <article
+            ref={(el) => {
+              capabilityCardRefs.current[idx] = el;
+            }}
+            data-testid={`capability-card-${idx}`}
+            className={`capability-card group h-full border-2 border-black rounded-none bg-white p-8 sm:p-10 flex flex-col justify-between min-h-[320px] sm:min-h-[360px] transition-colors duration-200 cursor-pointer ${cap.hoverClasses}`}
+          >
+            <div>
+              <div className="flex items-center justify-between gap-2 pb-4 mb-6 border-b-2 border-black">
+                <span
+                  className={`text-xs font-black uppercase tracking-widest px-3 py-1 border-2 border-black rounded-none bg-white text-black transition-colors duration-200 ${cap.badgeHoverClasses}`}
+                >
+                  {cap.indexLabel}
+                </span>
+                <span className="text-xs font-black uppercase tracking-widest text-neutral-500 group-hover:text-black transition-colors">
+                  {cap.channel}
+                </span>
+              </div>
+
+              <h3 className="text-3xl sm:text-4xl font-black uppercase tracking-tighter leading-none mb-4">
+                {cap.title}
+              </h3>
+
+              <p className="text-lg sm:text-xl font-medium text-neutral-900 leading-relaxed">
+                {cap.description}
+              </p>
             </div>
 
-            <h3 className="text-3xl sm:text-4xl font-black uppercase tracking-tighter leading-none mb-4">
-              {cap.title}
-            </h3>
-
-            <p className="text-lg sm:text-xl font-medium text-neutral-900 leading-relaxed">
-              {cap.description}
-            </p>
-          </div>
-
-          <div className="pt-6 mt-8 border-t-2 border-black flex items-center justify-between">
-            <span className="text-xs font-black uppercase tracking-widest">
-              SPECIFICATION READY
-            </span>
-            <span
-              aria-hidden="true"
-              className="w-6 h-6 border-2 border-black flex items-center justify-center font-black text-xs transition-transform duration-200 group-hover:translate-x-1"
-              style={{ backgroundColor: cap.accentHex }}
-            >
-              &rarr;
-            </span>
-          </div>
-        </article>
+            <div className="pt-6 mt-8 border-t-2 border-black flex items-center justify-between">
+              <span className="text-xs font-black uppercase tracking-widest">
+                SPECIFICATION READY
+              </span>
+              <span
+                aria-hidden="true"
+                className="w-6 h-6 border-2 border-black flex items-center justify-center font-black text-xs transition-transform duration-200 group-hover:translate-x-1"
+                style={{ backgroundColor: cap.accentHex }}
+              >
+                &rarr;
+              </span>
+            </div>
+          </article>
+        </div>
       ))}
     </div>
   );

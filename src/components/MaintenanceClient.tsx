@@ -6,40 +6,60 @@ import { useGSAP } from "@gsap/react";
 import MagneticButton from "./MagneticButton";
 import { Button } from "@/components/ui/Button";
 
+gsap.registerPlugin(useGSAP);
+
 export default function MaintenanceClient() {
   const containerRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(() => {
-    // Reveal animations for titles
-    gsap.fromTo(
-      ".reveal-text",
-      { clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0 100%)", y: 50 },
-      { clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)", y: 0, duration: 1.2, stagger: 0.2, ease: "power4.out" }
-    );
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
 
-    // Continuous CMYK color-shifting wave on UNDER MAINTENANCE
-    gsap.to(".maintenance-text", {
-      keyframes: [
-        { color: "var(--color-print-cyan)", duration: 2 },
-        { color: "var(--color-print-magenta)", duration: 2 },
-        { color: "var(--color-print-yellow)", duration: 2 },
-        { color: "#000000", duration: 2 }
-      ],
-      repeat: -1,
-      ease: "none"
-    });
-    
-    // Bento box fade in
-    gsap.fromTo(
-      ".bento-box",
-      { opacity: 0, scale: 0.95 },
-      { opacity: 1, scale: 1, duration: 1, delay: 0.8, ease: "power3.out" }
-    );
-  }, { scope: containerRef });
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        // Compositor-only transform + opacity entrance (no clipPath or continuous color repaint loops)
+        gsap.fromTo(
+          ".reveal-text",
+          { opacity: 0, y: 24 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.75,
+            stagger: 0.12,
+            ease: "power3.out",
+          }
+        );
+
+        gsap.fromTo(
+          ".bento-box",
+          { opacity: 0, y: 20 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.75,
+            delay: 0.2,
+            ease: "power3.out",
+          }
+        );
+      });
+
+      mm.add("(prefers-reduced-motion: reduce)", () => {
+        gsap.set([".reveal-text", ".bento-box"], {
+          opacity: 1,
+          y: 0,
+          clearProps: "transform",
+        });
+      });
+
+      return () => mm.revert();
+    },
+    { scope: containerRef }
+  );
 
   return (
-    <div ref={containerRef} className="min-h-screen bg-white text-black p-4 md:p-8 flex flex-col justify-between overflow-hidden">
-      
+    <div
+      ref={containerRef}
+      className="min-h-screen bg-white text-black p-4 md:p-8 flex flex-col justify-between overflow-hidden"
+    >
       {/* Header Bento */}
       <header className="border-2 border-black p-4 md:p-8 bg-white mb-8 max-w-[1200px] mx-auto w-full reveal-text flex items-center justify-between gap-2 md:gap-4">
         <div className="flex flex-col min-w-0">
@@ -59,10 +79,21 @@ export default function MaintenanceClient() {
       </header>
 
       {/* Main Status Text */}
-      <main className="flex-1 flex items-center justify-center border-2 border-black max-w-[1200px] mx-auto w-full p-4 overflow-hidden mb-8 bg-neutral-50">
-        <h2 className="maintenance-text text-[12vw] md:text-[10vw] font-black uppercase tracking-tighter text-center leading-none select-none">
-          Under<br/>Maintenance
+      <main className="flex-1 flex flex-col items-center justify-center gap-6 border-2 border-black max-w-[1200px] mx-auto w-full p-6 md:p-10 overflow-hidden mb-8 bg-neutral-50 reveal-text">
+        <h2 className="maintenance-text text-[12vw] md:text-[10vw] font-black uppercase tracking-tighter text-center leading-none select-none text-black">
+          Under
+          <br />
+          Maintenance
         </h2>
+        <div
+          aria-hidden="true"
+          className="flex items-center border-2 border-black h-3 w-48 sm:w-64"
+        >
+          <span className="flex-1 h-full bg-[#00B7EB] border-r-2 border-black" />
+          <span className="flex-1 h-full bg-[#E30066] border-r-2 border-black" />
+          <span className="flex-1 h-full bg-[#FFD700] border-r-2 border-black" />
+          <span className="flex-1 h-full bg-black" />
+        </div>
       </main>
 
       {/* Contact Bento */}
@@ -88,7 +119,6 @@ export default function MaintenanceClient() {
           </MagneticButton>
         </div>
       </footer>
-      
     </div>
   );
 }

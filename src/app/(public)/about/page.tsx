@@ -217,7 +217,7 @@ export default function AboutPage() {
               {/* Center Target Reticle */}
               <div
                 aria-hidden="true"
-                className="relative z-10 my-auto self-center w-24 h-24 border-2 border-black bg-white/80 backdrop-blur-[2px] flex items-center justify-center rounded-none shadow-[6px_6px_0px_0px_#000000]"
+                className="relative z-10 my-auto self-center w-24 h-24 border-2 border-black bg-white/95 flex items-center justify-center rounded-none shadow-[6px_6px_0px_0px_#000000]"
               >
                 <div className="w-16 h-16 border border-black flex items-center justify-center relative">
                   <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-[2px] bg-black" />

@@ -116,32 +116,48 @@ export default function FlowingPaperBackground() {
   useGSAP(
     () => {
       const sheets = gsap.utils.toArray<SVGSVGElement>(".paper-sheet-svg");
+      const mm = gsap.matchMedia();
 
-      sheets.forEach((sheet, i) => {
-        const cfg = PAPER_SHEETS[i] || PAPER_SHEETS[0];
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        sheets.forEach((sheet, i) => {
+          const cfg = PAPER_SHEETS[i] || PAPER_SHEETS[0];
 
-        gsap.fromTo(
-          sheet,
-          {
-            x: "25vw",
-            y: "-15vh",
-            rotation: cfg.initialRotation,
-          },
-          {
-            x: "-100vw",
-            y: "100vh",
-            rotation: cfg.targetRotation,
-            ease: "none",
-            force3D: true,
-            scrollTrigger: {
-              trigger: bgRef.current?.parentElement || document.documentElement,
-              start: "top top",
-              end: "bottom bottom",
-              scrub: cfg.scrub,
+          gsap.fromTo(
+            sheet,
+            {
+              x: "25vw",
+              y: "-15vh",
+              rotation: cfg.initialRotation,
             },
-          }
-        );
+            {
+              x: "-100vw",
+              y: "100vh",
+              rotation: cfg.targetRotation,
+              ease: "none",
+              force3D: true,
+              scrollTrigger: {
+                trigger: bgRef.current?.parentElement || document.documentElement,
+                start: "top top",
+                end: "bottom bottom",
+                scrub: cfg.scrub,
+              },
+            }
+          );
+        });
       });
+
+      mm.add("(prefers-reduced-motion: reduce)", () => {
+        sheets.forEach((sheet, i) => {
+          const cfg = PAPER_SHEETS[i] || PAPER_SHEETS[0];
+          gsap.set(sheet, {
+            x: 0,
+            y: 0,
+            rotation: cfg.initialRotation,
+          });
+        });
+      });
+
+      return () => mm.revert();
     },
     { scope: bgRef }
   );
@@ -163,7 +179,7 @@ export default function FlowingPaperBackground() {
             top: sheet.top,
             right: sheet.right,
           }}
-          className="paper-sheet-svg absolute will-change-transform opacity-25 md:opacity-35"
+          className="paper-sheet-svg absolute opacity-25 md:opacity-35"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >

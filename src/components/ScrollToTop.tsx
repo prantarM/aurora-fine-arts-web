@@ -29,7 +29,13 @@ export default function ScrollToTop() {
     if (win.__lenis && typeof win.__lenis.scrollTo === "function") {
       win.__lenis.scrollTo(0);
     } else {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      const prefersReducedMotion =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
     }
   };
 

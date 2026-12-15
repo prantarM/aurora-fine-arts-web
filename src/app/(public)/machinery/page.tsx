@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import FlowingPaperBackground from "@/components/FlowingPaperBackground";
-import { type MachineryItem } from "@/components/MachineryCard";
+import { type MachineryItem } from "@/types/machinery";
 import ResponsiveImage from "@/components/ResponsiveImage";
 import { Button } from "@/components/ui/Button";
 

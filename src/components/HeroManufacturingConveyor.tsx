@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 type StageIndex = 0 | 1 | 2;
 
@@ -29,23 +29,84 @@ const STAGES: StageMeta[] = [
 ];
 
 export default function HeroManufacturingConveyor() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const [stage, setStage] = useState<StageIndex>(0);
+  const [isInView, setIsInView] = useState(true);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   useEffect(() => {
-    const interval = setInterval(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+      return;
+    }
+
+    const reducedMotionMql = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncPreference = () => {
+      setPrefersReducedMotion(reducedMotionMql.matches);
+    };
+
+    syncPreference();
+
+    if (typeof reducedMotionMql.addEventListener === "function") {
+      reducedMotionMql.addEventListener("change", syncPreference);
+    } else {
+      reducedMotionMql.addListener(syncPreference);
+    }
+
+    return () => {
+      if (typeof reducedMotionMql.removeEventListener === "function") {
+        reducedMotionMql.removeEventListener("change", syncPreference);
+      } else {
+        reducedMotionMql.removeListener(syncPreference);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) {
+          setIsInView(entry.isIntersecting);
+        }
+      },
+      { threshold: 0 }
+    );
+
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isInView || prefersReducedMotion) return;
+
+    const interval = window.setInterval(() => {
       if (typeof document !== "undefined" && document.hidden) return;
       setStage((prev) => ((prev + 1) % 3) as StageIndex);
     }, 4000);
 
-    return () => clearInterval(interval);
-  }, []);
+    return () => window.clearInterval(interval);
+  }, [isInView, prefersReducedMotion]);
 
   const activeStageMeta = STAGES[stage];
+  const isStage0Active = isInView && !prefersReducedMotion && stage === 0;
+  const isStage1Active = isInView && !prefersReducedMotion && stage === 1;
+  const isStage2Active = isInView && !prefersReducedMotion && stage === 2;
+  const stage0PauseClass = isStage0Active ? "" : "[animation-play-state:paused]";
+  const stage1PauseClass = isStage1Active ? "" : "[animation-play-state:paused]";
+  const stage2PauseClass = isStage2Active ? "" : "[animation-play-state:paused]";
 
   return (
     <div
+      ref={containerRef}
       aria-hidden="true"
       data-testid="hero-manufacturing-conveyor"
+      data-in-view={isInView ? "true" : "false"}
       className="absolute inset-0 z-0 pointer-events-none overflow-hidden select-none"
     >
       {/* Subtle Architectural Blueprint Grid Base */}
@@ -64,7 +125,8 @@ export default function HeroManufacturingConveyor() {
           {/* STAGE 01: MINIMALIST CYAN LASER & HALFTONE GRID (#00B7EB) */}
           <div
             data-testid="hero-stage-0"
-            className={`absolute inset-0 flex items-center justify-center transition-all duration-700 ease-in-out ${
+            data-animations-paused={isStage0Active ? "false" : "true"}
+            className={`absolute inset-0 flex items-center justify-center transition-[opacity,transform] duration-700 ease-in-out motion-reduce:transition-none ${
               stage === 0
                 ? "opacity-100 scale-100 translate-y-0"
                 : "opacity-0 scale-95 translate-y-2"
@@ -131,7 +193,10 @@ export default function HeroManufacturingConveyor() {
               )}
 
               {/* Sweeping Cyan Laser Line & Glowing Focal Ring */}
-              <g className="animate-ctp-sweep">
+              <g
+                className={`animate-ctp-sweep ${stage0PauseClass}`}
+                style={{ animationPlayState: isStage0Active ? "running" : "paused" }}
+              >
                 <line
                   x1="276"
                   y1="94"
@@ -146,7 +211,8 @@ export default function HeroManufacturingConveyor() {
                   r="18"
                   fill="#00B7EB"
                   fillOpacity="0.22"
-                  className="animate-ctp-pulse"
+                  className={`animate-ctp-pulse ${stage0PauseClass}`}
+                  style={{ animationPlayState: isStage0Active ? "running" : "paused" }}
                 />
                 <circle
                   cx="276"
@@ -163,7 +229,8 @@ export default function HeroManufacturingConveyor() {
           {/* STAGE 02: MINIMALIST CMYK OFFSET ROLLERS (#00B7EB, #E30066, #FFD700, #111111) */}
           <div
             data-testid="hero-stage-1"
-            className={`absolute inset-0 flex items-center justify-center transition-all duration-700 ease-in-out ${
+            data-animations-paused={isStage1Active ? "false" : "true"}
+            className={`absolute inset-0 flex items-center justify-center transition-[opacity,transform] duration-700 ease-in-out motion-reduce:transition-none ${
               stage === 1
                 ? "opacity-100 scale-100 translate-y-0"
                 : "opacity-0 scale-95 translate-y-2"
@@ -224,7 +291,11 @@ export default function HeroManufacturingConveyor() {
                   cls: "animate-roller-ccw",
                 },
               ].map((roller, idx) => (
-                <g key={`cmyk-roller-${idx}`} className={roller.cls}>
+                <g
+                  key={`cmyk-roller-${idx}`}
+                  className={`${roller.cls} ${stage1PauseClass}`}
+                  style={{ animationPlayState: isStage1Active ? "running" : "paused" }}
+                >
                   <circle
                     cx={roller.cx}
                     cy={roller.cy}
@@ -274,7 +345,8 @@ export default function HeroManufacturingConveyor() {
           {/* STAGE 03: MINIMALIST PRECISION REGISTRATION & FINISHED STACK (#FFD700 & #111111) */}
           <div
             data-testid="hero-stage-2"
-            className={`absolute inset-0 flex items-center justify-center transition-all duration-700 ease-in-out ${
+            data-animations-paused={isStage2Active ? "false" : "true"}
+            className={`absolute inset-0 flex items-center justify-center transition-[opacity,transform] duration-700 ease-in-out motion-reduce:transition-none ${
               stage === 2
                 ? "opacity-100 scale-100 translate-y-0"
                 : "opacity-0 scale-95 translate-y-2"
@@ -301,7 +373,8 @@ export default function HeroManufacturingConveyor() {
                 fillOpacity="0.16"
                 stroke="#111111"
                 strokeWidth="1.5"
-                className="animate-ctp-pulse"
+                className={`animate-ctp-pulse ${stage2PauseClass}`}
+                style={{ animationPlayState: isStage2Active ? "running" : "paused" }}
               />
               <line
                 x1="130"
@@ -321,7 +394,10 @@ export default function HeroManufacturingConveyor() {
               />
 
               {/* Clean Isometric Stacked Book / Sheet Silhouettes */}
-              <g className="animate-bindery-clamp">
+              <g
+                className={`animate-bindery-clamp ${stage2PauseClass}`}
+                style={{ animationPlayState: isStage2Active ? "running" : "paused" }}
+              >
                 {[0, 1, 2, 3].map((layer) => {
                   const offsetY = 300 - layer * 24;
                   const accentColors = [

@@ -32,11 +32,3 @@ export const featuredProductsQuery = groq`*[_type == "product" && featured == tr
   "imageUrl": image.asset->url,
   accentColor
 }`
-
-export const allProductsQuery = groq`*[_type == "product"]{
-  _id,
-  title,
-  shortDescription,
-  "imageUrl": image.asset->url,
-  accentColor
-}`
