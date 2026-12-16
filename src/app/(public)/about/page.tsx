@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import React from "react";
+import Link from "next/link";
 import ResponsiveImage from "@/components/ResponsiveImage";
-import MagneticButton from "@/components/MagneticButton";
-import { Button } from "@/components/ui/Button";
+import ScrollReveal from "@/components/ScrollReveal";
 import {
   AboutCapabilitiesClient,
   AboutTimelineClient,
@@ -13,14 +13,14 @@ import {
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Founded by Munin Misra and Uddhab Pathak, Aurora Fine Arts operates an 18,000 sq. ft. offset, web, digital, and bindery facility at Bamunimaidam Industrial Estate, Guwahati.",
+    "Founded by Munin Misra and Uddhab Pathak in 1983, Aurora Fine Arts operates an 18,000 sq. ft. offset, web, digital, and bindery facility at Bamunimaidam Industrial Estate, Guwahati.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
     title: "About Us | Aurora Fine Arts",
     description:
-      "Over three decades of B2B industrial printing heritage across Northeast India — 18,000 sq. ft. pressroom, 100+ skilled personnel in Guwahati.",
+      "Over four decades of commercial printing heritage across Northeast India — 18,000 sq. ft. pressroom and 100+ skilled personnel in Guwahati.",
     url: "/about",
     type: "website",
   },
@@ -30,326 +30,355 @@ const TIMELINE_MILESTONES: TimelineMilestone[] = [
   {
     year: "1983",
     title: "INDUSTRY FOUNDATIONS",
-    code: "NODE // 01 — CYAN",
+    code: "BEGINNINGS",
     cmykChannel: "C",
     floodBg: "#00B7EB",
     floodText: "#000000",
+    surfaceClass: "bg-[#EBF9FD]",
     detail:
-      "Founders Munin Misra and Uddhab Pathak begin operations in the commercial print and calendar trade, building regional supply networks across Northeast India.",
+      "Founders Munin Misra and Uddhab Pathak begin operations in commercial print and calendars, building supply networks across Northeast India.",
   },
   {
     year: "1989",
-    title: "PARTNERSHIP & INITIAL PRESS",
-    code: "NODE // 02 — MAGENTA",
+    title: "PARTNERSHIP & FIRST PRESS",
+    code: "IN-HOUSE PRINT",
     cmykChannel: "M",
-    floodBg: "#E30066",
+    floodBg: "#EC008C",
     floodText: "#FFFFFF",
+    surfaceClass: "bg-[#FDF0F7]",
     detail:
-      "Formal inception of the partnership in Dispur, Guwahati, launching in-house commercial job printing operations.",
+      "Formal partnership established in Dispur, Guwahati, launching dedicated in-house commercial job printing.",
   },
   {
     year: "1993",
     title: "BAMUNIMAIDAM INDUSTRIAL ESTATE",
-    code: "NODE // 03 — YELLOW",
+    code: "DEDICATED PLANT",
     cmykChannel: "Y",
     floodBg: "#FFD700",
     floodText: "#000000",
+    surfaceClass: "bg-[#FFFBEB]",
     detail:
-      "Acquisition and commissioning of dedicated industrial premises at the Bamunimaidam Industrial Estate, Guwahati.",
+      "Commissioning of permanent industrial press premises at Bamunimaidam Industrial Estate, Guwahati.",
   },
   {
     year: "1995–1996",
     title: "OFFSET DIVISION EXPANSION",
-    code: "NODE // 04 — CYAN",
+    code: "INDUSTRIAL SCALE",
     cmykChannel: "C",
     floodBg: "#00B7EB",
     floodText: "#000000",
+    surfaceClass: "bg-[#EBF9FD]",
     detail:
-      "Deployment of Double Demy sheetfed offset technology backed by NSIC and SBI, scaling into full-fledged industrial offset manufacturing.",
+      "Commissioned Double Demy sheetfed offset presses backed by NSIC and SBI, scaling into full commercial manufacturing.",
   },
   {
     year: "PRESENT",
-    title: "18,000 SQ. FT. INDUSTRIAL FOOTPRINT",
-    code: "NODE // 05 — KEY (BLACK)",
+    title: "18,000 SQ. FT. MODERN PRESSROOM",
+    code: "TODAY",
     cmykChannel: "K",
-    floodBg: "#000000",
+    floodBg: "#111114",
     floodText: "#FFFFFF",
+    surfaceClass: "bg-white",
     detail:
-      "Operating an 18,000 sq. ft. industrial footprint at the Bamunimaidam Industrial Estate, Guwahati—equipped with CIP4-linked Thermostar T9 CTP prepress, flagship Komori Lithrone GL-437 & twin Enthrone 429 4-colour presses, 3x 4-Hi web offset lines, and automated Welbound/Polar finishing lines.",
+      "Operating an 18,000 sq. ft. facility equipped with CIP4-linked Thermostar T9 CTP, Komori Lithrone GL-437 and twin Enthrone 429 presses, 4-Hi web offset, and automated Welbound/Polar bindery.",
   },
 ];
 
 const CAPABILITIES: CapabilityCardData[] = [
   {
     id: "high-volume-offset",
-    indexLabel: "01 // C-100",
+    indexLabel: "OFFSET",
     title: "Sheetfed & Web Offset",
     description:
-      "Komori Lithrone GL-437, twin Enthrone 429 4-colour presses, and 3x 4-Hi web offset lines.",
-    channel: "CYAN CHANNEL // CIP4 + PCC",
+      "Flagship Komori Lithrone GL-437, twin Enthrone 429 4-colour presses, and 3x 4-Hi web offset lines for bulk runs.",
+    channel: "CIP4 + PCC",
     accentHex: "#00B7EB",
-    hoverClasses:
-      "hover:border-[#00B7EB] hover:bg-[#00B7EB]/10 hover:shadow-[8px_8px_0px_0px_#00B7EB]",
-    badgeHoverClasses:
-      "group-hover:bg-[#00B7EB] group-hover:text-black group-hover:border-black",
+    surfaceClass: "bg-[#EBF9FD]",
+    badgeClass: "bg-[#00B7EB] text-black",
+    href: "/machinery",
+    ctaLabel: "EXPLORE PRESSES",
+    hoverClasses: "hover:shadow-[8px_8px_0_#00B7EB]",
+    badgeHoverClasses: "",
   },
   {
     id: "structural-packaging",
-    indexLabel: "02 // M-100",
+    indexLabel: "PRE-PRESS & DIGITAL",
     title: "CTP Pre-Press & Digital",
     description:
-      "Twin Thermostar T9 thermal CTP lines with CIP4 ink presetting and Konica Minolta C1060 digital press.",
-    channel: "MAGENTA CHANNEL // PRE-PRESS",
-    accentHex: "#E30066",
-    hoverClasses:
-      "hover:border-[#E30066] hover:bg-[#E30066]/10 hover:shadow-[8px_8px_0px_0px_#E30066]",
-    badgeHoverClasses:
-      "group-hover:bg-[#E30066] group-hover:text-white group-hover:border-black",
+      "Twin Thermostar T9 thermal CTP platesetters with CIP4 ink presetting alongside Konica Minolta C1060 short-run digital.",
+    channel: "THERMAL CTP",
+    accentHex: "#EC008C",
+    surfaceClass: "bg-[#FDF0F7]",
+    badgeClass: "bg-[#EC008C] text-white",
+    href: "/machinery",
+    ctaLabel: "VIEW PRE-PRESS",
+    hoverClasses: "hover:shadow-[8px_8px_0_#EC008C]",
+    badgeHoverClasses: "",
   },
   {
     id: "fine-bindery",
-    indexLabel: "03 // Y-100",
+    indexLabel: "BINDERY",
     title: "Automated Post-Press",
     description:
-      "Twin 6-clamp Welbound binders, 3x Polar 92 EM cutters, UV drip-off, auto folders, and case-making.",
-    channel: "YELLOW CHANNEL // 6-CLAMP",
+      "Twin 6-clamp Welbound binders, 3x Polar 92 EM cutters, drip-off UV coating, auto folders, and hardcover case-making.",
+    channel: "6-CLAMP FINISH",
     accentHex: "#FFD700",
-    hoverClasses:
-      "hover:border-[#FFD700] hover:bg-[#FFD700]/15 hover:shadow-[8px_8px_0px_0px_#FFD700]",
-    badgeHoverClasses:
-      "group-hover:bg-[#FFD700] group-hover:text-black group-hover:border-black",
+    surfaceClass: "bg-[#FFFBEB]",
+    badgeClass: "bg-[#FFD700] text-black",
+    href: "/services",
+    ctaLabel: "VIEW SERVICES",
+    hoverClasses: "hover:shadow-[8px_8px_0_#FFD700]",
+    badgeHoverClasses: "",
   },
 ];
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-white text-black p-2 sm:p-4 md:p-6 lg:p-8 overflow-x-clip font-sans">
-      <div className="max-w-[1800px] mx-auto w-full flex flex-col">
-        <div className="flex flex-col">
-          {/* ================================================================= */}
-          {/* SECTION 1: THE SUMMARY (SPLIT LAYOUT: grid-cols-1 lg:grid-cols-12) */}
-          {/* ================================================================= */}
-          <section
-            aria-label="Company Summary"
-            className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch"
-          >
-            {/* Left Pane (lg:col-span-7) — Typography */}
-            <div className="col-span-1 lg:col-span-7 border-2 border-black rounded-none bg-white p-6 sm:p-10 md:p-14 flex flex-col justify-between gap-10">
+    <div className="min-h-screen text-black p-2 sm:p-4 md:p-6 lg:p-8 overflow-x-clip font-sans">
+      <div className="max-w-[1800px] mx-auto w-full flex flex-col gap-16 md:gap-20 pb-12">
+        {/* SECTION 1: HERO SUMMARY — Immediately visible above the fold for instant LCP */}
+        <section
+          aria-label="Company Summary"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch"
+        >
+          {/* Left Pane (lg:col-span-7) — Crisp Story & Conversion CTAs */}
+          <div className="col-span-1 lg:col-span-7 border-2 border-black bg-white shadow-[6px_6px_0_#000] overflow-hidden flex flex-col justify-between">
+            {/* Bold 4-Color CMYK Registration Top Bar */}
+            <div
+              className="grid grid-cols-4 h-2.5 border-b-2 border-black shrink-0"
+              aria-hidden="true"
+            >
+              <div className="bg-[#00B7EB]" />
+              <div className="bg-[#EC008C]" />
+              <div className="bg-[#FFD700]" />
+              <div className="bg-[#111114]" />
+            </div>
+
+            <div className="p-6 sm:p-10 md:p-12 flex flex-col justify-between flex-1 gap-8">
               <div>
-                <div className="summary-reveal inline-flex items-center gap-2 border-2 border-black px-3 py-1 mb-6 bg-neutral-100 text-xs font-black uppercase tracking-widest rounded-none">
-                  <span>ABOUT // INDUSTRIAL PROFILE</span>
-                  <span className="inline-block w-2 h-2 bg-[#00B7EB]" />
-                  <span className="inline-block w-2 h-2 bg-[#E30066]" />
-                  <span className="inline-block w-2 h-2 bg-[#FFD700]" />
-                  <span className="inline-block w-2 h-2 bg-black" />
+                <div className="inline-flex items-center gap-2 bg-[#111114] text-white border-2 border-black px-3.5 py-1.5 mb-5 font-mono text-xs font-bold uppercase tracking-wider">
+                  <span
+                    aria-hidden="true"
+                    className="w-2.5 h-2.5 bg-[#00B7EB] shrink-0"
+                  />
+                  <span>EST. 1983 &bull; 40+ YEARS IN GUWAHATI</span>
                 </div>
 
-                <h1 className="summary-reveal text-4xl sm:text-6xl md:text-7xl xl:text-8xl font-black uppercase tracking-tighter leading-[0.92] mb-8">
+                <h1 className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tighter leading-[0.94] text-black mb-5">
                   THE ENGINE BEHIND THE INK.
                 </h1>
 
-                <p className="summary-reveal text-lg sm:text-xl md:text-2xl font-medium text-neutral-900 leading-relaxed max-w-3xl">
-                  Founded and managed in partnership by Munin Misra and Uddhab
-                  Pathak—both holding Diplomas in Printing Technology and
-                  Bachelor&apos;s Degrees in Economics—Aurora Fine Arts operates
-                  an 18,000 sq. ft. industrial footprint at the Bamunimaidam
-                  Industrial Estate, Guwahati, backed by 100+ skilled personnel
-                  serving all North Eastern states.
+                <p className="text-base sm:text-lg md:text-xl font-medium text-neutral-800 leading-relaxed max-w-2xl">
+                  Founded and led by Munin Misra and Uddhab Pathak—both trained
+                  in Printing Technology and Economics—Aurora Fine Arts operates
+                  an 18,000 sq. ft. plant in Bamunimaidam with 100+ skilled
+                  specialists serving every North Eastern state.
                 </p>
+
+                {/* Primary & Secondary Conversion CTAs */}
+                <div className="mt-7 flex flex-wrap items-center gap-3.5">
+                  <Link
+                    href="/quote"
+                    className="min-h-12 inline-flex items-center justify-center gap-2 border-2 border-black bg-[#FFD700] text-black hover:bg-[#00B7EB] hover:text-black px-6 py-3 font-mono text-xs sm:text-sm font-black uppercase tracking-wider shadow-[4px_4px_0_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-colors whitespace-nowrap"
+                  >
+                    <span>REQUEST A QUOTE</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </Link>
+                  <Link
+                    href="/contact"
+                    className="min-h-12 inline-flex items-center justify-center border-2 border-black bg-white text-black hover:bg-[#111114] hover:text-white px-6 py-3 font-mono text-xs sm:text-sm font-bold uppercase tracking-wider shadow-[4px_4px_0_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-colors whitespace-nowrap"
+                  >
+                    CONTACT US
+                  </Link>
+                </div>
               </div>
 
-              {/* Bottom Telemetry Strip */}
-              <div className="summary-reveal pt-6 border-t-2 border-black grid grid-cols-2 sm:grid-cols-3 gap-4">
-                <div>
-                  <span className="block text-[11px] font-black uppercase tracking-widest text-neutral-500">
-                    INDUSTRIAL FOOTPRINT
+              {/* Scannable CMYK-Accented Metrics Strip */}
+              <div className="pt-6 border-t border-black/15 grid grid-cols-3 gap-3 sm:gap-4">
+                <div className="bg-[#EBF9FD] border border-black/20 border-t-4 border-t-[#00B7EB] p-3 sm:p-4">
+                  <span className="block font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-neutral-700">
+                    LEGACY
                   </span>
-                  <span className="text-xl sm:text-2xl font-black uppercase tracking-tight">
-                    18,000 SQ. FT.
-                  </span>
-                </div>
-                <div>
-                  <span className="block text-[11px] font-black uppercase tracking-widest text-neutral-500">
-                    HEADQUARTERS
-                  </span>
-                  <span className="text-xl sm:text-2xl font-black uppercase tracking-tight">
-                    GUWAHATI, IN
+                  <span className="text-lg sm:text-2xl font-black uppercase tracking-tight text-black">
+                    40+ YRS
                   </span>
                 </div>
-                <div className="col-span-2 sm:col-span-1">
-                  <span className="block text-[11px] font-black uppercase tracking-widest text-neutral-500">
-                    WORKFORCE SCALE
+                <div className="bg-[#FDF0F7] border border-black/20 border-t-4 border-t-[#EC008C] p-3 sm:p-4">
+                  <span className="block font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-neutral-700">
+                    PLANT AREA
                   </span>
-                  <span className="text-xl sm:text-2xl font-black uppercase tracking-tight">
-                    100+ PERSONNEL
+                  <span className="text-lg sm:text-2xl font-black uppercase tracking-tight text-black">
+                    18,000 SF
+                  </span>
+                </div>
+                <div className="bg-[#FFFBEB] border border-black/20 border-t-4 border-t-[#FFD700] p-3 sm:p-4">
+                  <span className="block font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-neutral-700">
+                    WORKFORCE
+                  </span>
+                  <span className="text-lg sm:text-2xl font-black uppercase tracking-tight text-black">
+                    100+ TEAM
                   </span>
                 </div>
               </div>
             </div>
+          </div>
 
-            {/* Right Pane (lg:col-span-5) — Large Pressroom Image (Bento Box) */}
-            <div
-              data-testid="about-image-placeholder"
-              className="summary-reveal col-span-1 lg:col-span-5 border-2 border-black rounded-none bg-[#EDEDEA] relative min-h-[380px] sm:min-h-[460px] lg:min-h-full overflow-hidden [contain:content] flex flex-col justify-between p-6 sm:p-8 group"
-            >
-              {/* Industrial Pressroom Photography */}
-              <div className="absolute inset-0 w-full h-full smooth-gpu-zoom">
-                <ResponsiveImage
-                  basePath="/images/machinery/10-offset-press-komori-lithrone-gl-437"
-                  has1200
-                  alt="Aurora Fine Arts Heavy-Iron Offset Pressroom Floor"
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="w-full h-full object-cover object-center smooth-gpu-filter"
-                />
-              </div>
+          {/* Right Pane (lg:col-span-5) — Bold #111114 / #00B7EB Framed Komori Press Hero */}
+          <div
+            data-testid="about-image-placeholder"
+            className="col-span-1 lg:col-span-5 border-2 border-black bg-[#111114] shadow-[6px_6px_0_#00B7EB] relative min-h-[380px] sm:min-h-[460px] lg:min-h-full overflow-hidden [contain:content] flex flex-col justify-between p-5 sm:p-7 group"
+          >
+            {/* Komori Flagship Press Photography (ONLY priority image on page) */}
+            <div className="absolute inset-0 w-full h-full smooth-gpu-zoom">
+              <ResponsiveImage
+                basePath="/images/machinery/10-offset-press-komori-lithrone-gl-437"
+                has1200
+                alt="Komori Lithrone GL-437 Flagship 4-Colour Offset Press at Aurora Fine Arts"
+                priority
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="w-full h-full object-cover object-center smooth-gpu-filter"
+              />
+            </div>
 
-              {/* Geometric Registration Crosshairs Overlay */}
-              <div className="relative z-10 flex items-center justify-between gap-2">
-                <span className="border-2 border-black bg-white px-3 py-1 text-xs font-black uppercase tracking-widest rounded-none">
-                  FIG 01 // PRESS FLOOR ARCHIVE
-                </span>
-                <span className="border-2 border-black bg-black text-white px-3 py-1 text-xs font-black uppercase tracking-widest rounded-none">
-                  CMYK 4/4
-                </span>
-              </div>
+            {/* Top Pressroom Pill */}
+            <div className="relative z-10 flex items-center justify-between gap-2">
+              <span className="border-2 border-black bg-[#00B7EB] text-black px-3 py-1 font-mono text-xs font-black uppercase tracking-wider shadow-[3px_3px_0_#000]">
+                KOMORI GL-437 PRESSROOM
+              </span>
+              <span className="border-2 border-black bg-[#111114] text-white px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider">
+                4-COLOUR A1+
+              </span>
+            </div>
 
-              {/* Center Target Reticle */}
+            {/* Bottom Caption Box (bg-white/95, zero backdrop-blur) */}
+            <div className="relative z-10 mt-auto border-2 border-black bg-white/95 p-4 shadow-[5px_5px_0_#000]">
               <div
+                className="grid grid-cols-3 h-1 mb-2.5"
                 aria-hidden="true"
-                className="relative z-10 my-auto self-center w-24 h-24 border-2 border-black bg-white/95 flex items-center justify-center rounded-none shadow-[6px_6px_0px_0px_#000000]"
               >
-                <div className="w-16 h-16 border border-black flex items-center justify-center relative">
-                  <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-[2px] bg-black" />
-                  <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[2px] bg-black" />
-                  <div className="w-4 h-4 bg-[#00B7EB] border border-black" />
-                </div>
+                <div className="bg-[#00B7EB]" />
+                <div className="bg-[#EC008C]" />
+                <div className="bg-[#FFD700]" />
               </div>
-
-              {/* Bottom Caption Box */}
-              <div className="relative z-10 border-2 border-black bg-white p-4 rounded-none shadow-[6px_6px_0px_0px_#000000]">
-                <p className="text-xs font-black uppercase tracking-widest text-neutral-500 mb-1">
-                  BAMUNIMAIDAM INDUSTRIAL ESTATE // GUWAHATI
-                </p>
-                <p className="text-sm sm:text-base font-bold uppercase tracking-tight">
-                  18,000 SQ. FT. INDUSTRIAL FOOTPRINT // OFFSET, WEB &amp; BINDERY
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* ================================================================= */}
-          {/* SECTION 2: HISTORY & ANIMATED CHRONOLOGY                          */}
-          {/* ================================================================= */}
-          <section
-            aria-label="History and Animated Chronology"
-            className="foundation-section flex flex-col lg:flex-row items-start gap-12 mt-24"
-          >
-            {/* Left Side (Static Narrative RSC) */}
-            <div className="w-full lg:w-5/12 static lg:sticky lg:top-32 self-start border-2 border-black rounded-none bg-white p-6 sm:p-10 md:p-12">
-              <div className="foundation-reveal inline-block border-2 border-black px-3 py-1 mb-6 bg-[#FFD700] text-black text-xs font-black uppercase tracking-widest rounded-none">
-                CHRONOLOGY // 1983 — PRESENT
-              </div>
-
-              <h2 className="foundation-reveal text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tighter leading-none mb-6">
-                OUR FOUNDATION
-              </h2>
-
-              <p className="foundation-reveal text-base sm:text-lg md:text-xl font-medium text-neutral-900 leading-relaxed mb-8">
-                Scaled from commercial job printing into Northeast India&apos;s
-                premier B2B print manufacturing house, Aurora Fine Arts deploys
-                over 100 skilled personnel under one roof in Bamunimaidam,
-                Guwahati. Our integrated Pre-Press, Sheetfed Offset, Digital,
-                and Post-Press lines—paired with a dedicated high-volume Web
-                Offset and 6-clamp bindery division—deliver institutional and
-                commercial output across every North Eastern state.
+              <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-neutral-700 mb-0.5">
+                BAMUNIMAIDAM INDUSTRIAL ESTATE, GUWAHATI
               </p>
-
-              {/* CMYK Color Bar Key */}
-              <div className="foundation-reveal pt-6 border-t-2 border-black">
-                <span className="block text-xs font-black uppercase tracking-widest text-neutral-500 mb-3">
-                  PROCESS SEQUENCE // TIMELINE KEY
-                </span>
-                <div className="grid grid-cols-5 border-2 border-black rounded-none overflow-hidden text-[10px] sm:text-xs font-black uppercase">
-                  <div className="p-2 bg-[#00B7EB] text-black text-center border-r-2 border-black">
-                    1983 // C
-                  </div>
-                  <div className="p-2 bg-[#E30066] text-white text-center border-r-2 border-black">
-                    1989 // M
-                  </div>
-                  <div className="p-2 bg-[#FFD700] text-black text-center border-r-2 border-black">
-                    1993 // Y
-                  </div>
-                  <div className="p-2 bg-[#00B7EB] text-black text-center border-r-2 border-black">
-                    95–96 // C
-                  </div>
-                  <div className="p-2 bg-black text-white text-center">
-                    NOW // K
-                  </div>
-                </div>
-              </div>
+              <p className="text-sm sm:text-base font-black uppercase tracking-tight text-black">
+                18,000 SQ. FT. OFFSET, WEB, DIGITAL &amp; BINDERY PLANT
+              </p>
             </div>
+          </div>
+        </section>
 
-            {/* Right Side (Interactive GSAP Scroll-Linked Chronology Island) */}
-            <AboutTimelineClient milestones={TIMELINE_MILESTONES} />
-          </section>
+        {/* SECTION 2: HISTORY & ANIMATED CHRONOLOGY */}
+        <section
+          aria-label="History and Animated Chronology"
+          className="foundation-section flex flex-col lg:flex-row items-start gap-10 lg:gap-12"
+        >
+          {/* Left Side (Sticky Narrative Card wrapped in ScrollReveal) */}
+          <ScrollReveal className="w-full lg:w-5/12 static lg:sticky lg:top-28 self-start">
+            <div className="border-2 border-black bg-white shadow-[5px_5px_0_#000] overflow-hidden">
+              <div
+                className="grid grid-cols-4 h-1.5 border-b border-black/15"
+                aria-hidden="true"
+              >
+                <div className="bg-[#00B7EB]" />
+                <div className="bg-[#EC008C]" />
+                <div className="bg-[#FFD700]" />
+                <div className="bg-[#111114]" />
+              </div>
 
-          {/* ================================================================= */}
-          {/* SECTION 3: WHAT WE DO (MANUFACTURING CAPABILITIES)                */}
-          {/* ================================================================= */}
-          <section
-            aria-label="Our Manufacturing Capabilities"
-            className="capabilities-section mt-24"
-          >
-            {/* Section Header Bento Bar (Static RSC) */}
-            <div className="border-2 border-black rounded-none bg-white p-6 sm:p-10 mb-6 lg:mb-8 flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
-              <div>
-                <span className="inline-block text-xs font-black uppercase tracking-widest border-2 border-black px-3 py-1 mb-4 bg-white">
-                  CORE DISCIPLINES // 03 UNITS
-                </span>
-                <h2 className="text-3xl sm:text-5xl md:text-6xl font-black uppercase tracking-tighter leading-none">
-                  OUR MANUFACTURING CAPABILITIES
+              <div className="p-6 sm:p-8 md:p-10">
+                <div className="inline-block border-2 border-black px-3 py-1 mb-5 bg-[#FFD700] text-black font-mono text-xs font-black uppercase tracking-wider">
+                  1983 — PRESENT
+                </div>
+
+                <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tighter leading-none text-black mb-5">
+                  OUR FOUNDATION
                 </h2>
+
+                <div className="space-y-4 text-base font-medium text-neutral-800 leading-relaxed mb-7">
+                  <p>
+                    Over 40+ years, Aurora Fine Arts has grown from commercial
+                    job printing into one of Northeast India&apos;s largest
+                    end-to-end printing houses.
+                  </p>
+                  <p>
+                    Every stage—from thermal CTP platesetting and 4-colour
+                    Komori offset to reel-fed web printing and 6-clamp
+                    bindery—runs under one roof in Bamunimaidam for dependable
+                    quality and fast turnaround.
+                  </p>
+                </div>
+
+                {/* Clean Milestone Color Key */}
+                <div className="pt-5 border-t border-black/15">
+                  <span className="block font-mono text-[11px] font-bold uppercase tracking-wider text-neutral-600 mb-3">
+                    FOUR DECADES OF GROWTH
+                  </span>
+                  <div className="grid grid-cols-5 border-2 border-black overflow-hidden font-mono text-[10px] sm:text-xs font-black uppercase">
+                    <div className="py-2 px-1 bg-[#00B7EB] text-black text-center border-r border-black">
+                      1983
+                    </div>
+                    <div className="py-2 px-1 bg-[#EC008C] text-white text-center border-r border-black">
+                      1989
+                    </div>
+                    <div className="py-2 px-1 bg-[#FFD700] text-black text-center border-r border-black">
+                      1993
+                    </div>
+                    <div className="py-2 px-1 bg-[#00B7EB] text-black text-center border-r border-black">
+                      95–96
+                    </div>
+                    <div className="py-2 px-1 bg-[#111114] text-white text-center">
+                      NOW
+                    </div>
+                  </div>
+                </div>
               </div>
-              <p className="text-sm sm:text-base font-bold uppercase tracking-wider text-neutral-600">
-                HOVER TO INSPECT REGISTRATION CHANNELS
-              </p>
             </div>
+          </ScrollReveal>
 
-            {/* Interactive 3-Column Bento Grid Island */}
-            <AboutCapabilitiesClient capabilities={CAPABILITIES} />
-          </section>
+          {/* Right Side (Interactive GSAP Scroll-Linked Chronology Island) */}
+          <AboutTimelineClient milestones={TIMELINE_MILESTONES} />
+        </section>
 
-          {/* ================================================================= */}
-          {/* BOTTOM CTA BENTO BLOCK (Static RSC)                               */}
-          {/* ================================================================= */}
-          <section className="mt-24 border-2 border-black rounded-none bg-black text-white p-6 sm:p-10 flex flex-col md:flex-row justify-between items-center gap-6">
-            <div>
-              <p className="text-xs font-black uppercase tracking-widest text-[#00B7EB] mb-2">
-                READY FOR PRODUCTION?
-              </p>
-              <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-tighter">
-                LOCK YOUR NEXT PRESS RUN WITH AURORA.
-              </h2>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-4">
-              <Button
-                href="/quote"
-                variant="accent-cyan"
-                className="rounded-none !border-white"
+        {/* SECTION 3: WHAT WE DO (MANUFACTURING CAPABILITIES) */}
+        <section
+          aria-label="Our Manufacturing Capabilities"
+          className="capabilities-section"
+        >
+          <ScrollReveal className="mb-6 lg:mb-8">
+            <div className="border-2 border-black bg-white shadow-[5px_5px_0_#000] overflow-hidden">
+              <div
+                className="grid grid-cols-4 h-1.5 border-b border-black/15"
+                aria-hidden="true"
               >
-                Get an Instant Quote
-              </Button>
-              <MagneticButton
-                href="/quote"
-                className="!border-white !bg-black !text-white hover:!bg-white hover:!text-black rounded-none"
-              >
-                Contact Engineers
-              </MagneticButton>
+                <div className="bg-[#00B7EB]" />
+                <div className="bg-[#EC008C]" />
+                <div className="bg-[#FFD700]" />
+                <div className="bg-[#111114]" />
+              </div>
+
+              <div className="p-6 sm:p-8 flex flex-col lg:flex-row justify-between items-start lg:items-end gap-4">
+                <div>
+                  <span className="inline-block font-mono text-xs font-bold uppercase tracking-wider border border-black bg-[#111114] text-white px-2.5 py-1 mb-3">
+                    IN-HOUSE CAPABILITIES
+                  </span>
+                  <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tighter leading-none text-black">
+                    OUR MANUFACTURING CAPABILITIES
+                  </h2>
+                </div>
+                <p className="text-sm sm:text-base font-medium text-neutral-700 max-w-md">
+                  Pre-press, offset, digital, and automated bindery integrated
+                  under one roof.
+                </p>
+              </div>
             </div>
-          </section>
-        </div>
+          </ScrollReveal>
+
+          {/* Interactive 3-Column Tinted CMYK Bento Grid Island */}
+          <AboutCapabilitiesClient capabilities={CAPABILITIES} />
+        </section>
       </div>
     </div>
   );

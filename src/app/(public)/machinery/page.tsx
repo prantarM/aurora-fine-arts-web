@@ -3,697 +3,659 @@ import Link from "next/link";
 import FlowingPaperBackground from "@/components/FlowingPaperBackground";
 import { type MachineryItem } from "@/types/machinery";
 import ResponsiveImage from "@/components/ResponsiveImage";
-import { Button } from "@/components/ui/Button";
+import ScrollReveal from "@/components/ScrollReveal";
 
 export const metadata: Metadata = {
   title: "Machinery Inventory",
   description:
-    "Explore our high-speed industrial offset, digital, prepress, and bindery machinery inventory in Bamunimaidam, Guwahati.",
+    "Explore our industrial pre-press, offset, digital, and bindery machinery fleet at Aurora Fine Arts, Bamunimaidam, Guwahati.",
   alternates: {
     canonical: "/machinery",
   },
   openGraph: {
     title: "Machinery Inventory | Aurora Fine Arts",
     description:
-      "Explore our Komori Lithrone GL-437, Enthrone 429, 4-Hi web offset, Thermostar T9 CTP, Polar 92 EM, and Welbound 6-clamp bindery fleet.",
+      "Komori Lithrone GL-437, Enthrone 429, 4-Hi web offset, Thermostar T9 CTP, Polar 92 EM, and Welbound 6-clamp bindery fleet.",
     url: "/machinery",
     type: "website",
   },
 };
 
-const getMachineryImagePath = (slug: string) =>
-  `/images/machinery/${slug}`;
+type MachineCategory =
+  | "Pre-Press"
+  | "Offset Press"
+  | "Bindery"
+  | "Digital Press";
+
+interface CategoryTheme {
+  label: MachineCategory;
+  accentHex: string;
+  badgeClass: string;
+  accentPillClass: string;
+}
+
+const CATEGORY_THEMES: Record<MachineCategory, CategoryTheme> = {
+  "Pre-Press": {
+    label: "Pre-Press",
+    accentHex: "#00B7EB",
+    badgeClass: "bg-[#00B7EB] text-black",
+    accentPillClass: "bg-[#EBF9FD] text-black border-[#00B7EB]",
+  },
+  "Offset Press": {
+    label: "Offset Press",
+    accentHex: "#EC008C",
+    badgeClass: "bg-[#EC008C] text-white",
+    accentPillClass: "bg-[#FDF0F7] text-black border-[#EC008C]",
+  },
+  Bindery: {
+    label: "Bindery",
+    accentHex: "#FFD700",
+    badgeClass: "bg-[#FFD700] text-black",
+    accentPillClass: "bg-[#FFFBEB] text-black border-[#FFD700]",
+  },
+  "Digital Press": {
+    label: "Digital Press",
+    accentHex: "#111114",
+    badgeClass: "bg-[#111114] text-white",
+    accentPillClass: "bg-[#F6F5F0] text-black border-[#111114]",
+  },
+};
+
+const MACHINE_CATEGORIES: Record<string, MachineCategory> = {
+  "unit-01": "Offset Press",
+  "unit-02": "Offset Press",
+  "unit-03": "Offset Press",
+  "unit-04": "Offset Press",
+  "unit-05": "Digital Press",
+  "unit-06": "Pre-Press",
+  "unit-07": "Bindery",
+  "unit-08": "Bindery",
+  "unit-09": "Bindery",
+  "unit-10": "Bindery",
+  "unit-11": "Bindery",
+};
+
+const getMachineryImagePath = (slug: string) => `/images/machinery/${slug}`;
 
 export const MACHINERY_INVENTORY: MachineryItem[] = [
   {
     _id: "unit-01",
-    unitCode: "UNIT // 01",
-    unitCountBadge: "[ 01 UNIT // FLAGSHIP 4-COLOUR ]",
+    unitCode: "01",
+    unitCountBadge: "1 Unit • Flagship",
     name: "KOMORI LITHRONE GL-437 (GL37)",
     machineName: "KOMORI LITHRONE GL-437 (GL37)",
     fileName: "10-offset-press-komori-lithrone-gl-437",
-    capacity: "[ 01 UNIT // FLAGSHIP 4-COLOUR ]",
-    outputLine: 'OUTPUT: 1 NO. 37" (A1+) 4-COLOUR // 15,000 S/HR',
+    capacity: '1 No. 37" (A1+) 4-Colour Sheetfed Press',
+    outputLine: '640 × 940 mm • 15,000 sheets/hr • 4-Colour',
     description:
-      "1 No. Brand-new 37-inch (A1+) 4-Colour Sheetfed Offset Press integrated with PCC software and CIP4 automated ink-zone presetting.",
+      "Flagship 37-inch A1+ 4-colour sheetfed press with PCC software and CIP4 automatic ink-zone presetting.",
     technicalSpecs: [
-      "1 NO. 37-INCH (A1+) PRESS",
-      "PCC SOFTWARE INTEGRATED",
-      "CIP4 AUTO INK-ZONE PRESET",
       "640 × 940 MM MAX SHEET",
+      "15,000 SHEETS / HR",
+      "4-COLOUR • CIP4 + PCC",
     ],
     imageUrl: getMachineryImagePath("10-offset-press-komori-lithrone-gl-437"),
     has1200: true,
-    accentColor: "#00B7EB",
   },
   {
     _id: "unit-02",
-    unitCode: "UNIT // 02",
-    unitCountBadge: "[ 02 UNITS // FULLY CPC 4-COLOUR ]",
+    unitCode: "02",
+    unitCountBadge: "2 Units • CPC",
     name: "KOMORI ENTHRONE 429",
     machineName: "KOMORI ENTHRONE 429",
     fileName: "03-offset-press-komori-enthrone-429",
-    capacity: "[ 02 UNITS // FULLY CPC 4-COLOUR ]",
-    outputLine: 'OUTPUT: 2 NOS. 29" 4-COLOUR // 26,000 S/HR COMBINED',
+    capacity: '2 Nos. 29" 4-Colour Sheetfed Presses',
+    outputLine: "530 × 750 mm • 26,000 sheets/hr combined",
     description:
-      "2 Nos. 29-inch 4-Colour Sheetfed Offset Presses with full CPC console control, PCC software, and CIP4 prepress link.",
+      "Twin 29-inch 4-colour sheetfed presses with full CPC console control and CIP4 prepress link.",
     technicalSpecs: [
-      "2 NOS. 29-INCH 4-COLOUR",
-      "FULL CPC CONSOLE CONTROL",
-      "PCC SOFTWARE + CIP4 LINK",
       "530 × 750 MM FORMAT",
+      "26,000 SHEETS / HR",
+      "4-COLOUR • TWIN CPC",
     ],
     imageUrl: getMachineryImagePath("03-offset-press-komori-enthrone-429"),
-    accentColor: "#E30066",
   },
   {
     _id: "unit-03",
-    unitCode: "UNIT // 03",
-    unitCountBadge: "[ 03 x 4-HI + 02 MONO UNITS ]",
+    unitCode: "03",
+    unitCountBadge: "3 × 4-Hi + 2 Mono",
     name: "WEB OFFSET DIVISION (4-HI & MONO UNITS)",
     machineName: "WEB OFFSET DIVISION (4-HI & MONO UNITS)",
     fileName: "04-offset-press-4hi-web-offset",
-    capacity: "[ 03 x 4-HI + 02 MONO UNITS ]",
-    outputLine: "OUTPUT: 3 NOS. 4-HI + 2 NOS. MONO WEB PRESSES",
+    capacity: "3 Nos. 4-Hi + 2 Nos. Mono Web Presses",
+    outputLine: "Continuous Reel-Fed • 4-Colour & Mono",
     description:
-      "3 Nos. 4-Hi Web Offset Presses + 2 Nos. Mono Web Offset Units housed within our 18,000 sq. ft. Bamunimaidam industrial footprint for high-circulation textbooks and periodicals.",
+      "High-volume reel-fed web offset fleet dedicated to bulk textbooks, periodicals, and institutional tenders.",
     technicalSpecs: [
-      "3 NOS. 4-HI WEB PRESSES",
-      "2 NOS. MONO WEB UNITS",
-      "BAMUNIMAIDAM BULK PLANT",
-      "TEXTBOOKS & PERIODICALS",
+      "REEL-FED CONTINUOUS",
+      "3 × 4-HI + 2 MONO",
+      "TEXTBOOKS & BULK",
     ],
     imageUrl: getMachineryImagePath("04-offset-press-4hi-web-offset"),
-    accentColor: "#FFD700",
   },
   {
     _id: "unit-04",
-    unitCode: "UNIT // 04",
-    unitCountBadge: "[ 02 SAKURAI D/DEMY + 01 HEIDELBERG ]",
+    unitCode: "04",
+    unitCountBadge: "2 Sakurai + 1 Heidelberg",
     name: "SAKURAI & HEIDELBERG SINGLE-COLOUR FLEET",
     machineName: "SAKURAI & HEIDELBERG SINGLE-COLOUR FLEET",
     fileName: "05-offset-press-sakurai-scol-d-demy",
-    capacity: "[ 02 SAKURAI D/DEMY + 01 HEIDELBERG ]",
-    outputLine: "OUTPUT: 2 NOS. SAKURAI D/DEMY + 1 NO. HEIDELBERG",
+    capacity: "2 Nos. Double Demy Sakurai + 1 No. Heidelberg",
+    outputLine: "Double Demy • Single-Colour Precision",
     description:
-      "2 Nos. Double Demy (D/Demy) Sakurai Single-Colour Offset Presses and 1 No. Heidelberg Single-Colour Press for specialized monochrome, institutional forms, and book blocks.",
+      "Dedicated single-colour offset presses built for monochrome book interiors, forms, and institutional print.",
     technicalSpecs: [
-      "2 NOS. D/DEMY SAKURAI",
-      "1 NO. HEIDELBERG S/COLOUR",
-      "INSTITUTIONAL FORMS",
-      "MONOCHROME BOOK BLOCKS",
+      "DOUBLE DEMY FORMAT",
+      "3 SINGLE-COLOUR UNITS",
+      "MONO BOOK BLOCKS",
     ],
     imageUrl: getMachineryImagePath("05-offset-press-sakurai-scol-d-demy"),
-    accentColor: "#00B7EB",
   },
   {
     _id: "unit-05",
-    unitCode: "UNIT // 05",
-    unitCountBadge: "[ 01 UNIT // SHORT-RUN DIGITAL ]",
+    unitCode: "05",
+    unitCountBadge: "1 Unit • Short-Run",
     name: "KONICA MINOLTA C1060 DIGITAL PRESS",
     machineName: "KONICA MINOLTA C1060 DIGITAL PRESS",
     fileName: "11-digital-press-konica-minolta",
-    capacity: "[ 01 UNIT // SHORT-RUN DIGITAL ]",
-    outputLine: "OUTPUT: 1 NO. BIZHUB PRESS C1060 // SHORT-RUN",
+    capacity: "1 No. Bizhub Press C1060",
+    outputLine: "Up to 300+ GSM • Full Colour Digital",
     description:
-      "1 No. Konica Minolta Bizhub Press C1060 colour digital production press for rapid short-run commercial jobs and variable data printing.",
+      "Production colour digital press engineered for rapid short-run commercial jobs and variable data printing.",
     technicalSpecs: [
-      "1 NO. BIZHUB PRESS C1060",
-      "SHORT-RUN COMMERCIAL",
-      "VARIABLE DATA PRINTING",
       "UP TO 300+ GSM MEDIA",
+      "FAST SHORT-RUN TURN",
+      "CMYK VARIABLE DATA",
     ],
     imageUrl: getMachineryImagePath("11-digital-press-konica-minolta"),
-    accentColor: "#E30066",
   },
   {
     _id: "unit-06",
-    unitCode: "UNIT // 06",
-    unitCountBadge: "[ 02 CTP UNITS + 02 PROCESSORS + 01 AUTO PLATESETTER ]",
+    unitCode: "06",
+    unitCountBadge: "2 CTP + Auto Platesetter",
     name: "THERMOSTAR T9 THERMAL CTP PRE-PRESS",
     machineName: "THERMOSTAR T9 THERMAL CTP PRE-PRESS",
     fileName: "01-pre-press-thermostar-ctp",
-    capacity: "[ 02 CTP UNITS + 02 PROCESSORS + 01 AUTO PLATESETTER ]",
-    outputLine: "OUTPUT: 2 NOS. T9 CTP + 2 PROCESSORS + 1 AUTO PLATESETTER",
+    capacity: "2 Nos. T9 CTP + 2 Processors + 1 Auto Platesetter",
+    outputLine: "Thermal Plate Imaging • CIP4 Ink Presets",
     description:
-      "2 Nos. TechNova Thermostar T9 Thermal CTP systems with 2 Nos. inline plate processors, 1 No. Auto Platesetter, and CIP4 software for automatic ink-zone presetting.",
+      "Automated thermal CTP imaging and inline plate processing linked directly to our presses via CIP4.",
     technicalSpecs: [
-      "2 NOS. THERMOSTAR T9 CTP",
-      "2 NOS. INLINE PROCESSORS",
-      "1 NO. AUTO PLATESETTER",
-      "CIP4 INK-ZONE PRESETTING",
+      "2 × THERMOSTAR T9 CTP",
+      "AUTO PLATESETTER",
+      "CIP4 INK PRESETS",
     ],
     imageUrl: getMachineryImagePath("01-pre-press-thermostar-ctp"),
-    accentColor: "#FFD700",
-  },
-  {
-    _id: "unit-07",
-    unitCode: "UNIT // 07",
-    unitCountBadge: "[ 03 POLAR 92 EM + 01 FUJI AUTO + HPM FLEET ]",
-    name: "POLAR 92 EM, FUJI & HPM PROGRAMMABLE CUTTING LINE",
-    machineName: "POLAR 92 EM, FUJI & HPM PROGRAMMABLE CUTTING LINE",
-    fileName: "07-bindery-3-knife-trimmer",
-    capacity: "[ 03 POLAR 92 EM + 01 FUJI AUTO + HPM FLEET ]",
-    outputLine: "OUTPUT: 3 NOS. POLAR 92 EM + 1 NO. FUJI AUTO + HPM",
-    description:
-      "3 Nos. Polar 92 EM high-speed programmable guillotines, 1 No. Fuji Auto Digital paper cutter, and HPM/SPM precision cutting machines.",
-    technicalSpecs: [
-      "3 NOS. POLAR 92 EM",
-      "1 NO. FUJI AUTO DIGITAL",
-      "HPM / SPM CUTTER FLEET",
-      "PROGRAMMABLE TRIMMING",
-    ],
-    imageUrl: getMachineryImagePath("07-bindery-3-knife-trimmer"),
     accentColor: "#00B7EB",
   },
   {
+    _id: "unit-07",
+    unitCode: "07",
+    unitCountBadge: "3 Polar + Fuji + HPM",
+    name: "POLAR 92 EM, FUJI & HPM CUTTING LINE",
+    machineName: "POLAR 92 EM, FUJI & HPM CUTTING LINE",
+    fileName: "07-bindery-3-knife-trimmer",
+    capacity: "3 Nos. Polar 92 EM + 1 Fuji Auto + HPM Fleet",
+    outputLine: "920 mm Programmable Guillotine Trimming",
+    description:
+      "High-speed programmable guillotines delivering razor-accurate final trimming across sheets and bound books.",
+    technicalSpecs: [
+      "3 × POLAR 92 EM",
+      "FUJI AUTO + HPM",
+      "PROGRAMMABLE TRIM",
+    ],
+    imageUrl: getMachineryImagePath("07-bindery-3-knife-trimmer"),
+    accentColor: "#FFD700",
+  },
+  {
     _id: "unit-08",
-    unitCode: "UNIT // 08",
-    unitCountBadge: "[ 02 x 6-CLAMP WELBOUND + SINGLE-CLAMP UNITS ]",
+    unitCode: "08",
+    unitCountBadge: "2 × 6-Clamp + Single",
     name: "WELBOUND AUTOMATED PERFECT BINDING LINE",
     machineName: "WELBOUND AUTOMATED PERFECT BINDING LINE",
     fileName: "06-bindery-6-1-clamp-perfect-binder",
-    capacity: "[ 02 x 6-CLAMP WELBOUND + SINGLE-CLAMP UNITS ]",
-    outputLine: "OUTPUT: 2 NOS. 6-CLAMP WELBOUND + SINGLE-CLAMP BINDERS",
+    capacity: "2 Nos. 6-Clamp Welbound + Single-Clamp Units",
+    outputLine: "High-Speed Spine Milling & EVA Gluing",
     description:
-      "2 Nos. 6-Clamp Welbound high-speed perfect binders plus multiple single-clamp perfect binders for bulk textbooks, annual reports, and trade paperbacks.",
+      "Automated 6-clamp perfect binders built for durable bulk textbooks, annual reports, and trade paperbacks.",
     technicalSpecs: [
-      "2 NOS. 6-CLAMP WELBOUND",
-      "SINGLE-CLAMP PERFECT BINDERS",
-      "SPINE MILLING & NOTCHING",
-      "BULK TEXTBOOK BINDERY",
+      "2 × 6-CLAMP WELBOUND",
+      "SPINE MILL & NOTCH",
+      "BULK BOOK BINDING",
     ],
     imageUrl: getMachineryImagePath("06-bindery-6-1-clamp-perfect-binder"),
-    accentColor: "#E30066",
+    accentColor: "#FFD700",
   },
   {
     _id: "unit-09",
-    unitCode: "UNIT // 09",
-    unitCountBadge: "[ 02 HY-TEK LAMINATORS + 01 UV COATER ]",
-    name: "HY-TEK LAMINATION & UV DRIP-OFF COATING SUITE",
-    machineName: "HY-TEK LAMINATION & UV DRIP-OFF COATING SUITE",
+    unitCode: "09",
+    unitCountBadge: "2 Laminators + 1 UV",
+    name: "HY-TEK LAMINATION & UV DRIP-OFF SUITE",
+    machineName: "HY-TEK LAMINATION & UV DRIP-OFF SUITE",
     fileName: "02-pre-press-technova-violet-ctp",
-    capacity: "[ 02 HY-TEK LAMINATORS + 01 UV COATER ]",
-    outputLine: "OUTPUT: 2 NOS. HY-TEK LAMINATORS + 1 NO. UV COATER",
+    capacity: "2 Nos. Hy-Tek Laminators + 1 UV Drip-Off Coater",
+    outputLine: "Thermal Film + Spot & Textured UV",
     description:
-      "2 Nos. Hy-Tek Print Laminators + 1 No. UV Coater with Drip-Off Effect for high-speed thermal/cold film lamination and textured spot-UV finishing.",
+      "Inline thermal lamination and UV drip-off coating for matte, gloss, and tactile luxury cover finishes.",
     technicalSpecs: [
-      "2 NOS. HY-TEK LAMINATORS",
-      "1 NO. UV DRIP-OFF COATER",
-      "SPOT & TEXTURED UV",
-      "GLOSS & MATTE THERMAL",
+      "2 × HY-TEK LAMINATORS",
+      "UV DRIP-OFF COATER",
+      "GLOSS & MATTE FILM",
     ],
     imageUrl: getMachineryImagePath("02-pre-press-technova-violet-ctp"),
     accentColor: "#FFD700",
   },
   {
     _id: "unit-10",
-    unitCode: "UNIT // 10",
-    unitCountBadge: "[ 02 UNITS // IMPORTED AUTO FOLDERS ]",
+    unitCode: "10",
+    unitCountBadge: "2 Imported Folders",
     name: "IMPORTED AUTO PAPER FOLDING LINE",
     machineName: "IMPORTED AUTO PAPER FOLDING LINE",
     fileName: "08-bindery-auto-paper-folding",
-    capacity: "[ 02 UNITS // IMPORTED AUTO FOLDERS ]",
-    outputLine: "OUTPUT: 2 NOS. IMPORTED AUTO PAPER FOLDERS",
+    capacity: "2 Nos. Imported Auto Paper Folders",
+    outputLine: "8, 16 & 32-Page Book Signatures",
     description:
-      "2 Nos. Imported Auto Paper Folders engineered for precision 8, 16, and 32-page signature folding, commercial brochures, and high-volume book sections.",
+      "High-speed suction-fed folders producing crisp book signatures and multi-fold commercial brochures.",
     technicalSpecs: [
-      "2 NOS. IMPORTED FOLDERS",
-      "8 / 16 / 32-PAGE SIGNATURES",
-      "BUCKLE + KNIFE FOLDING",
-      "HIGH-SPEED SUCTION FEED",
+      "8 / 16 / 32-PG FOLDS",
+      "2 IMPORTED UNITS",
+      "SUCTION FEED",
     ],
     imageUrl: getMachineryImagePath("08-bindery-auto-paper-folding"),
-    accentColor: "#00B7EB",
+    accentColor: "#FFD700",
   },
   {
     _id: "unit-11",
-    unitCode: "UNIT // 11",
-    unitCountBadge: "[ 01 COMPLETE LINE // CASE MAKER ]",
+    unitCode: "11",
+    unitCountBadge: "Complete Case Line",
     name: "HARDCOVER CASE MAKER & BOOKBINDING LINE",
     machineName: "HARDCOVER CASE MAKER & BOOKBINDING LINE",
     fileName: "09-bindery-hard-case-binder",
-    capacity: "[ 01 COMPLETE LINE // CASE MAKER ]",
-    outputLine: "OUTPUT: 1 COMPLETE HARDCOVER CASE MAKER & BINDING LINE",
+    capacity: "Case Maker + Autoprint Creaser + Die-Punching",
+    outputLine: "Hardbound Books, Creasing & Die-Cutting",
     description:
-      "1 Complete Hardcover Case Maker & Hardboard Bookbinding Line coupled with 1 No. Autoprint Auto Creaser with Numbering and industrial Die-Punching machines.",
+      "Complete hardcover case-making line paired with automated creasing, sequential numbering, and die-punching.",
     technicalSpecs: [
-      "1 HARDCOVER CASE MAKER LINE",
-      "HARDBOARD BOOKBINDING",
-      "1 NO. AUTOPRINT CREASER",
-      "INDUSTRIAL DIE-PUNCHING",
+      "HARDCOVER CASE MAKER",
+      "AUTOPRINT CREASER",
+      "DIE-PUNCHING",
     ],
     imageUrl: getMachineryImagePath("09-bindery-hard-case-binder"),
-    accentColor: "#E30066",
+    accentColor: "#FFD700",
   },
 ];
 
 interface AuxiliaryInfrastructureItem {
-  code: string;
+  category: string;
   metric: string;
+  accentHex: string;
   badgeClass: string;
   title: string;
   description: string;
-  pills: string[];
 }
 
 const AUXILIARY_INFRASTRUCTURE: AuxiliaryInfrastructureItem[] = [
   {
-    code: "FIN // 01",
-    metric: "02 LAMINATORS + 01 UV",
+    category: "Pre-Press",
+    metric: "2 CTP + CIP4",
+    accentHex: "#00B7EB",
     badgeClass: "bg-[#00B7EB] text-black",
-    title: "LAMINATION & UV COATING",
+    title: "THERMAL CTP & INK PRESETS",
     description:
-      "2 Nos. Hy-Tek Print Laminators + 1 No. UV Coater with Drip-Off Effect for inline thermal lamination, spot UV, and textured surface finishes.",
-    pills: ["2 NOS. HY-TEK LAMINATORS", "1 NO. DRIP-OFF UV COATER"],
+      "Twin Thermostar T9 platesetters feeding automated CIP4 ink-zone profiles directly to sheetfed consoles.",
   },
   {
-    code: "FIN // 02",
-    metric: "02 FOLDERS + 01 CASE LINE",
-    badgeClass: "bg-[#E30066] text-white",
-    title: "FOLDING & CASE-MAKING",
+    category: "Offset Fleet",
+    metric: "3 Komori + 3 4-Hi",
+    accentHex: "#EC008C",
+    badgeClass: "bg-[#EC008C] text-white",
+    title: "SHEETFED & WEB PRODUCTION",
     description:
-      "2 Nos. Imported Auto Paper Folders + 1 Complete Hardcover Case Maker & Hardboard Bookbinding Line for archival and commercial book production.",
-    pills: ["2 NOS. IMPORTED FOLDERS", "1 HARDCOVER CASE MAKER"],
+      "37-inch A1+ and twin 29-inch 4-colour Komori presses backed by high-circulation reel-fed web lines.",
   },
   {
-    code: "FIN // 03",
-    metric: "01 CREASER + DIE-PUNCH",
+    category: "Finishing",
+    metric: "2 Laminators + UV",
+    accentHex: "#FFD700",
     badgeClass: "bg-[#FFD700] text-black",
-    title: "CREASING, NUMBERING & DIE-PUNCHING",
+    title: "COATING, CREASING & DIE-CUT",
     description:
-      "1 No. Autoprint Auto Creaser with Numbering + industrial Die-Punching machines for precision creasing, sequential numbering, and die-cut converting.",
-    pills: ["1 NO. AUTOPRINT CREASER", "INDUSTRIAL DIE-PUNCHING"],
+      "Hy-Tek thermal lamination, drip-off UV coating, Autoprint creasing with numbering, and industrial die-punching.",
   },
   {
-    code: "FIN // 04",
-    metric: "03 POLAR + 02 WELBOUND",
-    badgeClass: "bg-[#00B7EB] text-black",
-    title: "CUTTING & 6-CLAMP BINDERY",
+    category: "Bindery",
+    metric: "3 Polar + 2 Welbound",
+    accentHex: "#111114",
+    badgeClass: "bg-[#111114] text-white",
+    title: "CUTTING & HARDCOVER BINDING",
     description:
-      "3 Nos. Polar 92 EM programmable guillotines, 1 No. Fuji Auto Digital cutter, HPM cutters, and 2 Nos. 6-Clamp Welbound + single-clamp perfect binders.",
-    pills: ["3 NOS. POLAR 92 EM", "2 NOS. 6-CLAMP WELBOUND"],
+      "Programmable Polar 92 EM guillotines, twin 6-clamp perfect binders, imported folders, and hardcover case-making.",
   },
 ];
 
-const getAccentBadgeClasses = (accentColor?: string, index = 0) => {
-  if (accentColor === "#E30066") return "bg-[#E30066] text-white";
-  if (accentColor === "#FFD700") return "bg-[#FFD700] text-black";
-  if (accentColor === "#00B7EB") return "bg-[#00B7EB] text-black";
-  const cycle = [
-    "bg-[#00B7EB] text-black",
-    "bg-[#E30066] text-white",
-    "bg-[#FFD700] text-black",
-  ];
-  return cycle[index % cycle.length];
-};
-
 export default function MachineryPage() {
   const flagshipMachine = MACHINERY_INVENTORY[0];
+  const flagshipTheme = CATEGORY_THEMES["Offset Press"];
   const standardMachines = MACHINERY_INVENTORY.slice(1);
 
   return (
     <div className="relative isolate min-h-screen text-black p-2 sm:p-4 md:p-6 lg:p-8 overflow-x-clip font-sans">
-      {/* Phase 4.1: Absolute z-index: -10 Flowing Paper Background Engine */}
+      {/* Preserve Flowing Paper Background Engine */}
       <FlowingPaperBackground />
 
-      <div className="relative z-10 max-w-[1800px] mx-auto flex flex-col gap-6 md:gap-8">
-        {/* Top Navigation & Bento Header */}
-        <header className="bg-white border-2 border-black rounded-none p-5 sm:p-8 md:p-12 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
-          <div className="min-w-0">
-            <Link
-              href="/"
-              className="inline-flex items-center min-h-[44px] text-xs sm:text-sm md:text-base font-bold uppercase tracking-widest border-2 border-black px-3 sm:px-4 py-2 mb-4 bg-white hover:bg-black hover:text-white transition-colors duration-300 rounded-none"
-            >
-              &larr; Aurora Fine Arts // Index
-            </Link>
-            <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-tighter leading-none break-words">
-              Machinery Inventory
-            </h1>
+      <div className="relative z-10 max-w-[1800px] mx-auto flex flex-col gap-6 md:gap-8 pb-12">
+        {/* Compact Header with 4-Color CMYK Registration Bar */}
+        <header className="bg-white border-2 border-black shadow-[5px_5px_0_#000] overflow-hidden">
+          <div
+            className="grid grid-cols-4 h-2.5 border-b-2 border-black"
+            aria-hidden="true"
+          >
+            <div className="bg-[#00B7EB]" />
+            <div className="bg-[#EC008C]" />
+            <div className="bg-[#FFD700]" />
+            <div className="bg-[#111114]" />
           </div>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full lg:w-auto">
-            <Button
-              href="/services"
-              variant="accent-cyan"
-              className="w-full sm:w-auto rounded-none min-h-[44px]"
-            >
-              View Services
-            </Button>
-            <Button
-              href="/quote"
-              variant="accent-magenta"
-              className="w-full sm:w-auto rounded-none min-h-[44px]"
-            >
-              Instant Quote
-            </Button>
+          <div className="p-5 sm:p-8 md:p-10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+            <div className="min-w-0">
+              <h1 className="text-3xl sm:text-5xl md:text-6xl font-black uppercase tracking-tighter leading-none text-black mb-2 break-words">
+                Machinery Inventory
+              </h1>
+              <p className="text-sm sm:text-base md:text-lg font-medium text-neutral-700 max-w-2xl leading-snug">
+                18,000 sq. ft. of in-house pre-press, sheetfed and web offset,
+                digital, and automated bindery in Bamunimaidam, Guwahati.
+              </p>
+
+              {/* Resting Category Color Legend */}
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                {(Object.values(CATEGORY_THEMES) as CategoryTheme[]).map(
+                  (theme) => (
+                    <span
+                      key={theme.label}
+                      className={`inline-block border border-black px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider ${theme.badgeClass}`}
+                    >
+                      {theme.label}
+                    </span>
+                  )
+                )}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <Link
+                href="/quote"
+                className="min-h-11 inline-flex items-center justify-center gap-2 border-2 border-black bg-[#FFD700] text-black hover:bg-[#00B7EB] hover:text-black px-5 py-2.5 font-mono text-xs sm:text-sm font-black uppercase tracking-wider shadow-[3px_3px_0_#000] transition-colors whitespace-nowrap"
+              >
+                <span>GET A QUOTE</span>
+                <span aria-hidden="true">&rarr;</span>
+              </Link>
+              <Link
+                href="/services"
+                className="min-h-11 inline-flex items-center justify-center border-2 border-black bg-white text-black hover:bg-[#111114] hover:text-white px-5 py-2.5 font-mono text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors whitespace-nowrap"
+              >
+                VIEW SERVICES
+              </Link>
+            </div>
           </div>
         </header>
 
-        {/* Industrial Telemetry Bar */}
-        <section
-          aria-label="Press Floor Telemetry"
-          className="bg-black gap-[2px] border-2 border-black grid grid-cols-1 md:grid-cols-3 rounded-none"
-        >
-          <div className="bg-white p-4 sm:p-6 flex flex-col justify-between min-w-0">
-            <span className="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-widest text-neutral-600 mb-1.5">
-              01 // INDUSTRIAL FOOTPRINT
-            </span>
-            <p className="text-2xl sm:text-4xl md:text-5xl font-black uppercase tracking-tighter leading-none">
-              18,000 SQ. FT.
-            </p>
-          </div>
-          <div className="bg-white p-4 sm:p-6 flex flex-col justify-between min-w-0">
-            <span className="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-widest text-neutral-600 mb-1.5">
-              02 // 4-COLOUR &amp; WEB FLEET
-            </span>
-            <p className="text-2xl sm:text-4xl md:text-5xl font-black uppercase tracking-tighter leading-none">
-              3 KOMORI + 3 4-HI
-            </p>
-          </div>
-          <div className="bg-white p-4 sm:p-6 flex flex-col justify-between min-w-0">
-            <span className="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-widest text-neutral-600 mb-1.5">
-              03 // PRE-PRESS &amp; INK CONTROL
-            </span>
-            <p className="text-2xl sm:text-4xl md:text-5xl font-black uppercase tracking-tighter leading-none">
-              CIP4 + PCC LINK
-            </p>
-          </div>
-        </section>
-
-        {/* 11-Unit Symmetrical Bento Grid (Flagship 2-Col + 10 Standard 1-Col = 12 Grid Cells) */}
+        {/* 11-Unit Symmetrical Fleet Grid (Flagship 2-Col + 10 Standard 1-Col = 12 Grid Cells) */}
         <section
           aria-label="Industrial Printing Presses"
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"
         >
-          {/* UNIT // 01 — KOMORI LITHRONE GL-437 (GL37) (Responsive 2-Column Flagship Card) */}
-          <article className="col-span-1 md:col-span-2 lg:col-span-2 bg-white border-2 border-black p-4 sm:p-6 flex flex-col justify-between h-full min-w-0 [contain:content] group">
-            {/* Top Badge Bar */}
-            <div className="border-b-2 border-black pb-3.5 mb-4 sm:pb-4 sm:mb-5 flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                <span className="border-2 border-black px-2 sm:px-2.5 py-1 text-[10px] sm:text-[11px] font-mono font-bold uppercase bg-white">
-                  UNIT // 01
-                </span>
-                <span className="border-2 border-black px-2 sm:px-2.5 py-1 text-[10px] sm:text-[11px] font-mono font-bold uppercase bg-[#FFD700] text-black">
-                  [ 01 UNIT // FLAGSHIP 4-COLOUR ]
-                </span>
-              </div>
-              <span className="border-2 border-black px-2 sm:px-2.5 py-1 text-[10px] sm:text-[11px] font-mono font-bold uppercase bg-[#00B7EB] text-black">
-                PCC + CIP4 LINKED
-              </span>
-            </div>
+          {/* FLAGSHIP UNIT 01 — Immediately visible above the fold with priority image */}
+          <article className="col-span-1 md:col-span-2 lg:col-span-2 bg-white border-2 border-black shadow-[5px_5px_0_#000] flex flex-col overflow-hidden h-full min-w-0 [contain:content] group">
+            {/* Solid 6px Resting Category Bar (Offset Press = Magenta) */}
+            <div
+              aria-hidden="true"
+              className="h-1.5 w-full shrink-0"
+              style={{ backgroundColor: flagshipTheme.accentHex }}
+            />
 
-            {/* Responsive Split Body */}
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-stretch flex-1">
-              {/* Image Column */}
-              <div className="md:col-span-7 flex flex-col">
-                <div className="relative w-full aspect-[4/3] md:h-full border-2 border-black bg-[#EDEDEA] overflow-hidden [contain:content]">
-                  <div className="absolute inset-0 w-full h-full smooth-gpu-zoom">
-                    <ResponsiveImage
-                      basePath={
-                        flagshipMachine.imageUrl ||
-                        "/images/machinery/10-offset-press-komori-lithrone-gl-437"
-                      }
-                      has1200={flagshipMachine.has1200 ?? true}
-                      alt={flagshipMachine.name}
-                      priority
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 58vw, 39vw"
-                      className="w-full h-full object-cover object-center smooth-gpu-filter"
-                    />
-                  </div>
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 opacity-0 group-hover:opacity-25 group-hover:mix-blend-multiply transition-opacity duration-300 ease-out pointer-events-none"
-                    style={{
-                      backgroundColor: flagshipMachine.accentColor || "#00B7EB",
-                    }}
-                  />
-                  <span className="absolute bottom-3 left-3 z-10 border-2 border-black bg-white px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider shadow-[2px_2px_0px_0px_#000]">
-                    1 NO. 37&quot; A1+ FLAGSHIP PRESS
+            <div className="p-5 sm:p-6 md:p-7 flex flex-col flex-1 gap-5">
+              {/* Top Category & Unit Pills */}
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-black/15">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span
+                    className={`border border-black px-2.5 py-0.5 text-[11px] font-mono font-bold uppercase tracking-wider ${flagshipTheme.badgeClass}`}
+                  >
+                    {flagshipTheme.label}
+                  </span>
+                  <span className="border border-black bg-[#FFD700] text-black px-2.5 py-0.5 text-[11px] font-mono font-bold uppercase tracking-wider">
+                    FLAGSHIP PRESS
                   </span>
                 </div>
+                <span className="font-mono text-xs font-bold uppercase text-neutral-600">
+                  {flagshipMachine.unitCountBadge}
+                </span>
               </div>
 
-              {/* Telemetry & Specs Column */}
-              <div className="md:col-span-5 flex flex-col justify-between min-w-0">
-                <div>
-                  <p className="text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-widest text-neutral-500 mb-1">
-                    A1+ 37-INCH SHEETFED OFFSET
-                  </p>
-                  <h2 className="text-xl sm:text-2xl lg:text-3xl font-black uppercase tracking-tight leading-tight mb-2 break-words">
-                    KOMORI LITHRONE GL-437 (GL37)
-                  </h2>
-                  <p className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-neutral-800 mb-3">
-                    UNIT COUNT:{" "}
-                    <span className="underline decoration-2 underline-offset-4">
-                      1 NO. 37&quot; (A1+) 4-COLOUR // 15,000 S/HR
-                    </span>
-                  </p>
-                  <p className="text-xs text-neutral-700 leading-relaxed mb-4 border-l-2 border-black pl-3">
-                    {flagshipMachine.description}
-                  </p>
-
-                  {/* Responsive 2x2 Telemetry Sub-Grid */}
-                  <div className="grid grid-cols-2 gap-2 mb-4">
-                    <div className="border border-black bg-[#F8F8F6] p-2 min-w-0">
-                      <span className="text-[9px] font-mono uppercase text-neutral-500 block">
-                        UNIT COUNT
-                      </span>
-                      <span className="text-[11px] sm:text-xs font-mono font-bold block truncate">
-                        01 NO. (37&quot; A1+)
-                      </span>
-                    </div>
-                    <div className="border border-black bg-[#F8F8F6] p-2 min-w-0">
-                      <span className="text-[9px] font-mono uppercase text-neutral-500 block">
-                        MAX SHEET SIZE
-                      </span>
-                      <span className="text-[11px] sm:text-xs font-mono font-bold block truncate">
-                        640 × 940 MM
-                      </span>
-                    </div>
-                    <div className="border border-black bg-[#F8F8F6] p-2 min-w-0">
-                      <span className="text-[9px] font-mono uppercase text-neutral-500 block">
-                        INK PRESETTING
-                      </span>
-                      <span className="text-[11px] sm:text-xs font-mono font-bold block truncate">
-                        PCC + CIP4 LINK
-                      </span>
-                    </div>
-                    <div className="border border-black bg-[#F8F8F6] p-2 min-w-0">
-                      <span className="text-[9px] font-mono uppercase text-neutral-500 block">
-                        CONFIGURATION
-                      </span>
-                      <span className="text-[11px] sm:text-xs font-mono font-bold block truncate">
-                        4-COLOUR SHEETFED
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Spec Pills */}
-                  <ul
-                    aria-label="KOMORI LITHRONE GL-437 (GL37) Technical Specifications"
-                    className="flex flex-wrap gap-1.5 mb-5"
-                  >
-                    {flagshipMachine.technicalSpecs.map((spec) => (
-                      <li
-                        key={spec}
-                        className="border border-black bg-white px-2 py-1 text-[10px] font-mono font-bold uppercase tracking-wide"
-                      >
-                        {spec}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Bottom CTA */}
-                <div className="pt-4 border-t-2 border-black mt-auto">
-                  <Link
-                    href={`/quote?machine=${encodeURIComponent("KOMORI LITHRONE GL-437 (GL37)")}`}
-                    className="block w-full text-center border-2 border-black py-3 px-4 text-xs font-mono font-bold uppercase tracking-wider bg-white text-black group-hover:shadow-[3px_3px_0px_0px_#000] group-hover:translate-x-[-1px] group-hover:translate-y-[-1px] hover:bg-black hover:text-white transition-all duration-300"
-                  >
-                    SCHEDULE PRESS RUN
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          {/* UNITS // 02 THROUGH 11 — Standard 1-Column Cards */}
-          {standardMachines.map((machine, idx) => {
-            const unitIndex = idx + 1;
-            const unitCode =
-              machine.unitCode || `UNIT // ${String(unitIndex + 1).padStart(2, "0")}`;
-            const displayName = machine.name || machine.machineName;
-            const outputText = machine.outputLine || `OUTPUT: ${machine.capacity}`;
-            const outputValue = outputText.replace(/^OUTPUT:\s*/i, "");
-            const badgeClass = getAccentBadgeClasses(machine.accentColor, unitIndex);
-            const cmykHexCycle = ["#00B7EB", "#E30066", "#FFD700"];
-            const accentHex =
-              machine.accentColor || cmykHexCycle[unitIndex % cmykHexCycle.length];
-
-            return (
-              <article
-                key={machine._id || `${displayName}-${unitIndex}`}
-                className="col-span-1 bg-white border-2 border-black p-4 sm:p-6 flex flex-col justify-between h-full min-w-0 [contain:content] group"
-              >
-                <div>
-                  {/* Top Badge Bar */}
-                  <div className="flex flex-wrap items-center justify-between gap-1.5 pb-3.5 mb-4 border-b-2 border-black">
-                    <span className="border-2 border-black px-2 sm:px-2.5 py-1 text-[10px] sm:text-[11px] font-mono font-bold uppercase bg-white shrink-0">
-                      {unitCode}
-                    </span>
-                    <span
-                      className={`border-2 border-black px-2 sm:px-2.5 py-1 text-[10px] sm:text-[11px] font-mono font-bold uppercase leading-tight break-words max-w-full ${badgeClass}`}
-                    >
-                      {machine.unitCountBadge || machine.capacity}
-                    </span>
-                  </div>
-
-                  {/* 4:3 Image Wrapper */}
-                  <div className="relative w-full aspect-[4/3] border-2 border-black bg-[#EDEDEA] mb-4 sm:mb-5 overflow-hidden [contain:content]">
+              {/* Split Body */}
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-stretch flex-1">
+                {/* Flagship Press Photo (ONLY priority image on page) */}
+                <div className="md:col-span-7 flex flex-col">
+                  <div className="relative w-full aspect-[4/3] md:h-full border-2 border-black bg-[#EDEDEA] overflow-hidden [contain:content]">
                     <div className="absolute inset-0 w-full h-full smooth-gpu-zoom">
                       <ResponsiveImage
-                        basePath={machine.imageUrl || ""}
-                        has1200={Boolean(machine.has1200)}
-                        alt={displayName}
-                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        basePath={
+                          flagshipMachine.imageUrl ||
+                          "/images/machinery/10-offset-press-komori-lithrone-gl-437"
+                        }
+                        has1200={flagshipMachine.has1200 ?? true}
+                        alt={flagshipMachine.name}
+                        priority
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 58vw, 39vw"
                         className="w-full h-full object-cover object-center smooth-gpu-filter"
                       />
                     </div>
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 opacity-0 group-hover:opacity-25 group-hover:mix-blend-multiply transition-opacity duration-300 ease-out pointer-events-none"
-                      style={{ backgroundColor: accentHex }}
+                      className="absolute inset-0 opacity-0 group-hover:opacity-20 group-hover:mix-blend-multiply transition-opacity duration-300 ease-out pointer-events-none"
+                      style={{ backgroundColor: flagshipTheme.accentHex }}
                     />
                   </div>
+                </div>
 
-                  {/* Title & Output */}
-                  <h2 className="text-lg sm:text-xl font-black uppercase tracking-tight leading-tight mb-2 break-words">
-                    {displayName}
-                  </h2>
+                {/* Specs & Quote Column */}
+                <div className="md:col-span-5 flex flex-col justify-between min-w-0 gap-5">
+                  <div>
+                    <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight leading-tight text-black mb-2.5 break-words">
+                      {flagshipMachine.name}
+                    </h2>
 
-                  <p className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-neutral-800 mb-2.5">
-                    SPEC:{" "}
-                    <span className="underline decoration-2 underline-offset-4">
-                      {outputValue}
-                    </span>
-                  </p>
-
-                  {machine.description && (
-                    <p className="text-xs text-neutral-700 leading-relaxed mb-4 border-l-2 border-black pl-2.5">
-                      {machine.description}
+                    <p className="text-sm font-medium text-neutral-700 leading-relaxed mb-4">
+                      {flagshipMachine.description}
                     </p>
-                  )}
 
-                  {/* Spec Pills */}
-                  <ul
-                    aria-label={`${displayName} Technical Specifications`}
-                    className="flex flex-wrap gap-1.5 mb-5"
-                  >
-                    {machine.technicalSpecs.map((spec, specIdx) => (
-                      <li
-                        key={`${spec}-${specIdx}`}
-                        className="border border-black bg-white px-2 py-1 text-[10px] font-mono font-bold uppercase tracking-wide"
+                    <ul
+                      aria-label={`${flagshipMachine.name} Key Specifications`}
+                      className="flex flex-wrap gap-2"
+                    >
+                      {flagshipMachine.technicalSpecs.map((spec, specIdx) => (
+                        <li
+                          key={spec}
+                          className={`border px-2.5 py-1 text-[11px] font-mono font-bold uppercase tracking-wide ${
+                            specIdx === 0
+                              ? flagshipTheme.accentPillClass
+                              : "border-black/20 bg-[#F6F5F0] text-black"
+                          }`}
+                        >
+                          {spec}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="pt-4 border-t border-black/15 mt-auto">
+                    <Link
+                      href={`/quote?machine=${encodeURIComponent(flagshipMachine.name)}`}
+                      className="min-h-11 w-full inline-flex items-center justify-center gap-2 border-2 border-black bg-[#FFD700] text-black hover:bg-[#111114] hover:text-white font-mono text-xs font-black uppercase tracking-wider px-4 py-2.5 shadow-[3px_3px_0_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-colors"
+                    >
+                      <span>GET A QUOTE</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          {/* UNITS 02–11 — Standard 1-Column Cards wrapped in ScrollReveal */}
+          {standardMachines.map((machine, idx) => {
+            const displayName = machine.name || machine.machineName;
+            const category =
+              MACHINE_CATEGORIES[machine._id] || "Offset Press";
+            const theme = CATEGORY_THEMES[category];
+
+            return (
+              <ScrollReveal
+                key={machine._id || `${displayName}-${idx}`}
+                delay={(idx % 3) * 80}
+                className="col-span-1 flex"
+              >
+                <article className="w-full bg-white border-2 border-black shadow-[5px_5px_0_#000] flex flex-col justify-between overflow-hidden h-full min-w-0 [contain:content] group">
+                  {/* Solid 6px Resting Category Top Bar */}
+                  <div
+                    aria-hidden="true"
+                    className="h-1.5 w-full shrink-0"
+                    style={{ backgroundColor: theme.accentHex }}
+                  />
+
+                  <div className="p-5 sm:p-6 flex flex-col justify-between flex-1 gap-4">
+                    <div>
+                      {/* Category Pill + Unit Count */}
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                        <span
+                          className={`border border-black px-2.5 py-0.5 text-[11px] font-mono font-bold uppercase tracking-wider ${theme.badgeClass}`}
+                        >
+                          {theme.label}
+                        </span>
+                        {machine.unitCountBadge && (
+                          <span className="font-mono text-[11px] font-bold uppercase text-neutral-600">
+                            {machine.unitCountBadge}
+                          </span>
+                        )}
+                      </div>
+
+                      {/* 4:3 Machine Photography */}
+                      <div className="relative w-full aspect-[4/3] border border-black/20 bg-[#EDEDEA] mb-4 overflow-hidden [contain:content]">
+                        <div className="absolute inset-0 w-full h-full smooth-gpu-zoom">
+                          <ResponsiveImage
+                            basePath={machine.imageUrl || ""}
+                            has1200={Boolean(machine.has1200)}
+                            alt={displayName}
+                            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                            className="w-full h-full object-cover object-center smooth-gpu-filter"
+                          />
+                        </div>
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-0 opacity-0 group-hover:opacity-20 group-hover:mix-blend-multiply transition-opacity duration-300 ease-out pointer-events-none"
+                          style={{ backgroundColor: theme.accentHex }}
+                        />
+                      </div>
+
+                      {/* Machine Name & Concise Capability Line */}
+                      <h2 className="text-lg sm:text-xl font-black uppercase tracking-tight leading-tight text-black mb-2 break-words">
+                        {displayName}
+                      </h2>
+
+                      {machine.description && (
+                        <p className="text-sm font-medium text-neutral-700 leading-snug mb-3.5">
+                          {machine.description}
+                        </p>
+                      )}
+
+                      {/* Key Spec Pills */}
+                      <ul
+                        aria-label={`${displayName} Key Specifications`}
+                        className="flex flex-wrap gap-1.5"
                       >
-                        {spec}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                        {machine.technicalSpecs.map((spec, specIdx) => (
+                          <li
+                            key={`${spec}-${specIdx}`}
+                            className={`border px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wide ${
+                              specIdx === 0
+                                ? theme.accentPillClass
+                                : "border-black/20 bg-[#F6F5F0] text-black"
+                            }`}
+                          >
+                            {spec}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
 
-                {/* Bottom CTA */}
-                <div className="pt-4 border-t-2 border-black mt-auto">
-                  <Link
-                    href={`/quote?machine=${encodeURIComponent(displayName)}`}
-                    className="block w-full text-center border-2 border-black py-3 px-4 text-xs font-mono font-bold uppercase tracking-wider bg-white text-black group-hover:shadow-[3px_3px_0px_0px_#000] group-hover:translate-x-[-1px] group-hover:translate-y-[-1px] hover:bg-black hover:text-white transition-all duration-300"
-                  >
-                    SCHEDULE PRESS RUN
-                  </Link>
-                </div>
-              </article>
+                    {/* Crisp GET A QUOTE CTA */}
+                    <div className="pt-4 border-t border-black/15 mt-auto">
+                      <Link
+                        href={`/quote?machine=${encodeURIComponent(displayName)}`}
+                        className="min-h-11 w-full inline-flex items-center justify-center gap-2 border-2 border-black bg-[#FFD700] text-black hover:bg-[#111114] hover:text-white font-mono text-xs font-black uppercase tracking-wider px-4 py-2.5 shadow-[3px_3px_0_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-colors"
+                      >
+                        <span>GET A QUOTE</span>
+                        <span aria-hidden="true">&rarr;</span>
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              </ScrollReveal>
             );
           })}
         </section>
 
-        {/* Supporting Plant Infrastructure 4-Card Bento Ledger */}
-        <section
-          aria-label="Supporting Plant Infrastructure"
-          className="border-2 border-black bg-white"
-        >
-          <div className="border-b-2 border-black p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#F8F8F6]">
-            <div>
-              <span className="inline-block border-2 border-black bg-white px-2.5 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider mb-1.5">
-                PLANT ECOSYSTEM // BAMUNIMAIDAM, GUWAHATI
-              </span>
-              <h2 className="text-lg sm:text-2xl font-black uppercase tracking-tight leading-tight">
-                POST-PRESS FINISHING, FOLDING, UV &amp; CASE-MAKING SUITE
-              </h2>
-            </div>
-            <span className="self-start sm:self-auto border-2 border-black bg-[#FFD700] text-black px-3 py-1 text-[10px] sm:text-xs font-mono font-bold uppercase tracking-wider whitespace-nowrap">
-              100% IN-HOUSE BINDERY
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 bg-black gap-[2px]">
-            {AUXILIARY_INFRASTRUCTURE.map((aux) => (
-              <article
-                key={aux.code}
-                className="bg-white p-4 sm:p-6 flex flex-col justify-between h-full min-w-0"
-              >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-neutral-300">
-                    <span
-                      className={`border border-black px-2 py-0.5 text-[10px] font-mono font-bold uppercase ${aux.badgeClass}`}
-                    >
-                      {aux.code}
-                    </span>
-                    <span className="text-[10px] font-mono font-bold uppercase text-neutral-600">
-                      {aux.metric}
-                    </span>
-                  </div>
-                  <h3 className="text-sm sm:text-base font-black uppercase tracking-tight mb-1.5">
-                    {aux.title}
-                  </h3>
-                  <p className="text-xs text-neutral-700 leading-relaxed mb-4">
-                    {aux.description}
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-1.5 mt-auto">
-                  {aux.pills.map((pill) => (
-                    <span
-                      key={pill}
-                      className="border border-black bg-[#F8F8F6] px-2 py-0.5 text-[10px] font-mono font-bold uppercase"
-                    >
-                      {pill}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* Footer Bento Block */}
-        <footer className="bg-white border-2 border-black rounded-none p-5 sm:p-8 md:p-12 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-          <div>
-            <h2 className="text-2xl md:text-4xl font-black uppercase tracking-tighter mb-2">
-              Ready to Lock Your Press Sheet?
-            </h2>
-            <p className="text-sm sm:text-base md:text-lg font-medium max-w-2xl">
-              2 Nos. TechNova Thermostar T9 thermal CTP systems with CIP4 ink-zone presetting, 1 No. Komori Lithrone GL-437 (37&quot;), 2 Nos. Komori Enthrone 429, 3 Nos. 4-Hi web offset presses, and 2 Nos. 6-Clamp Welbound bindery lines operating within our 18,000 sq. ft. industrial footprint in Bamunimaidam, Guwahati.
-            </p>
-          </div>
-          <Button
-            href="/quote"
-            variant="accent-yellow"
-            className="w-full md:w-auto rounded-none min-h-[44px]"
+        {/* Integrated Plant Workflow Overview */}
+        <ScrollReveal>
+          <section
+            aria-label="Integrated Plant Workflow"
+            className="border-2 border-black bg-white shadow-[5px_5px_0_#000] overflow-hidden"
           >
-            Configure Production Run
-          </Button>
-        </footer>
+            <div className="border-b-2 border-black p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-black">
+                END-TO-END IN-HOUSE PRODUCTION FLOOR
+              </h2>
+              <span className="self-start sm:self-auto border border-black bg-[#FFD700] text-black px-3 py-1 text-xs font-mono font-bold uppercase tracking-wider whitespace-nowrap">
+                100% IN-HOUSE BINDERY
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:gap-[1px] bg-black/15">
+              {AUXILIARY_INFRASTRUCTURE.map((aux) => (
+                <article
+                  key={aux.title}
+                  className="bg-white flex flex-col h-full min-w-0"
+                >
+                  <div
+                    aria-hidden="true"
+                    className="h-1.5 w-full shrink-0"
+                    style={{ backgroundColor: aux.accentHex }}
+                  />
+                  <div className="p-5 sm:p-6 flex flex-col justify-between flex-1 gap-3">
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span
+                          className={`border border-black px-2 py-0.5 text-[10px] font-mono font-bold uppercase ${aux.badgeClass}`}
+                        >
+                          {aux.category}
+                        </span>
+                        <span className="text-[11px] font-mono font-bold uppercase text-neutral-600">
+                          {aux.metric}
+                        </span>
+                      </div>
+                      <h3 className="text-base font-black uppercase tracking-tight text-black mb-1.5">
+                        {aux.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm font-medium text-neutral-700 leading-relaxed">
+                        {aux.description}
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        </ScrollReveal>
       </div>
     </div>
   );
 }
-
-

@@ -19,12 +19,12 @@
   },
   {
     "route": "/about",
-    "firstLoadUncompressedJsBytes": 662458,
+    "firstLoadUncompressedJsBytes": 660142,
     "firstLoadChunkPaths": [
       ".next\\static\\chunks\\0x.73w57rn4ou.js",
       ".next\\static\\chunks\\0i.l9589uvx0j.js",
       ".next\\static\\chunks\\104q5kxj08or0.js",
-      ".next\\static\\chunks\\002dm0u858kko.js",
+      ".next\\static\\chunks\\033.l6nji5s8d.js",
       ".next\\static\\chunks\\053p51egza33h.js",
       ".next\\static\\chunks\\0c.j2g_b5rzch.js",
       ".next\\static\\chunks\\01be4e669oyij.js",
@@ -71,23 +71,6 @@
     ]
   },
   {
-    "route": "/services",
-    "firstLoadUncompressedJsBytes": 612091,
-    "firstLoadChunkPaths": [
-      ".next\\static\\chunks\\0x.73w57rn4ou.js",
-      ".next\\static\\chunks\\0i.l9589uvx0j.js",
-      ".next\\static\\chunks\\104q5kxj08or0.js",
-      ".next\\static\\chunks\\079x23put7w_g.js",
-      ".next\\static\\chunks\\053p51egza33h.js",
-      ".next\\static\\chunks\\01be4e669oyij.js",
-      ".next\\static\\chunks\\11lcz8ywi2aap.js",
-      ".next\\static\\chunks\\0rwwge57xnfls.js",
-      ".next\\static\\chunks\\09rh3ww0zx3_1.js",
-      ".next\\static\\chunks\\128aahewwf1we.js",
-      ".next\\static\\chunks\\turbopack-0_102luccny0m.js"
-    ]
-  },
-  {
     "route": "/maintenance",
     "firstLoadUncompressedJsBytes": 599553,
     "firstLoadChunkPaths": [
@@ -121,6 +104,21 @@
   },
   {
     "route": "/contact",
+    "firstLoadUncompressedJsBytes": 538399,
+    "firstLoadChunkPaths": [
+      ".next\\static\\chunks\\0x.73w57rn4ou.js",
+      ".next\\static\\chunks\\0i.l9589uvx0j.js",
+      ".next\\static\\chunks\\104q5kxj08or0.js",
+      ".next\\static\\chunks\\01be4e669oyij.js",
+      ".next\\static\\chunks\\11lcz8ywi2aap.js",
+      ".next\\static\\chunks\\0rwwge57xnfls.js",
+      ".next\\static\\chunks\\09rh3ww0zx3_1.js",
+      ".next\\static\\chunks\\128aahewwf1we.js",
+      ".next\\static\\chunks\\turbopack-0_102luccny0m.js"
+    ]
+  },
+  {
+    "route": "/services",
     "firstLoadUncompressedJsBytes": 538399,
     "firstLoadChunkPaths": [
       ".next\\static\\chunks\\0x.73w57rn4ou.js",
