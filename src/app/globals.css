@@ -36,24 +36,6 @@ body::before {
 }
 
 /* Optional custom utility for the rigid borders */
-@keyframes ctpLaserSweep {
-  0%, 100% {
-    transform: translate3d(0px, 0px, 0);
-  }
-  50% {
-    transform: translate3d(88px, 0px, 0);
-  }
-}
-
-@keyframes ctpLaserPulse {
-  0%, 100% {
-    opacity: 0.85;
-  }
-  50% {
-    opacity: 0.35;
-  }
-}
-
 @keyframes rollerSpinCW {
   from {
     transform: rotate(0deg);
@@ -72,37 +54,11 @@ body::before {
   }
 }
 
-@keyframes sheetConveyorFlow {
-  0% {
-    transform: translate3d(0px, 0px, 0);
-    opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  90% {
-    opacity: 1;
-  }
-  100% {
-    transform: translate3d(180px, 0px, 0);
-    opacity: 0;
-  }
-}
-
-@keyframes binderyClampPress {
-  0%, 100% {
-    transform: translate3d(0, 0px, 0);
-  }
-  45%, 55% {
-    transform: translate3d(0, 12px, 0);
-  }
-}
-
 @keyframes seoTickerMarquee {
-  from {
+  0% {
     transform: translate3d(0, 0, 0);
   }
-  to {
+  100% {
     transform: translate3d(-50%, 0, 0);
   }
 }
@@ -135,34 +91,6 @@ body::before {
     filter: none;
   }
 
-  .animate-ctp-sweep {
-    animation: ctpLaserSweep 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-  }
-  .animate-ctp-pulse {
-    animation: ctpLaserPulse 1.6s ease-in-out infinite;
-  }
-  .animate-roller-cw {
-    animation: rollerSpinCW 6s linear infinite;
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-  .animate-roller-ccw {
-    animation: rollerSpinCCW 6s linear infinite;
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-  .animate-sheet-flow {
-    animation: sheetConveyorFlow 4.5s linear infinite;
-  }
-  .animate-sheet-flow-delayed {
-    animation: sheetConveyorFlow 4.5s linear 2.25s infinite;
-  }
-  .animate-bindery-clamp {
-    animation: binderyClampPress 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-  }
-  .animate-seo-ticker {
-    animation: seoTickerMarquee 20s linear infinite;
-  }
   .animate-contact-rotate-cw {
     animation: rollerSpinCW 24s linear infinite;
     transform-box: fill-box;
@@ -180,20 +108,31 @@ body::before {
   }
 }
 
+.animate-seo-ticker {
+  animation: seoTickerMarquee 30s linear infinite;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+@media (min-width: 768px) {
+  .animate-seo-ticker {
+    animation-duration: 38s;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-ctp-sweep,
-  .animate-ctp-pulse,
-  .animate-roller-cw,
-  .animate-roller-ccw,
-  .animate-sheet-flow,
-  .animate-sheet-flow-delayed,
-  .animate-bindery-clamp,
   .animate-seo-ticker,
   .animate-contact-rotate-cw,
   .animate-contact-rotate-ccw,
   .animate-contact-pulse,
   .hover-cmyk:hover .cmyk-split {
     animation: none !important;
+  }
+
+  .animate-seo-ticker {
+    transform: none !important;
+    will-change: auto !important;
   }
 
   .smooth-gpu-zoom {

@@ -3,7 +3,7 @@ import Link from "next/link";
 import ResponsiveImage from "./ResponsiveImage";
 import MagneticButton from "./MagneticButton";
 import WhyChooseUs from "./WhyChooseUs";
-import HeroManufacturingConveyor from "./HeroManufacturingConveyor";
+import HeroVideo from "./HeroVideo";
 import ScrollReveal from "./ScrollReveal";
 
 export interface HomeHeroData {
@@ -48,8 +48,13 @@ export interface HomeProductItem {
   accentColor?: string;
 }
 
-const TICKER_CONTENT =
-  "HIGH-VOLUME OFFSET  •  COMMERCIAL & BULK PRINTING  •  FINE BINDERY  •  IN-HOUSE CTP PRE-PRESS  •  PACKAGING & FINISHING  •  ";
+const TICKER_ITEMS = [
+  "HIGH-VOLUME OFFSET",
+  "COMMERCIAL & BULK PRINTING",
+  "FINE BINDERY",
+  "IN-HOUSE CTP PRE-PRESS",
+  "PACKAGING & FINISHING",
+] as const;
 
 const CORE_CAPABILITY_FALLBACKS: HomeServiceItem[] = [
   {
@@ -113,7 +118,7 @@ export default function HomeClient({
     <div className="min-h-screen text-black p-2 sm:p-4 md:p-6 lg:p-8 overflow-x-clip">
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-5 md:gap-6 lg:gap-8 max-w-[1800px] mx-auto pb-8">
         {/* HERO SECTION — Immediately visible above the fold for instant LCP */}
-        <section className="col-span-1 md:col-span-2 xl:col-span-12 relative w-full overflow-hidden border-2 border-black bg-[#EBF9FD] shadow-[6px_6px_0_#000] flex flex-col [contain:content]">
+        <section className="col-span-1 md:col-span-2 xl:col-span-12 relative w-full overflow-hidden border-2 border-black bg-[#111114] shadow-[6px_6px_0_#000] flex flex-col [contain:content]">
           {/* 4-Color CMYK Registration Top Accent Bar */}
           <div
             className="grid grid-cols-4 h-2.5 border-b-2 border-black relative z-20"
@@ -125,25 +130,33 @@ export default function HomeClient({
             <div className="bg-[#111114]" />
           </div>
 
-          <div className="relative p-6 sm:p-10 md:p-14 lg:p-16 min-h-[420px] sm:min-h-[480px] lg:min-h-[540px] flex flex-col justify-between">
-            {/* Subtle Conveyor Background Illustration framed inside cyan-tinted canvas (z-0) */}
-            <HeroManufacturingConveyor />
+          <div className="relative flex flex-col overflow-hidden bg-[#111114] md:aspect-video md:max-h-[680px] md:justify-center">
+            {/* 16:9 Looping Press Video (stacked on mobile, full-bleed on md+) */}
+            <div className="relative aspect-video w-full shrink-0 overflow-hidden bg-[#111114] border-b-2 border-black md:border-b-0 md:aspect-auto md:absolute md:inset-0 md:z-0">
+              <HeroVideo />
+              <div
+                aria-hidden="true"
+                className="hidden md:block pointer-events-none absolute inset-0 bg-gradient-to-r from-[#111114]/92 via-[#111114]/65 to-[#111114]/20"
+              />
+            </div>
 
             {/* Foreground Hero Typography & Conversion CTAs (z-10) */}
-            <div className="relative z-10 max-w-4xl my-auto">
-              <div className="inline-flex items-center gap-2 bg-[#111114] text-white font-mono text-[11px] sm:text-xs font-bold uppercase tracking-widest px-3.5 py-1.5 mb-5 border-2 border-black">
-                <span
-                  aria-hidden="true"
-                  className="w-2 h-2 bg-[#FFD700] shrink-0"
-                />
+            <div className="relative z-10 p-6 sm:p-8 md:p-10 lg:p-14 xl:p-16 max-w-3xl lg:max-w-4xl">
+              <div className="inline-flex items-center gap-2.5 bg-[#111114]/90 border border-white/20 text-white font-mono text-[11px] sm:text-xs font-bold uppercase tracking-widest px-3.5 py-1.5 mb-4 md:mb-5">
+                <span aria-hidden="true" className="inline-flex items-center gap-1 shrink-0">
+                  <span className="w-2 h-2 rounded-full bg-[#00B7EB]" />
+                  <span className="w-2 h-2 rounded-full bg-[#EC008C]" />
+                  <span className="w-2 h-2 rounded-full bg-[#FFD700]" />
+                  <span className="w-2 h-2 rounded-full bg-white" />
+                </span>
                 <span>100% IN-HOUSE PRINT MANUFACTURING</span>
               </div>
 
-              <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-[6.25rem] font-black uppercase tracking-tighter leading-[0.92] text-black mb-5">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[5.5rem] font-black uppercase tracking-tighter leading-[0.94] text-white mb-4 md:mb-5 drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
                 {hero.headline}
               </h1>
 
-              <p className="max-w-2xl text-base sm:text-lg md:text-xl text-neutral-900 font-medium leading-relaxed mb-8">
+              <p className="max-w-xl lg:max-w-2xl text-sm sm:text-base md:text-lg lg:text-xl text-white/90 font-medium leading-relaxed mb-6 md:mb-8">
                 {hero.subheadline}
               </p>
 
@@ -157,7 +170,7 @@ export default function HomeClient({
                 </Link>
                 <Link
                   href="/services"
-                  className="min-h-12 inline-flex items-center justify-center gap-2 bg-white text-black border-2 border-black px-6 sm:px-8 py-3.5 font-mono text-xs sm:text-sm font-bold uppercase tracking-wider shadow-[4px_4px_0_#000] hover:bg-[#111114] hover:text-white active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-colors"
+                  className="min-h-12 inline-flex items-center justify-center gap-2 bg-[#111114]/85 text-white border-2 border-white px-6 sm:px-8 py-3.5 font-mono text-xs sm:text-sm font-bold uppercase tracking-wider shadow-[4px_4px_0_#000] hover:bg-white hover:text-black active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-colors"
                 >
                   <span>EXPLORE SERVICES</span>
                 </Link>
@@ -169,13 +182,35 @@ export default function HomeClient({
         {/* INDUSTRIAL CAPABILITIES TICKER — Pure GPU CSS Marquee */}
         <div
           aria-label="Industrial Manufacturing Capabilities"
-          className="col-span-1 md:col-span-2 xl:col-span-12 w-full border-2 border-black bg-[#111114] text-white overflow-hidden py-3 lg:py-4 flex items-center"
+          className="col-span-1 md:col-span-2 xl:col-span-12 w-full min-w-0 border-2 border-black bg-[#111114] text-white overflow-hidden py-3 lg:py-4 [contain:content]"
         >
-          <div className="seo-ticker-track animate-seo-ticker flex w-max shrink-0 text-lg sm:text-xl md:text-2xl font-black uppercase tracking-widest whitespace-nowrap">
-            <span className="shrink-0 whitespace-pre">{TICKER_CONTENT}</span>
-            <span className="shrink-0 whitespace-pre" aria-hidden="true">
-              {TICKER_CONTENT}
-            </span>
+          <div className="seo-ticker-track animate-seo-ticker flex w-max items-center text-lg sm:text-xl md:text-2xl font-black uppercase tracking-widest whitespace-nowrap">
+            {[0, 1].map((setIndex) => (
+              <div
+                key={setIndex}
+                aria-hidden={setIndex === 1 ? true : undefined}
+                className="flex shrink-0 items-center whitespace-nowrap"
+              >
+                {[0, 1].map((repeatIndex) => (
+                  <React.Fragment key={repeatIndex}>
+                    {TICKER_ITEMS.map((item) => (
+                      <span
+                        key={`${setIndex}-${repeatIndex}-${item}`}
+                        aria-hidden={
+                          setIndex === 0 && repeatIndex > 0 ? true : undefined
+                        }
+                        className="inline-flex shrink-0 items-center"
+                      >
+                        <span className="px-4 sm:px-6">{item}</span>
+                        <span aria-hidden="true" className="tracking-normal">
+                          •
+                        </span>
+                      </span>
+                    ))}
+                  </React.Fragment>
+                ))}
+              </div>
+            ))}
           </div>
         </div>
 

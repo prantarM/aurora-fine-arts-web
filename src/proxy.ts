@@ -32,8 +32,8 @@ export const config = {
      * - _next/static (static files)
      * - _next/image (image optimization files)
      * - studio (Sanity Studio routes)
-     * - static file extensions (images, fonts, CSS, JS, maps, metadata)
+     * - static file extensions (images, fonts, CSS, JS, maps, metadata, video)
      */
-    '/((?!api|_next/static|_next/image|studio|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|woff2?|css|js|map|txt|xml)$).*)',
+    '/((?!api|_next/static|_next/image|studio|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|woff2?|css|js|map|txt|xml|mp4|webm)$).*)',
   ],
 }
