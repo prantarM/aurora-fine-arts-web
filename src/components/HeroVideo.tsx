@@ -58,7 +58,7 @@ export default function HeroVideo({
       preload="metadata"
       disablePictureInPicture
       aria-hidden="true"
-      className="h-full w-full object-cover"
+      className="block h-full w-full object-cover object-center"
     />
   );
 }

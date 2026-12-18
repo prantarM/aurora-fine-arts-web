@@ -1,6 +1,0 @@
-User-Agent: *
-Allow: /
-Disallow: /studio
-Disallow: /api/
-
-Sitemap: https://aurorafinearts.com/sitemap.xml

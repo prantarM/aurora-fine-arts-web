@@ -42,3 +42,5 @@ next-env.d.ts
 
 # raw unoptimized source media backups
 assets-raw/
+
+.next/

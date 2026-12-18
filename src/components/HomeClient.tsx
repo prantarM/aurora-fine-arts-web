@@ -5,6 +5,7 @@ import MagneticButton from "./MagneticButton";
 import WhyChooseUs from "./WhyChooseUs";
 import HeroVideo from "./HeroVideo";
 import ScrollReveal from "./ScrollReveal";
+import GoogleReviewsSection from "./GoogleReviewsSection";
 
 export interface HomeHeroData {
   headline: string;
@@ -118,7 +119,7 @@ export default function HomeClient({
     <div className="min-h-screen text-black p-2 sm:p-4 md:p-6 lg:p-8 overflow-x-clip">
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-5 md:gap-6 lg:gap-8 max-w-[1800px] mx-auto pb-8">
         {/* HERO SECTION — Immediately visible above the fold for instant LCP */}
-        <section className="col-span-1 md:col-span-2 xl:col-span-12 relative w-full overflow-hidden border-2 border-black bg-[#111114] shadow-[6px_6px_0_#000] flex flex-col [contain:content]">
+        <section className="col-span-1 md:col-span-2 xl:col-span-12 relative w-full min-w-0 overflow-hidden border-2 border-black bg-[#111114] shadow-[6px_6px_0_#000] flex flex-col [contain:content]">
           {/* 4-Color CMYK Registration Top Accent Bar */}
           <div
             className="grid grid-cols-4 h-2.5 border-b-2 border-black relative z-20"
@@ -130,9 +131,9 @@ export default function HomeClient({
             <div className="bg-[#111114]" />
           </div>
 
-          <div className="relative flex flex-col overflow-hidden bg-[#111114] md:aspect-video md:max-h-[680px] md:justify-center">
+          <div className="relative w-full min-w-0 flex flex-col overflow-hidden bg-[#111114] md:min-h-[520px] lg:min-h-[600px] xl:min-h-[680px] md:justify-center">
             {/* 16:9 Looping Press Video (stacked on mobile, full-bleed on md+) */}
-            <div className="relative aspect-video w-full shrink-0 overflow-hidden bg-[#111114] border-b-2 border-black md:border-b-0 md:aspect-auto md:absolute md:inset-0 md:z-0">
+            <div className="relative aspect-video w-full shrink-0 overflow-hidden bg-[#111114] border-b-2 border-black md:border-b-0 md:aspect-auto md:absolute md:inset-0 md:h-full md:z-0">
               <HeroVideo />
               <div
                 aria-hidden="true"
@@ -578,6 +579,11 @@ export default function HomeClient({
               })}
             </div>
           </section>
+        </ScrollReveal>
+
+        {/* VERIFIED GOOGLE REVIEWS */}
+        <ScrollReveal className="col-span-1 md:col-span-2 xl:col-span-12">
+          <GoogleReviewsSection />
         </ScrollReveal>
       </div>
     </div>
