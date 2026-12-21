@@ -1,5 +1,13 @@
 import React from "react";
 import Link from "next/link";
+import {
+  BUSINESS_HOURS,
+  FOUNDING_YEAR,
+  GBP_MAPS_URL,
+  LOCALITY,
+  PHONE_NUMBERS,
+  PUBLIC_EMAIL,
+} from "@/lib/siteConfig";
 
 const NAV_LINKS = [
   {
@@ -74,7 +82,7 @@ export default function Footer() {
               aria-hidden="true"
               className="w-2.5 h-2.5 shrink-0 bg-[#FFD700] border border-black"
             />
-            <span>EST. 1983 &bull; GUWAHATI, ASSAM</span>
+            <span>EST. {FOUNDING_YEAR} &bull; GUWAHATI, ASSAM</span>
           </div>
         </div>
 
@@ -115,42 +123,52 @@ export default function Footer() {
             </h3>
 
             <div className="flex flex-col gap-3.5">
-              {/* Phone — Cyan Icon Badge */}
-              <a
-                href="tel:+917002034353"
-                data-testid="footer-phone-btn"
-                className="group border border-neutral-700 bg-[#1B1B20] hover:border-[#00B7EB] p-3.5 min-h-[64px] flex items-center gap-3.5 transition-colors min-w-0"
-              >
-                <div
-                  aria-hidden="true"
-                  className="w-11 h-11 shrink-0 bg-[#00B7EB] text-black border border-black flex items-center justify-center"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="22"
-                    height="22"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="square"
-                    strokeLinejoin="miter"
+              {/* Phone Numbers — Cyan Icon Badge */}
+              <div className="border border-neutral-700 bg-[#1B1B20] p-3.5 min-w-0">
+                <div className="flex items-center gap-3.5">
+                  <div
+                    aria-hidden="true"
+                    className="w-11 h-11 shrink-0 bg-[#00B7EB] text-black border border-black flex items-center justify-center"
                   >
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
-                  </svg>
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="22"
+                      height="22"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="square"
+                      strokeLinejoin="miter"
+                    >
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <span className="block text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-300">
+                      Phone / WhatsApp
+                    </span>
+                    <span className="block text-xs font-mono text-neutral-400">
+                      Direct Plant Lines
+                    </span>
+                  </div>
                 </div>
-                <div className="min-w-0 flex-1">
-                  <span className="block text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-300">
-                    Phone / WhatsApp
-                  </span>
-                  <span className="block text-base lg:text-lg font-black tracking-tight text-white group-hover:text-[#00B7EB] transition-colors whitespace-nowrap">
-                    +91 70020 34353
-                  </span>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {PHONE_NUMBERS.map((phone) => (
+                    <a
+                      key={phone.href}
+                      href={phone.href}
+                      data-testid={phone.isPrimary ? "footer-phone-btn" : undefined}
+                      className="inline-flex items-center gap-1.5 min-h-10 px-2.5 py-1.5 border border-neutral-700 bg-[#111114] hover:border-[#00B7EB] hover:text-[#00B7EB] text-white whitespace-nowrap tabular-nums font-mono text-xs sm:text-sm font-bold transition-colors"
+                    >
+                      {phone.display}
+                    </a>
+                  ))}
                 </div>
-              </a>
+              </div>
 
               {/* Email — Magenta Icon Badge */}
               <a
-                href="mailto:aurorafinearts14@gmail.com"
+                href={`mailto:${PUBLIC_EMAIL}`}
                 data-testid="footer-email-btn"
                 className="group border border-neutral-700 bg-[#1B1B20] hover:border-[#EC008C] p-3.5 min-h-[64px] flex items-center gap-3.5 transition-colors min-w-0"
               >
@@ -177,14 +195,14 @@ export default function Footer() {
                     Email
                   </span>
                   <span className="block text-[13px] sm:text-sm lg:text-base font-black text-white group-hover:text-[#FFD700] transition-colors break-normal">
-                    aurorafinearts14@gmail.com
+                    {PUBLIC_EMAIL}
                   </span>
                 </div>
               </a>
 
               {/* Plant Address — Yellow Icon Badge */}
               <a
-                href="https://maps.google.com/?q=Aurora+Fine+Arts+Press+Complex+Bamunimaidam+Guwahati"
+                href={GBP_MAPS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group border border-neutral-700 bg-[#1B1B20] hover:border-[#FFD700] p-3.5 min-h-[72px] flex items-start gap-3.5 transition-colors min-w-0"
@@ -212,9 +230,12 @@ export default function Footer() {
                     Printing Plant
                   </span>
                   <address className="not-italic text-sm font-bold text-neutral-100 group-hover:text-[#FFD700] transition-colors leading-snug mt-0.5">
-                    Aurora Fine Arts Press Complex, Industrial Estate,
-                    Bamunimaidam, Guwahati, Assam 781021
+                    Aurora Fine Arts Press Complex, Industrial Estate,{" "}
+                    {LOCALITY}, Guwahati, Assam 781021
                   </address>
+                  <span className="block mt-1.5 font-mono text-[11px] font-bold text-neutral-300">
+                    {BUSINESS_HOURS}
+                  </span>
                 </div>
               </a>
             </div>
@@ -232,7 +253,7 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} Aurora Fine Arts. All rights
             reserved.
           </span>
-          <span>Bamunimaidam, Guwahati, Assam</span>
+          <span>{LOCALITY}, Guwahati, Assam</span>
         </div>
       </div>
     </footer>

@@ -1,3 +1,5 @@
+import { GBP_MAPS_URL } from "@/lib/siteConfig";
+
 export interface GoogleRatingSummary {
   rating: number;
   reviewCount: number;
@@ -16,8 +18,7 @@ export interface GoogleReview {
 export const GOOGLE_RATING_SUMMARY: GoogleRatingSummary = {
   rating: 4.6,
   reviewCount: 77,
-  googleMapsUrl:
-    "https://maps.google.com/?q=Aurora+Fine+Arts+Press+Complex+Bamunimaidam+Guwahati",
+  googleMapsUrl: GBP_MAPS_URL,
 };
 
 export const CURATED_GOOGLE_REVIEWS: GoogleReview[] = [

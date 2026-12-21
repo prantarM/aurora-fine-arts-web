@@ -6,14 +6,14 @@ export const metadata: Metadata = {
     absolute: "Aurora Fine Arts | Industrial Offset, Web & Commercial Printing",
   },
   description:
-    "Northeast India's premier commercial offset, web, digital, and fine binding press since 1983. Operating an 18,000 sq. ft. facility in Bamunimaidam, Guwahati.",
+    "Northeast India's premier commercial offset, web, digital, and fine binding press since 1992. Operating an 18,000 sq. ft. facility in Bamunimaidam, Guwahati.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "Aurora Fine Arts | Industrial Offset, Web & Commercial Printing",
     description:
-      "Northeast India's premier commercial offset, web, digital, and fine binding press since 1983.",
+      "Northeast India's premier commercial offset, web, digital, and fine binding press since 1992.",
     url: "/",
     type: "website",
   },

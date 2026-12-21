@@ -13,14 +13,14 @@ import {
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Founded by Munin Misra and Uddhab Pathak in 1983, Aurora Fine Arts operates an 18,000 sq. ft. offset, web, digital, and bindery facility at Bamunimaidam Industrial Estate, Guwahati.",
+    "Founded by Munin Misra and Uddhab Pathak in 1992, Aurora Fine Arts operates an 18,000 sq. ft. offset, web, digital, and bindery facility at Bamunimaidam Industrial Estate, Guwahati.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
     title: "About Us | Aurora Fine Arts",
     description:
-      "Over four decades of commercial printing heritage across Northeast India — 18,000 sq. ft. pressroom and 100+ skilled personnel in Guwahati.",
+      "Over 30+ years of commercial printing heritage across Northeast India — 18,000 sq. ft. pressroom and 100+ skilled personnel in Guwahati.",
     url: "/about",
     type: "website",
   },
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 
 const TIMELINE_MILESTONES: TimelineMilestone[] = [
   {
-    year: "1983",
+    year: "1992",
     title: "INDUSTRY FOUNDATIONS",
     code: "BEGINNINGS",
     cmykChannel: "C",
@@ -39,24 +39,13 @@ const TIMELINE_MILESTONES: TimelineMilestone[] = [
       "Founders Munin Misra and Uddhab Pathak begin operations in commercial print and calendars, building supply networks across Northeast India.",
   },
   {
-    year: "1989",
-    title: "PARTNERSHIP & FIRST PRESS",
-    code: "IN-HOUSE PRINT",
+    year: "1993",
+    title: "BAMUNIMAIDAM INDUSTRIAL ESTATE",
+    code: "DEDICATED PLANT",
     cmykChannel: "M",
     floodBg: "#EC008C",
     floodText: "#FFFFFF",
     surfaceClass: "bg-[#FDF0F7]",
-    detail:
-      "Formal partnership established in Dispur, Guwahati, launching dedicated in-house commercial job printing.",
-  },
-  {
-    year: "1993",
-    title: "BAMUNIMAIDAM INDUSTRIAL ESTATE",
-    code: "DEDICATED PLANT",
-    cmykChannel: "Y",
-    floodBg: "#FFD700",
-    floodText: "#000000",
-    surfaceClass: "bg-[#FFFBEB]",
     detail:
       "Commissioning of permanent industrial press premises at Bamunimaidam Industrial Estate, Guwahati.",
   },
@@ -64,10 +53,10 @@ const TIMELINE_MILESTONES: TimelineMilestone[] = [
     year: "1995–1996",
     title: "OFFSET DIVISION EXPANSION",
     code: "INDUSTRIAL SCALE",
-    cmykChannel: "C",
-    floodBg: "#00B7EB",
+    cmykChannel: "Y",
+    floodBg: "#FFD700",
     floodText: "#000000",
-    surfaceClass: "bg-[#EBF9FD]",
+    surfaceClass: "bg-[#FFFBEB]",
     detail:
       "Commissioned Double Demy sheetfed offset presses backed by NSIC and SBI, scaling into full commercial manufacturing.",
   },
@@ -161,7 +150,7 @@ export default function AboutPage() {
                     aria-hidden="true"
                     className="w-2.5 h-2.5 bg-[#00B7EB] shrink-0"
                   />
-                  <span>EST. 1983 &bull; 40+ YEARS IN GUWAHATI</span>
+                  <span>EST. 1992 &bull; 30+ YEARS IN GUWAHATI</span>
                 </div>
 
                 <h1 className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tighter leading-[0.94] text-black mb-5">
@@ -200,7 +189,7 @@ export default function AboutPage() {
                     LEGACY
                   </span>
                   <span className="text-lg sm:text-2xl font-black uppercase tracking-tight text-black">
-                    40+ YRS
+                    30+ YRS
                   </span>
                 </div>
                 <div className="bg-[#FDF0F7] border border-black/20 border-t-4 border-t-[#EC008C] p-3 sm:p-4">
@@ -290,7 +279,7 @@ export default function AboutPage() {
 
               <div className="p-6 sm:p-8 md:p-10">
                 <div className="inline-block border-2 border-black px-3 py-1 mb-5 bg-[#FFD700] text-black font-mono text-xs font-black uppercase tracking-wider">
-                  1983 — PRESENT
+                  1992 — PRESENT
                 </div>
 
                 <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tighter leading-none text-black mb-5">
@@ -299,7 +288,7 @@ export default function AboutPage() {
 
                 <div className="space-y-4 text-base font-medium text-neutral-800 leading-relaxed mb-7">
                   <p>
-                    Over 40+ years, Aurora Fine Arts has grown from commercial
+                    Over 30+ years, Aurora Fine Arts has grown from commercial
                     job printing into one of Northeast India&apos;s largest
                     end-to-end printing houses.
                   </p>
@@ -314,19 +303,16 @@ export default function AboutPage() {
                 {/* Clean Milestone Color Key */}
                 <div className="pt-5 border-t border-black/15">
                   <span className="block font-mono text-[11px] font-bold uppercase tracking-wider text-neutral-600 mb-3">
-                    FOUR DECADES OF GROWTH
+                    30+ YEARS OF GROWTH
                   </span>
-                  <div className="grid grid-cols-5 border-2 border-black overflow-hidden font-mono text-[10px] sm:text-xs font-black uppercase">
+                  <div className="grid grid-cols-4 border-2 border-black overflow-hidden font-mono text-[10px] sm:text-xs font-black uppercase">
                     <div className="py-2 px-1 bg-[#00B7EB] text-black text-center border-r border-black">
-                      1983
+                      1992
                     </div>
                     <div className="py-2 px-1 bg-[#EC008C] text-white text-center border-r border-black">
-                      1989
-                    </div>
-                    <div className="py-2 px-1 bg-[#FFD700] text-black text-center border-r border-black">
                       1993
                     </div>
-                    <div className="py-2 px-1 bg-[#00B7EB] text-black text-center border-r border-black">
+                    <div className="py-2 px-1 bg-[#FFD700] text-black text-center border-r border-black">
                       95–96
                     </div>
                     <div className="py-2 px-1 bg-[#111114] text-white text-center">

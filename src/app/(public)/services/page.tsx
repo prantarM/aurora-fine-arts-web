@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ResponsiveImage from "@/components/ResponsiveImage";
 import ScrollReveal from "@/components/ScrollReveal";
+import { SITE_URL } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
   title: "Manufacturing Services",
@@ -269,8 +270,57 @@ function ServiceCard({ service }: { service: ServiceCardItem }) {
 }
 
 export default function ServicesPage() {
+  const servicesJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: `${SITE_URL}/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Manufacturing Services",
+            item: `${SITE_URL}/services`,
+          },
+        ],
+      },
+      {
+        "@type": "Service",
+        name: "Commercial Offset, Web, Digital Printing & Fine Bookbinding",
+        serviceType: "Commercial Print Manufacturing",
+        url: `${SITE_URL}/services`,
+        provider: {
+          "@id": `${SITE_URL}/#organization`,
+        },
+        areaServed: ["Guwahati", "Assam", "Northeast India"],
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Core Manufacturing Services",
+          itemListElement: CORE_MANUFACTURING_SERVICES.map((s) => ({
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: s.title,
+              description: s.description,
+            },
+          })),
+        },
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen text-black p-2 sm:p-4 md:p-6 lg:p-8 overflow-x-clip font-sans">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesJsonLd) }}
+      />
       <div className="max-w-[1800px] mx-auto pb-12">
         {/* Compact 4-Color CMYK Page Header */}
         <header className="products-header border-2 border-black bg-white shadow-[5px_5px_0_#000] mb-6 lg:mb-8 overflow-hidden">

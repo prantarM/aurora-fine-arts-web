@@ -18,10 +18,10 @@ interface MetricBlockConfig {
 const METRIC_BLOCKS: MetricBlockConfig[] = [
   {
     id: "metric-legacy",
-    targetNumber: 40,
+    targetNumber: 30,
     hasPlus: true,
     label: "YEARS OF LEGACY",
-    sublabel: "Serving Northeast India since 1983",
+    sublabel: "Serving Northeast India since 1992",
     surfaceClass: "bg-[#EBF9FD]",
     topBarHex: "#00B7EB",
     spanClass: "col-span-1",

@@ -2,6 +2,14 @@ import type { Metadata } from "next";
 import React from "react";
 import Link from "next/link";
 import ScrollReveal from "@/components/ScrollReveal";
+import {
+  BUSINESS_HOURS,
+  GBP_MAPS_URL,
+  LOCALITY,
+  PHONE_NUMBERS,
+  PRIMARY_WHATSAPP_URL,
+  PUBLIC_EMAIL,
+} from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -60,7 +68,7 @@ export default function ContactPage() {
                       PLANT HOURS
                     </span>
                     <p className="text-sm sm:text-base font-bold text-black">
-                      Mon – Sat, 9:30 AM – 6:30 PM
+                      {BUSINESS_HOURS}
                     </p>
                   </div>
 
@@ -150,41 +158,33 @@ export default function ContactPage() {
                       <span className="block font-mono text-[11px] font-bold uppercase tracking-widest text-neutral-600">
                         PHONE / WHATSAPP
                       </span>
-                      <a
-                        href="tel:+917002034353"
-                        className="inline-flex items-center min-h-11 text-2xl sm:text-3xl xl:text-2xl 2xl:text-3xl font-black tracking-tight text-black hover:underline decoration-[3px] decoration-[#00B7EB] underline-offset-4 whitespace-nowrap"
-                      >
-                        +91 70020 34353
-                      </a>
+                      <p className="text-sm sm:text-base font-black tracking-tight text-black">
+                        4 Direct Plant Lines
+                      </p>
                     </div>
                   </div>
 
-                  <div className="mt-4 pt-4 border-t border-black/15 grid grid-cols-2 gap-3">
-                    <a
-                      href="tel:+917002034353"
-                      className="min-h-11 inline-flex items-center justify-center gap-2 border-2 border-black bg-white text-black hover:bg-[#111114] hover:text-white font-mono text-xs font-bold uppercase tracking-wider px-3 py-2 transition-colors"
-                    >
-                      <svg
-                        viewBox="0 0 24 24"
-                        width="16"
-                        height="16"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="square"
-                        strokeLinejoin="miter"
-                        aria-hidden="true"
+                  <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {PHONE_NUMBERS.map((phone) => (
+                      <a
+                        key={phone.href}
+                        href={phone.href}
+                        className="min-h-11 px-3 py-2 border-2 border-black bg-white hover:bg-[#FFD700] text-black font-mono text-xs sm:text-sm font-bold whitespace-nowrap tabular-nums transition-colors flex items-center justify-between gap-2"
                       >
-                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
-                      </svg>
-                      <span>CALL NOW</span>
-                    </a>
+                        <span>{phone.display}</span>
+                        <span aria-hidden="true" className="text-xs font-black">
+                          ↗
+                        </span>
+                      </a>
+                    ))}
+                  </div>
 
+                  <div className="mt-3 pt-3 border-t border-black/15">
                     <a
-                      href="https://wa.me/917002034353"
+                      href={PRIMARY_WHATSAPP_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="min-h-11 inline-flex items-center justify-center gap-2 border-2 border-black bg-[#00B7EB] text-black hover:bg-[#111114] hover:text-white font-mono text-xs font-black uppercase tracking-wider px-3 py-2 transition-colors"
+                      className="min-h-11 w-full inline-flex items-center justify-center gap-2 border-2 border-black bg-[#00B7EB] text-black hover:bg-[#111114] hover:text-white font-mono text-xs font-black uppercase tracking-wider px-3 py-2 transition-colors"
                     >
                       <svg
                         viewBox="0 0 24 24"
@@ -209,7 +209,7 @@ export default function ContactPage() {
             {/* 2. MAGENTA (#EC008C) EMAIL CARD — Single-line safe at 1024x768 & xl+ */}
             <ScrollReveal delay={80}>
               <a
-                href="mailto:aurorafinearts14@gmail.com"
+                href={`mailto:${PUBLIC_EMAIL}`}
                 data-testid="contact-card-email"
                 className="group block border-2 border-black bg-white shadow-[5px_5px_0_#000] hover:bg-[#111114] hover:text-white transition-colors overflow-hidden min-h-[88px]"
               >
@@ -243,7 +243,7 @@ export default function ContactPage() {
                       EMAIL US
                     </span>
                     <p className="mt-1 text-[13px] sm:text-xl md:text-2xl xl:text-[17px] 2xl:text-xl font-black tracking-tight leading-snug break-normal whitespace-nowrap text-black group-hover:text-white">
-                      aurorafinearts14@gmail.com
+                      {PUBLIC_EMAIL}
                     </p>
                   </div>
 
@@ -260,7 +260,7 @@ export default function ContactPage() {
             {/* 3. YELLOW (#FFD700) BAMUNIMAIDAM PLANT ADDRESS CARD */}
             <ScrollReveal delay={160}>
               <a
-                href="https://maps.google.com/?q=Aurora+Fine+Arts+Press+Complex+Bamunimaidam+Guwahati"
+                href={GBP_MAPS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="contact-card-address"
@@ -298,7 +298,7 @@ export default function ContactPage() {
                     <address className="mt-1 not-italic text-base sm:text-lg font-black leading-snug text-black">
                       Aurora Fine Arts Press Complex
                       <br />
-                      Industrial Estate, Bamunimaidam
+                      Industrial Estate, {LOCALITY}
                       <br />
                       Guwahati, Assam 781021, India
                     </address>

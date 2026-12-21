@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
 import QuoteClient from "@/components/QuoteClient";
+import {
+  FOUNDING_YEAR,
+  GBP_MAPS_URL,
+  LEGACY_YEARS_LABEL,
+  PUBLIC_EMAIL,
+} from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
   title: "Request a Quote",
@@ -145,7 +151,7 @@ export default function QuotePage() {
 
             {/* 2. MAGENTA EMAIL CARD */}
             <a
-              href="mailto:aurorafinearts14@gmail.com"
+              href={`mailto:${PUBLIC_EMAIL}`}
               data-testid="contact-email-link"
               className="group flex items-center gap-3.5 border-2 border-black bg-white p-4 sm:p-5 shadow-[5px_5px_0_#000] hover:bg-[#111114] hover:text-white transition-colors min-h-[76px]"
             >
@@ -176,7 +182,7 @@ export default function QuotePage() {
                   data-testid="contact-email-text"
                   className="mt-0.5 block text-[13px] sm:text-[15px] xl:text-base font-black tracking-tight break-normal text-black group-hover:text-white"
                 >
-                  aurorafinearts14@gmail.com
+                  {PUBLIC_EMAIL}
                 </span>
               </div>
 
@@ -190,7 +196,7 @@ export default function QuotePage() {
 
             {/* 3. YELLOW PLANT ADDRESS CARD */}
             <a
-              href="https://maps.google.com/?q=Aurora+Fine+Arts+Press+Complex+Bamunimaidam+Guwahati"
+              href={GBP_MAPS_URL}
               target="_blank"
               rel="noopener noreferrer"
               data-testid="contact-address-link"
@@ -260,7 +266,7 @@ export default function QuotePage() {
                   <path d="m9 11 3 3L22 4" />
                 </svg>
                 <span className="font-mono text-xs font-bold uppercase tracking-wider text-white">
-                  EST. 1983 &bull; 40+ YEARS &bull; BAMUNIMAIDAM
+                  EST. {FOUNDING_YEAR} &bull; {LEGACY_YEARS_LABEL} YEARS &bull; BAMUNIMAIDAM
                 </span>
               </div>
             </div>
