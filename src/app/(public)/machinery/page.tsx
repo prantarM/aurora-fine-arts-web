@@ -84,6 +84,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
     unitCountBadge: "1 Unit • Flagship",
     name: "KOMORI LITHRONE GL-437 (GL37)",
     machineName: "KOMORI LITHRONE GL-437 (GL37)",
+    alt: "Komori Lithrone GL-437 4-colour A1+ sheetfed offset press operating at Aurora Fine Arts in Guwahati",
     fileName: "10-offset-press-komori-lithrone-gl-437",
     capacity: '1 No. 37" (A1+) 4-Colour Sheetfed Press',
     outputLine: '640 × 940 mm • 15,000 sheets/hr • 4-Colour',
@@ -103,6 +104,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
     unitCountBadge: "2 Units • CPC",
     name: "KOMORI ENTHRONE 429",
     machineName: "KOMORI ENTHRONE 429",
+    alt: "Twin Komori Enthrone 429 4-colour sheetfed offset presses running commercial print jobs in Guwahati",
     fileName: "03-offset-press-komori-enthrone-429",
     capacity: '2 Nos. 29" 4-Colour Sheetfed Presses',
     outputLine: "530 × 750 mm • 26,000 sheets/hr combined",
@@ -121,6 +123,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
     unitCountBadge: "3 × 4-Hi + 2 Mono",
     name: "WEB OFFSET DIVISION (4-HI & MONO UNITS)",
     machineName: "WEB OFFSET DIVISION (4-HI & MONO UNITS)",
+    alt: "4-Hi reel-fed web offset printing line for bulk textbooks and tender jobs at Aurora Fine Arts, Guwahati",
     fileName: "04-offset-press-4hi-web-offset",
     capacity: "3 Nos. 4-Hi + 2 Nos. Mono Web Presses",
     outputLine: "Continuous Reel-Fed • 4-Colour & Mono",
@@ -139,6 +142,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
     unitCountBadge: "2 Sakurai + 1 Heidelberg",
     name: "SAKURAI & HEIDELBERG SINGLE-COLOUR FLEET",
     machineName: "SAKURAI & HEIDELBERG SINGLE-COLOUR FLEET",
+    alt: "Sakurai and Heidelberg Double Demy single-colour offset presses for book interiors at Aurora Fine Arts in Guwahati",
     fileName: "05-offset-press-sakurai-scol-d-demy",
     capacity: "2 Nos. Double Demy Sakurai + 1 No. Heidelberg",
     outputLine: "Double Demy • Single-Colour Precision",
@@ -157,6 +161,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
     unitCountBadge: "1 Unit • Short-Run",
     name: "KONICA MINOLTA C1060 DIGITAL PRESS",
     machineName: "KONICA MINOLTA C1060 DIGITAL PRESS",
+    alt: "Konica Minolta Bizhub Press C1060 colour digital press for short-run commercial printing in Guwahati",
     fileName: "11-digital-press-konica-minolta",
     capacity: "1 No. Bizhub Press C1060",
     outputLine: "Up to 300+ GSM • Full Colour Digital",
@@ -175,6 +180,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
     unitCountBadge: "2 CTP + Auto Platesetter",
     name: "THERMOSTAR T9 THERMAL CTP PRE-PRESS",
     machineName: "THERMOSTAR T9 THERMAL CTP PRE-PRESS",
+    alt: "Thermostar T9 thermal CTP platesetter and pre-press processor at Aurora Fine Arts in Bamunimaidam, Guwahati",
     fileName: "01-pre-press-thermostar-ctp",
     capacity: "2 Nos. T9 CTP + 2 Processors + 1 Auto Platesetter",
     outputLine: "Thermal Plate Imaging • CIP4 Ink Presets",
@@ -194,6 +200,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
     unitCountBadge: "3 Polar + Fuji + HPM",
     name: "POLAR 92 EM, FUJI & HPM CUTTING LINE",
     machineName: "POLAR 92 EM, FUJI & HPM CUTTING LINE",
+    alt: "Polar 92 EM programmable guillotine and trimming line in the Aurora Fine Arts bindery in Guwahati",
     fileName: "07-bindery-3-knife-trimmer",
     capacity: "3 Nos. Polar 92 EM + 1 Fuji Auto + HPM Fleet",
     outputLine: "920 mm Programmable Guillotine Trimming",
@@ -213,6 +220,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
     unitCountBadge: "2 × 6-Clamp + Single",
     name: "WELBOUND AUTOMATED PERFECT BINDING LINE",
     machineName: "WELBOUND AUTOMATED PERFECT BINDING LINE",
+    alt: "Welbound 6-clamp automated perfect binding machine binding bulk books at Aurora Fine Arts, Guwahati",
     fileName: "06-bindery-6-1-clamp-perfect-binder",
     capacity: "2 Nos. 6-Clamp Welbound + Single-Clamp Units",
     outputLine: "High-Speed Spine Milling & EVA Gluing",
@@ -232,6 +240,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
     unitCountBadge: "2 Laminators + 1 UV",
     name: "HY-TEK LAMINATION & UV DRIP-OFF SUITE",
     machineName: "HY-TEK LAMINATION & UV DRIP-OFF SUITE",
+    alt: "Hy-Tek thermal lamination and UV drip-off coating equipment inside the finishing floor in Guwahati",
     fileName: "02-pre-press-technova-violet-ctp",
     capacity: "2 Nos. Hy-Tek Laminators + 1 UV Drip-Off Coater",
     outputLine: "Thermal Film + Spot & Textured UV",
@@ -251,6 +260,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
     unitCountBadge: "2 Imported Folders",
     name: "IMPORTED AUTO PAPER FOLDING LINE",
     machineName: "IMPORTED AUTO PAPER FOLDING LINE",
+    alt: "Automated suction-fed paper folding machine preparing book signatures at Aurora Fine Arts in Guwahati",
     fileName: "08-bindery-auto-paper-folding",
     capacity: "2 Nos. Imported Auto Paper Folders",
     outputLine: "8, 16 & 32-Page Book Signatures",
@@ -270,6 +280,7 @@ export const MACHINERY_INVENTORY: MachineryItem[] = [
     unitCountBadge: "Complete Case Line",
     name: "HARDCOVER CASE MAKER & BOOKBINDING LINE",
     machineName: "HARDCOVER CASE MAKER & BOOKBINDING LINE",
+    alt: "Hardcover case-making and Smyth-sewn bookbinding line at Aurora Fine Arts pressroom in Guwahati",
     fileName: "09-bindery-hard-case-binder",
     capacity: "Case Maker + Autoprint Creaser + Die-Punching",
     outputLine: "Hardbound Books, Creasing & Die-Cutting",
@@ -443,7 +454,7 @@ export default function MachineryPage() {
                           "/images/machinery/10-offset-press-komori-lithrone-gl-437"
                         }
                         has1200={flagshipMachine.has1200 ?? true}
-                        alt={flagshipMachine.name}
+                        alt={flagshipMachine.alt || flagshipMachine.name}
                         priority
                         sizes="(max-width: 768px) 100vw, (max-width: 1024px) 58vw, 39vw"
                         className="w-full h-full object-cover object-center smooth-gpu-filter"
@@ -544,7 +555,7 @@ export default function MachineryPage() {
                           <ResponsiveImage
                             basePath={machine.imageUrl || ""}
                             has1200={Boolean(machine.has1200)}
-                            alt={displayName}
+                            alt={machine.alt || displayName}
                             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                             className="w-full h-full object-cover object-center smooth-gpu-filter"
                           />

@@ -3,6 +3,7 @@ import { SITE_URL } from "@/lib/siteConfig";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date("2026-12-21");
+  const batch2bLastModified = new Date("2026-12-24");
 
   return [
     {
@@ -16,6 +17,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${SITE_URL}/services`,
       lastModified,
+    },
+    {
+      url: `${SITE_URL}/services/offset-printing-guwahati`,
+      lastModified: batch2bLastModified,
+    },
+    {
+      url: `${SITE_URL}/services/book-printing-binding`,
+      lastModified: batch2bLastModified,
+    },
+    {
+      url: `${SITE_URL}/services/packaging-mono-carton-printing`,
+      lastModified: batch2bLastModified,
+    },
+    {
+      url: `${SITE_URL}/services/commercial-calendar-brochure-printing`,
+      lastModified: batch2bLastModified,
+    },
+    {
+      url: `${SITE_URL}/services/government-institutional-printing`,
+      lastModified: batch2bLastModified,
     },
     {
       url: `${SITE_URL}/machinery`,

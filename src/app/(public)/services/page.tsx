@@ -2,19 +2,22 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ResponsiveImage from "@/components/ResponsiveImage";
 import ScrollReveal from "@/components/ScrollReveal";
+import GeoPlantFactsPanel from "@/components/GeoPlantFactsPanel";
+import { DEDICATED_SERVICE_LINKS, NORTHEAST_AREA_SERVED } from "@/data/geoAndServices";
 import { SITE_URL } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
-  title: "Manufacturing Services",
+  title: "Commercial Offset, Book & Bulk Printing Services in Guwahati",
   description:
-    "Commercial offset, web, digital, and automated bindery printing services manufactured in-house at Aurora Fine Arts, Bamunimaidam, Guwahati.",
+    "Commercial offset, bookbinding, mono-carton packaging, calendars, brochures, and government tender printing manufactured in-house at Aurora Fine Arts, Bamunimaidam, Guwahati since 1992.",
   alternates: {
     canonical: "/services",
   },
   openGraph: {
-    title: "Manufacturing Services | Aurora Fine Arts",
+    title:
+      "Commercial Offset, Book & Bulk Printing Services in Guwahati | Aurora Fine Arts",
     description:
-      "High-volume offset, web, digital, and automated bindery manufacturing services in Bamunimaidam, Guwahati.",
+      "Commercial offset, bookbinding, mono-carton packaging, calendars, brochures, and bulk institutional printing at our Bamunimaidam, Guwahati plant since 1992.",
     url: "/services",
     type: "website",
   },
@@ -37,6 +40,7 @@ export interface ServiceCardItem {
   priority: boolean;
   sizes: string;
   inquireHref: string;
+  detailHref?: string;
 }
 
 export const CORE_MANUFACTURING_SERVICES: ServiceCardItem[] = [
@@ -45,6 +49,7 @@ export const CORE_MANUFACTURING_SERVICES: ServiceCardItem[] = [
     code: "01",
     label: "CALENDARS & PLANNERS",
     title: "PREMIUM CALENDARS",
+    alt: "Multi-sheet corporate wall calendars and wire-o desk planners printed at Aurora Fine Arts in Guwahati",
     description:
       "Multi-sheet wall calendars, wire-o desk planners, and corporate datebooks with crisp offset color.",
     specs: ["SPOT UV", "WIRE-O & WALL", "BULK RUNS"],
@@ -57,12 +62,14 @@ export const CORE_MANUFACTURING_SERVICES: ServiceCardItem[] = [
     priority: true,
     sizes: "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw",
     inquireHref: `/quote?service=${encodeURIComponent("PREMIUM CALENDARS")}`,
+    detailHref: "/services/commercial-calendar-brochure-printing",
   },
   {
     _id: "service-02",
     code: "02",
     label: "MARKETING & CARDS",
     title: "BROCHURES, LEAFLETS & CARDS",
+    alt: "Multi-fold brochures, leaflets and foil-stamped greeting cards printed at Aurora Fine Arts in Guwahati",
     description:
       "Corporate brochures, multi-fold leaflets, lookbooks, and foil-stamped greeting suites.",
     specs: ["MULTI-FOLD", "FOIL STAMPING", "ART PAPER"],
@@ -75,12 +82,14 @@ export const CORE_MANUFACTURING_SERVICES: ServiceCardItem[] = [
     priority: false,
     sizes: "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw",
     inquireHref: `/quote?service=${encodeURIComponent("BROCHURES, LEAFLETS & CARDS")}`,
+    detailHref: "/services/commercial-calendar-brochure-printing",
   },
   {
     _id: "service-03",
     code: "03",
     label: "BOOK PUBLISHING",
     title: "FINE BOOKS & MONOGRAPHS",
+    alt: "Smyth-sewn hardcover books and perfect-bound monographs bound at Aurora Fine Arts in Guwahati",
     description:
       "Hardcover case-bound volumes, Smyth-sewn archival editions, and perfect-bound trade books.",
     specs: ["SMYTH-SEWN", "HARDCOVER", "6-CLAMP BIND"],
@@ -93,13 +102,14 @@ export const CORE_MANUFACTURING_SERVICES: ServiceCardItem[] = [
     priority: false,
     sizes: "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw",
     inquireHref: `/quote?service=${encodeURIComponent("FINE BOOKS & MONOGRAPHS")}`,
+    detailHref: "/services/book-printing-binding",
   },
   {
     _id: "service-04",
     code: "04",
     label: "LARGE FORMAT & POS",
     title: "POSTERS, BANNERS & POS DISPLAYS",
-    alt: "Large-Format A1+ Posters, Promotional Banners and Point-of-Sale Displays at Aurora Fine Arts",
+    alt: "Large-format A1+ posters, banners and point-of-sale displays printed on the Komori GL-437 in Guwahati",
     description:
       "37-inch A1+ posters, wall charts, retail danglers, and heavy-board point-of-sale displays.",
     specs: ['37" A1+ FORMAT', "HEAVY BOARD", "SPOT UV"],
@@ -112,12 +122,14 @@ export const CORE_MANUFACTURING_SERVICES: ServiceCardItem[] = [
     priority: false,
     sizes: "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw",
     inquireHref: `/quote?service=${encodeURIComponent("POSTERS, BANNERS & POS DISPLAYS")}`,
+    detailHref: "/services/offset-printing-guwahati",
   },
   {
     _id: "service-05",
     code: "05",
     label: "CORPORATE PRINT",
     title: "BUSINESS STATIONERY",
+    alt: "Corporate letterheads, NCR invoice books and custom folders printed at Aurora Fine Arts in Guwahati",
     description:
       "Executive letterheads, custom envelopes, multi-part NCR invoice books, and presentation folders.",
     specs: ["LETTERHEADS", "NCR BOOKS", "CUSTOM FOLDERS"],
@@ -130,12 +142,14 @@ export const CORE_MANUFACTURING_SERVICES: ServiceCardItem[] = [
     priority: false,
     sizes: "(max-width: 768px) 100vw, 50vw",
     inquireHref: `/quote?service=${encodeURIComponent("BUSINESS STATIONERY")}`,
+    detailHref: "/services/offset-printing-guwahati",
   },
   {
     _id: "service-06",
     code: "06",
     label: "BULK PUBLICATIONS",
     title: "MAGAZINES, TEXTBOOKS & BULK RUNS",
+    alt: "High-volume textbooks, magazines and government tender publications printed at Aurora Fine Arts in Guwahati",
     description:
       "High-circulation magazines, academic textbooks, annual reports, and government tender printing.",
     specs: ["4-HI WEB OFFSET", '37" SHEETFED', "HIGH VOLUME"],
@@ -148,6 +162,7 @@ export const CORE_MANUFACTURING_SERVICES: ServiceCardItem[] = [
     priority: false,
     sizes: "(max-width: 768px) 100vw, 50vw",
     inquireHref: `/quote?service=${encodeURIComponent("MAGAZINES, TEXTBOOKS & BULK PUBLICATIONS")}`,
+    detailHref: "/services/government-institutional-printing",
   },
 ];
 
@@ -192,7 +207,7 @@ export const EXTENDED_CAPABILITIES: ExtendedCapabilitySpec[] = [
     code: "FINISHING",
     accentColor: "#111114",
     badgeClass: "bg-[#111114] text-white",
-    title: "BESPOKE SURFACE FINISHING",
+    title: "CUSTOM SURFACE FINISHING",
     description:
       "Drip-off textured UV, spot gloss UV, thermal matte or gloss lamination, hot foil, and embossing.",
     pills: ["DRIP-OFF & SPOT UV", "THERMAL LAMINATION", "EMBOSS & FOIL"],
@@ -255,14 +270,22 @@ function ServiceCard({ service }: { service: ServiceCardItem }) {
           </ul>
         </div>
 
-        <div className="pt-4 border-t border-black/15 mt-auto">
+        <div className="pt-4 border-t border-black/15 mt-auto flex flex-wrap items-center gap-2">
           <Link
             href={service.inquireHref}
-            className="min-h-11 w-full inline-flex items-center justify-center gap-2 border-2 border-black bg-[#FFD700] text-black hover:bg-[#111114] hover:text-white font-mono text-xs font-black uppercase tracking-wider px-4 py-2.5 shadow-[3px_3px_0_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-colors"
+            className="min-h-11 flex-1 inline-flex items-center justify-center gap-1.5 border-2 border-black bg-[#FFD700] text-black hover:bg-[#111114] hover:text-white font-mono text-xs font-black uppercase tracking-wider px-3 py-2.5 shadow-[3px_3px_0_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-colors whitespace-nowrap"
           >
             <span>GET A QUOTE</span>
             <span aria-hidden="true">&rarr;</span>
           </Link>
+          {service.detailHref && (
+            <Link
+              href={service.detailHref}
+              className="min-h-11 flex-1 inline-flex items-center justify-center border-2 border-black bg-white text-black hover:bg-[#111114] hover:text-white font-mono text-xs font-bold uppercase tracking-wider px-3 py-2.5 transition-colors whitespace-nowrap"
+            >
+              <span>VIEW DETAILS</span>
+            </Link>
+          )}
         </div>
       </div>
     </article>
@@ -285,29 +308,30 @@ export default function ServicesPage() {
           {
             "@type": "ListItem",
             position: 2,
-            name: "Manufacturing Services",
+            name: "Commercial Printing Services",
             item: `${SITE_URL}/services`,
           },
         ],
       },
       {
         "@type": "Service",
-        name: "Commercial Offset, Web, Digital Printing & Fine Bookbinding",
+        name: "Commercial Offset, Book & Bulk Printing Services in Guwahati",
         serviceType: "Commercial Print Manufacturing",
         url: `${SITE_URL}/services`,
         provider: {
           "@id": `${SITE_URL}/#organization`,
         },
-        areaServed: ["Guwahati", "Assam", "Northeast India"],
+        areaServed: [...NORTHEAST_AREA_SERVED],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: "Core Manufacturing Services",
-          itemListElement: CORE_MANUFACTURING_SERVICES.map((s) => ({
+          name: "Dedicated Print Manufacturing Lines",
+          itemListElement: DEDICATED_SERVICE_LINKS.map((s) => ({
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
               name: s.title,
-              description: s.description,
+              description: s.shortDesc,
+              url: `${SITE_URL}${s.href}`,
             },
           })),
         },
@@ -336,12 +360,13 @@ export default function ServicesPage() {
 
           <div className="p-5 sm:p-8 md:p-10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-5">
             <div>
-              <h1 className="text-3xl sm:text-5xl md:text-6xl font-black uppercase tracking-tighter leading-none text-black mb-2">
-                MANUFACTURING SERVICES
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tighter leading-[0.98] text-black mb-2">
+                Commercial Offset, Book &amp; Bulk Printing Services in Guwahati
               </h1>
               <p className="text-sm sm:text-base md:text-lg font-medium text-neutral-700 max-w-2xl leading-snug">
-                Commercial offset, web, digital, and fine binding—produced
-                completely in-house at our Bamunimaidam plant.
+                Commercial offset, web, digital, packaging, and automated
+                bookbinding produced completely in-house at our Bamunimaidam,
+                Guwahati plant since 1992.
               </p>
             </div>
 
@@ -362,6 +387,16 @@ export default function ServicesPage() {
             </div>
           </div>
         </header>
+
+        {/* Upper GEO Plant Facts, Press Spec Table & 5 Dedicated Service Links */}
+        <GeoPlantFactsPanel
+          variant="services"
+          showSummary
+          showSpecTable
+          showServiceLinks
+          showQa={false}
+          className="mb-8"
+        />
 
         {/* Balanced 6-Card Core Services Grid (md:grid-cols-2 xl:grid-cols-4, zero row-span-2 distortion) */}
         <section
@@ -398,7 +433,7 @@ export default function ServicesPage() {
                 </h2>
                 <p className="text-sm font-medium text-neutral-700 mt-1 max-w-2xl">
                   Need a custom sheet size, board thickness, or specialty finish?
-                  Our Bamunimaidam plant handles bespoke commercial specs in-house.
+                  Our Bamunimaidam plant handles custom commercial specs in-house.
                 </p>
               </div>
 
@@ -452,6 +487,17 @@ export default function ServicesPage() {
               ))}
             </div>
           </section>
+        </ScrollReveal>
+
+        {/* Visible B2B Buyer Questions (Semantic HTML Only, No FAQPage Schema) */}
+        <ScrollReveal className="mt-8 sm:mt-10">
+          <GeoPlantFactsPanel
+            variant="services"
+            showSummary={false}
+            showSpecTable={false}
+            showServiceLinks={false}
+            showQa
+          />
         </ScrollReveal>
       </div>
     </div>

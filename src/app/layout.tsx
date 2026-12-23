@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s | Aurora Fine Arts",
   },
   description:
-    "Northeast India's premier B2B offset, web, and commercial print manufacturer since 1992.",
+    "Commercial B2B offset, web, and book printing manufacturer in Bamunimaidam, Guwahati serving Assam and Northeast India since 1992.",
   openGraph: {
     siteName: SITE_NAME,
     type: "website",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: OG_IMAGE_PATH,
-        alt: "Aurora Fine Arts — Industrial Offset, Web & Commercial Printing in Bamunimaidam, Guwahati",
+        alt: "Aurora Fine Arts: Commercial Offset, Web & Book Printing Press in Bamunimaidam, Guwahati",
       },
     ],
   },
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Aurora Fine Arts | Industrial Offset, Web & Commercial Printing",
     description:
-      "Northeast India's premier B2B offset, web, and commercial print manufacturer since 1992.",
+      "Commercial B2B offset, web, and book printing manufacturer in Bamunimaidam, Guwahati serving Assam and Northeast India since 1992.",
     images: [OG_IMAGE_PATH],
   },
   icons: {
@@ -62,6 +62,7 @@ const jsonLd = {
       logo: `${SITE_URL}/logo.svg`,
       image: `${SITE_URL}${OG_IMAGE_PATH}`,
       foundingDate: String(FOUNDING_YEAR),
+      priceRange: "₹₹",
       email: PUBLIC_EMAIL,
       telephone: PHONE_NUMBERS.map((p) => p.display),
       hasMap: GBP_MAPS_URL,

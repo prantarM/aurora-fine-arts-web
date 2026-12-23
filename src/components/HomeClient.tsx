@@ -6,6 +6,7 @@ import WhyChooseUs from "./WhyChooseUs";
 import HeroVideo from "./HeroVideo";
 import ScrollReveal from "./ScrollReveal";
 import GoogleReviewsSection from "./GoogleReviewsSection";
+import PrintShowcaseRail from "./PrintShowcaseRail";
 
 export interface HomeHeroData {
   headline: string;
@@ -19,6 +20,7 @@ export interface HomeServiceItem {
   description: string;
   icon?: string;
   badge?: string;
+  alt?: string;
   image?: string;
   hoverImageUrl?: string;
   has1200?: boolean;
@@ -47,6 +49,7 @@ export interface HomeProductItem {
   imageUrl: string;
   has1200?: boolean;
   accentColor?: string;
+  href?: string;
 }
 
 const TICKER_ITEMS = [
@@ -61,32 +64,35 @@ const CORE_CAPABILITY_FALLBACKS: HomeServiceItem[] = [
   {
     title: "OFFSET PRINTING",
     badge: "OFFSET",
+    alt: "Komori sheetfed offset printing press operating at Aurora Fine Arts in Guwahati",
     description:
       "High-volume sheetfed and web offset with crisp color fidelity at industrial scale.",
     image: "/images/home/01-offset-printing",
     has1200: true,
     accentColor: "#00B7EB",
-    href: "/services",
+    href: "/services/offset-printing-guwahati",
   },
   {
     title: "COMMERCIAL & BULK PRINT",
     badge: "COMMERCIAL",
+    alt: "Bulk commercial print production of calendars and brochures at Aurora Fine Arts in Guwahati",
     description:
       "Calendars, brochures, periodicals, catalogs, and institutional print runs.",
     image: "/images/home/02-commercial-bulk-print",
     has1200: false,
     accentColor: "#EC008C",
-    href: "/services",
+    href: "/services/commercial-calendar-brochure-printing",
   },
   {
     title: "FINE BINDING",
     badge: "BINDERY",
+    alt: "Automated bookbinding and hardcover finishing line at Aurora Fine Arts in Guwahati",
     description:
       "Smyth sewing, automated perfect binding, foil stamping, and hardcover finishing.",
     image: "/images/home/03-fine-binding",
     has1200: false,
     accentColor: "#FFD700",
-    href: "/services",
+    href: "/services/book-printing-binding",
   },
 ];
 
@@ -118,7 +124,7 @@ export default function HomeClient({
   return (
     <div className="min-h-screen text-black p-2 sm:p-4 md:p-6 lg:p-8 overflow-x-clip">
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-5 md:gap-6 lg:gap-8 max-w-[1800px] mx-auto pb-8">
-        {/* HERO SECTION — Immediately visible above the fold for instant LCP */}
+        {/* HERO SECTION - Immediately visible above the fold for instant LCP */}
         <section className="col-span-1 md:col-span-2 xl:col-span-12 relative w-full min-w-0 overflow-hidden border-2 border-black bg-[#111114] shadow-[6px_6px_0_#000] flex flex-col [contain:content]">
           {/* 4-Color CMYK Registration Top Accent Bar */}
           <div
@@ -150,10 +156,10 @@ export default function HomeClient({
                   <span className="w-2 h-2 rounded-full bg-[#FFD700]" />
                   <span className="w-2 h-2 rounded-full bg-white" />
                 </span>
-                <span>100% IN-HOUSE PRINT MANUFACTURING</span>
+                <span>AURORA FINE ARTS &bull; IN-HOUSE PRINT PLANT, GUWAHATI</span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[5.5rem] font-black uppercase tracking-tighter leading-[0.94] text-white mb-4 md:mb-5 drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[4.25rem] font-black uppercase tracking-tighter leading-[0.95] text-white mb-4 md:mb-5 drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
                 {hero.headline}
               </h1>
 
@@ -180,7 +186,7 @@ export default function HomeClient({
           </div>
         </section>
 
-        {/* INDUSTRIAL CAPABILITIES TICKER — Pure GPU CSS Marquee */}
+        {/* INDUSTRIAL CAPABILITIES TICKER - Pure GPU CSS Marquee */}
         <div
           aria-label="Industrial Manufacturing Capabilities"
           className="col-span-1 md:col-span-2 xl:col-span-12 w-full min-w-0 border-2 border-black bg-[#111114] text-white overflow-hidden py-3 lg:py-4 [contain:content]"
@@ -218,10 +224,10 @@ export default function HomeClient({
         {/* OUR PRINTING SERVICES SHOWCASE */}
         <section
           aria-label="Our Printing Services"
-          className="col-span-1 md:col-span-2 xl:col-span-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 items-stretch"
+          className="col-span-1 md:col-span-2 xl:col-span-12 grid grid-cols-1 lg:grid-cols-4 gap-5 lg:gap-6 items-stretch"
         >
           {/* Intro Card */}
-          <ScrollReveal className="flex">
+          <ScrollReveal className="lg:col-span-1 flex">
             <div className="w-full bg-white border-2 border-black shadow-[5px_5px_0_#000] flex flex-col justify-between overflow-hidden min-w-0">
               <div
                 className="grid grid-cols-4 h-1.5 border-b border-black/15 shrink-0"
@@ -253,7 +259,7 @@ export default function HomeClient({
                     className="min-h-11 w-full inline-flex items-center justify-center gap-2 border-2 border-black bg-[#FFD700] text-black hover:bg-[#00B7EB] hover:text-black font-mono text-xs font-black uppercase tracking-wider px-4 py-2.5 shadow-[3px_3px_0_#000] transition-colors"
                   >
                     <span>GET A QUOTE</span>
-                    <span aria-hidden="true">&rarr;</span>
+                    <span aria-hidden="true">-&gt;</span>
                   </Link>
                   <Link
                     href="/services"
@@ -266,182 +272,153 @@ export default function HomeClient({
             </div>
           </ScrollReveal>
 
-          {/* 3 Featured Product Cards with Resting CMYK Bars & Pills */}
-          {products.slice(0, 3).map((product, idx) => {
-            const cmykColors = ["#00B7EB", "#EC008C", "#FFD700"];
-            const accentHex =
-              product.accentColor || cmykColors[idx % cmykColors.length];
-            const pillClass = getAccentBadgeClass(accentHex);
-            const fallbackCategories = ["OFFSET", "FINISHING", "BINDERY"];
-            const categoryLabel =
-              product.category ||
-              fallbackCategories[idx % fallbackCategories.length];
-
-            return (
-              <ScrollReveal
-                key={product._id || idx}
-                delay={idx * 80}
-                className="flex"
-              >
-                <article className="w-full bg-white border-2 border-black shadow-[5px_5px_0_#000] flex flex-col overflow-hidden group hover-cmyk min-w-0">
-                  {/* Solid 6px Resting CMYK Top Bar */}
-                  <div
-                    aria-hidden="true"
-                    className="h-1.5 w-full shrink-0"
-                    style={{ backgroundColor: accentHex }}
-                  />
-
-                  {/* Product Photo */}
-                  <div className="relative h-52 sm:h-56 overflow-hidden bg-[#EDEDEA] border-b border-black/15 [contain:content]">
-                    <div className="w-full h-full smooth-gpu-zoom">
-                      <ResponsiveImage
-                        basePath={product.imageUrl}
-                        has1200={Boolean(product.has1200)}
-                        alt={product.alt || product.title}
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                        className="w-full h-full object-cover object-center smooth-gpu-filter"
-                      />
-                    </div>
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-20 group-hover:mix-blend-multiply transition-opacity duration-300 ease-out"
-                      style={{ backgroundColor: accentHex }}
-                    />
-                  </div>
-
-                  {/* Crisp White Card Body */}
-                  <div className="p-5 flex flex-col justify-between flex-1 gap-4">
-                    <div>
-                      <span
-                        className={`inline-block border border-black font-mono text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 mb-3 ${pillClass}`}
-                      >
-                        {categoryLabel}
-                      </span>
-                      <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight leading-tight text-black mb-1.5">
-                        {product.title}
-                      </h3>
-                      {product.shortDescription && (
-                        <p className="text-sm font-medium text-neutral-700 leading-snug">
-                          {product.shortDescription}
-                        </p>
-                      )}
-                    </div>
-
-                    <div className="pt-3.5 border-t border-black/15">
-                      <Link
-                        href={`/quote?service=${encodeURIComponent(product.title)}`}
-                        className="min-h-11 w-full inline-flex items-center justify-center gap-2 border-2 border-black bg-white text-black hover:bg-[#FFD700] hover:text-black font-mono text-xs font-bold uppercase tracking-wider px-3 py-2 shadow-[2px_2px_0_#000] transition-colors"
-                      >
-                        <span>GET A QUOTE</span>
-                        <span aria-hidden="true">&rarr;</span>
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-              </ScrollReveal>
-            );
-          })}
+          {/* Auto-Cycling Print Showcase Rail */}
+          <div className="lg:col-span-3 flex flex-col min-w-0">
+            <PrintShowcaseRail initialProducts={products} />
+          </div>
         </section>
 
-        {/* CORE CAPABILITIES (3-CARD EDITORIAL GRID) */}
+        {/* CORE PRODUCTION LINES (DARK INK FULL-WIDTH BAND) */}
         <section
           aria-label="Core Manufacturing Capabilities"
-          className="col-span-1 md:col-span-2 xl:col-span-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 items-stretch"
+          className="col-span-1 md:col-span-2 xl:col-span-12 bg-[#111114] text-white border-2 border-black shadow-[6px_6px_0_#000] overflow-hidden"
         >
-          {capabilityList.map((service, index) => {
-            const fallback =
-              CORE_CAPABILITY_FALLBACKS[
-                index % CORE_CAPABILITY_FALLBACKS.length
-              ];
-            const card = {
-              _id: service._id || `capability-${index + 1}`,
-              title: service.title || fallback.title,
-              badge: service.badge || service.icon || fallback.badge || "",
-              description: service.description || fallback.description,
-              image: service.image || fallback.image || "",
-              has1200: service.has1200 ?? Boolean(fallback.has1200),
-              accentColor:
-                service.accentColor || fallback.accentColor || "#00B7EB",
-              href: service.href || fallback.href || "/services",
-            };
+          {/* 4-Color CMYK Accent Bar */}
+          <div
+            className="grid grid-cols-4 h-2 border-b border-white/15"
+            aria-hidden="true"
+          >
+            <div className="bg-[#00B7EB]" />
+            <div className="bg-[#EC008C]" />
+            <div className="bg-[#FFD700]" />
+            <div className="bg-[#27272A]" />
+          </div>
 
-            const pillClass = getAccentBadgeClass(card.accentColor);
-            const responsiveColSpan =
-              index === 2
-                ? "md:col-span-2 lg:col-span-1"
-                : "md:col-span-1 lg:col-span-1";
+          {/* Consolidated Header + CTA Group */}
+          <div className="p-5 sm:p-6 md:p-8 lg:p-10 border-b border-white/15 flex flex-col xl:flex-row xl:items-center justify-between gap-5">
+            <div className="max-w-2xl">
+              <span className="inline-block border border-white/30 bg-white/10 text-white font-mono text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 mb-3">
+                IN-HOUSE PRODUCTION LINES
+              </span>
+              <h2 className="text-3xl sm:text-4xl xl:text-5xl font-black uppercase tracking-tighter leading-[0.95] text-white mb-2.5">
+                CORE PRODUCTION LINES
+              </h2>
+              <p className="text-sm sm:text-base font-medium text-neutral-300 leading-snug">
+                Offset presses, commercial bulk runs, and automated bookbinding
+                manufactured under one roof.
+              </p>
+            </div>
 
-            return (
-              <ScrollReveal
-                key={card._id}
-                delay={index * 80}
-                className={`${responsiveColSpan} flex`}
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <Link
+                href="/quote"
+                className="min-h-11 inline-flex items-center justify-center gap-2 border-2 border-black bg-[#FFD700] text-black hover:bg-[#00B7EB] hover:text-black px-5 py-2.5 font-mono text-xs sm:text-sm font-black uppercase tracking-wider shadow-[3px_3px_0_#000] transition-colors whitespace-nowrap"
               >
-                <article className="w-full bg-white border-2 border-black shadow-[5px_5px_0_#000] flex flex-col overflow-hidden group min-w-0">
-                  {/* Solid 6px Resting CMYK Top Bar */}
-                  <div
-                    aria-hidden="true"
-                    className="h-1.5 w-full shrink-0"
-                    style={{ backgroundColor: card.accentColor }}
-                  />
+                <span>GET A QUOTE</span>
+                <span aria-hidden="true">-&gt;</span>
+              </Link>
+              <Link
+                href="/services"
+                className="min-h-11 inline-flex items-center justify-center border-2 border-white bg-transparent text-white hover:bg-white hover:text-black px-5 py-2.5 font-mono text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors whitespace-nowrap"
+              >
+                <span>VIEW ALL 5 SERVICES</span>
+              </Link>
+            </div>
+          </div>
 
-                  {/* Unobstructed Machinery Action Photography */}
-                  <div className="relative h-56 sm:h-64 overflow-hidden bg-[#EDEDEA] border-b border-black/15 [contain:content]">
-                    <div className="relative w-full h-full smooth-gpu-zoom">
-                      <ResponsiveImage
-                        basePath={card.image}
-                        has1200={card.has1200}
-                        alt={card.title}
-                        sizes={
-                          index === 2
-                            ? "(max-width: 1024px) 100vw, 33vw"
-                            : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        }
-                        className="w-full h-full object-cover object-center smooth-gpu-filter"
-                      />
-                    </div>
+          {/* Mobile Horizontal Snap Rail / Desktop 3-Column Grid */}
+          <div className="p-4 sm:p-6 md:p-8 lg:p-10">
+            <p className="md:hidden font-mono text-[11px] font-bold uppercase tracking-wider text-neutral-300 mb-3">
+              SWIPE TO EXPLORE -&gt;
+            </p>
+
+            <div className="flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-4 lg:gap-6 pb-3 md:pb-0 -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden items-stretch">
+              {capabilityList.map((service, index) => {
+                const fallback =
+                  CORE_CAPABILITY_FALLBACKS[
+                    index % CORE_CAPABILITY_FALLBACKS.length
+                  ];
+                const card = {
+                  _id: service._id || `capability-${index + 1}`,
+                  title: service.title || fallback.title,
+                  badge: service.badge || service.icon || fallback.badge || "",
+                  alt:
+                    service.alt ||
+                    fallback.alt ||
+                    service.title ||
+                    fallback.title,
+                  description: service.description || fallback.description,
+                  image: service.image || fallback.image || "",
+                  has1200: service.has1200 ?? Boolean(fallback.has1200),
+                  accentColor:
+                    service.accentColor || fallback.accentColor || "#00B7EB",
+                  href: service.href || fallback.href || "/services",
+                };
+
+                const pillClass = getAccentBadgeClass(card.accentColor);
+
+                return (
+                  <Link
+                    key={card._id}
+                    href={card.href}
+                    className="w-[82vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none bg-[#1B1B20] border-2 border-white/20 hover:border-white flex flex-col overflow-hidden group min-w-0 transition-colors"
+                  >
+                    {/* Solid 6px Resting CMYK Top Bar */}
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 opacity-0 group-hover:opacity-20 group-hover:mix-blend-multiply transition-opacity duration-300 ease-out pointer-events-none"
+                      className="h-1.5 w-full shrink-0"
                       style={{ backgroundColor: card.accentColor }}
                     />
-                  </div>
 
-                  {/* Crisp White Card Body Lifting off Warm Paper */}
-                  <div className="p-5 sm:p-6 flex flex-col justify-between flex-1 gap-5">
-                    <div>
-                      <span
-                        className={`inline-block border border-black px-2.5 py-0.5 text-[11px] font-mono font-bold uppercase tracking-wider mb-3 ${pillClass}`}
-                      >
-                        {card.badge}
-                      </span>
-                      <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight leading-tight text-black mb-2">
-                        {card.title}
-                      </h3>
-                      <p className="text-sm font-medium text-neutral-700 leading-relaxed">
-                        {card.description}
-                      </p>
+                    {/* Fixed Aspect-Ratio Machinery Photography */}
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#111114] border-b border-white/15 [contain:content]">
+                      <div className="relative w-full h-full smooth-gpu-zoom">
+                        <ResponsiveImage
+                          basePath={card.image}
+                          has1200={card.has1200}
+                          alt={card.alt}
+                          sizes={
+                            index === 2
+                              ? "(max-width: 768px) 82vw, 33vw"
+                              : "(max-width: 768px) 82vw, 33vw"
+                          }
+                          className="w-full h-full object-cover object-center smooth-gpu-filter"
+                        />
+                      </div>
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 opacity-0 group-hover:opacity-20 group-hover:mix-blend-multiply transition-opacity duration-300 ease-out pointer-events-none"
+                        style={{ backgroundColor: card.accentColor }}
+                      />
                     </div>
 
-                    <div className="pt-4 border-t border-black/15 flex flex-wrap items-center gap-2.5">
-                      <Link
-                        href={`/quote?service=${encodeURIComponent(card.title)}`}
-                        className="min-h-11 flex-1 inline-flex items-center justify-center border-2 border-black bg-[#FFD700] text-black hover:bg-[#00B7EB] hover:text-black px-3.5 py-2 text-xs font-mono font-black uppercase tracking-wider whitespace-nowrap shadow-[3px_3px_0_#000] transition-colors"
-                      >
-                        GET A QUOTE
-                      </Link>
-                      <Link
-                        href={card.href}
-                        className="min-h-11 flex-1 inline-flex items-center justify-center border-2 border-black bg-white text-black hover:bg-[#111114] hover:text-white px-3.5 py-2 text-xs font-mono font-bold uppercase tracking-wider whitespace-nowrap transition-colors"
-                      >
-                        VIEW SPECS
-                      </Link>
+                    {/* Dark Card Body */}
+                    <div className="p-5 sm:p-6 flex flex-col justify-between flex-1 gap-5">
+                      <div>
+                        <span
+                          className={`inline-block border border-black px-2.5 py-0.5 text-[11px] font-mono font-bold uppercase tracking-wider mb-3 ${pillClass}`}
+                        >
+                          {card.badge}
+                        </span>
+                        <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight leading-tight text-white mb-2">
+                          {card.title}
+                        </h3>
+                        <p className="text-sm font-medium text-neutral-300 leading-relaxed">
+                          {card.description}
+                        </p>
+                      </div>
+
+                      <div className="pt-4 border-t border-white/15">
+                        <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#FFD700] group-hover:text-white transition-colors">
+                          VIEW SPECS -&gt;
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                </article>
-              </ScrollReveal>
-            );
-          })}
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
         </section>
 
         {/* WHY CHOOSE US SECTION */}
@@ -453,7 +430,7 @@ export default function HomeClient({
             aria-label="Industrial Capacity"
             className="bg-white border-2 border-black shadow-[6px_6px_0_#000] overflow-hidden rounded-none"
           >
-            {/* Header — Keeps xl:flex-row safety for zero collision at 1024x768 */}
+            {/* Header - Keeps xl:flex-row safety for zero collision at 1024x768 */}
             <div className="p-6 md:p-8 lg:p-10 border-b-2 border-black flex flex-col xl:flex-row xl:items-center justify-between gap-4 xl:gap-8">
               <div className="flex flex-col xl:flex-row xl:items-center gap-2.5 xl:gap-6 min-w-0 flex-1">
                 <h2 className="shrink-0 text-3xl sm:text-4xl xl:text-5xl font-black uppercase tracking-tighter text-black">
@@ -483,100 +460,95 @@ export default function HomeClient({
             </div>
 
             {/* 2 Flagship Press Cards */}
-            <div className="grid grid-cols-1 lg:grid-cols-2">
-              {machinery.map((mach, index) => {
-                const isMagenta = index % 2 !== 0;
-                const machAccentColor = isMagenta ? "#EC008C" : "#00B7EB";
-                const primaryPillClass = isMagenta
-                  ? "bg-[#EC008C] text-white"
-                  : "bg-[#00B7EB] text-black";
-                const pressTitle =
-                  mach.machineName || mach.pressName || "Industrial Press";
+            <div className="p-4 md:p-0">
+              <p className="md:hidden font-mono text-[11px] font-bold uppercase tracking-wider text-neutral-700 mb-3">
+                SWIPE TO EXPLORE -&gt;
+              </p>
 
-                return (
-                  <article
-                    key={mach._id || index}
-                    className={`flex flex-col justify-between group bg-white ${
-                      index % 2 === 0
-                        ? "lg:border-r-2 lg:border-black border-b-2 lg:border-b-0 border-black"
-                        : ""
-                    }`}
-                  >
-                    {/* Press Photo */}
-                    <div className="relative h-64 sm:h-72 lg:h-80 overflow-hidden bg-[#EDEDEA] border-b border-black/15 [contain:content]">
-                      <div className="w-full h-full smooth-gpu-zoom">
-                        <ResponsiveImage
-                          basePath={
-                            mach.imageUrl || mach.placeholderImageUrl || ""
-                          }
-                          has1200={Boolean(mach.has1200)}
-                          alt={mach.alt || pressTitle}
-                          sizes="(max-width: 1024px) 100vw, 50vw"
-                          className="w-full h-full object-cover object-center smooth-gpu-filter"
+              <div className="flex md:grid md:grid-cols-2 overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-4 md:gap-0 pb-3 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                {machinery.map((mach, index) => {
+                  const isMagenta = index % 2 !== 0;
+                  const machAccentColor = isMagenta ? "#EC008C" : "#00B7EB";
+                  const primaryPillClass = isMagenta
+                    ? "bg-[#EC008C] text-white"
+                    : "bg-[#00B7EB] text-black";
+                  const pressTitle =
+                    mach.machineName || mach.pressName || "Industrial Press";
+
+                  return (
+                    <Link
+                      key={mach._id || index}
+                      href="/machinery"
+                      className={`w-[82vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none flex flex-col justify-between group bg-white border-2 border-black md:border-0 ${
+                        index % 2 === 0 ? "md:border-r-2 md:border-black" : ""
+                      }`}
+                    >
+                      {/* Press Photo */}
+                      <div className="relative h-64 sm:h-72 lg:h-80 overflow-hidden bg-[#EDEDEA] border-b border-black/15 [contain:content]">
+                        <div className="w-full h-full smooth-gpu-zoom">
+                          <ResponsiveImage
+                            basePath={
+                              mach.imageUrl || mach.placeholderImageUrl || ""
+                            }
+                            has1200={Boolean(mach.has1200)}
+                            alt={mach.alt || pressTitle}
+                            sizes="(max-width: 768px) 82vw, 50vw"
+                            className="w-full h-full object-cover object-center smooth-gpu-filter"
+                          />
+                        </div>
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-20 group-hover:mix-blend-multiply transition-opacity duration-300 ease-out"
+                          style={{ backgroundColor: machAccentColor }}
                         />
                       </div>
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-20 group-hover:mix-blend-multiply transition-opacity duration-300 ease-out"
-                        style={{ backgroundColor: machAccentColor }}
-                      />
-                    </div>
 
-                    {/* Resting Color Bar + Crisp Spec Content */}
-                    <div className="flex flex-col flex-1">
-                      <div
-                        aria-hidden="true"
-                        className="h-1.5 w-full"
-                        style={{ backgroundColor: machAccentColor }}
-                      />
+                      {/* Resting Color Bar + Crisp Spec Content */}
+                      <div className="flex flex-col flex-1">
+                        <div
+                          aria-hidden="true"
+                          className="h-1.5 w-full"
+                          style={{ backgroundColor: machAccentColor }}
+                        />
 
-                      <div className="p-5 sm:p-6 md:p-8 flex flex-col justify-between flex-1 gap-5">
-                        <div>
-                          <ul className="flex flex-wrap gap-2 mb-3.5">
-                            {mach.technicalSpecs?.map((spec, i) => (
-                              <li
-                                key={i}
-                                className={`text-[11px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 border border-black ${
-                                  i === 0
-                                    ? primaryPillClass
-                                    : i === 1
-                                      ? "bg-[#FFD700] text-black"
-                                      : "bg-[#F6F5F0] text-black border-black/25"
-                                }`}
-                              >
-                                {spec}
-                              </li>
-                            ))}
-                          </ul>
+                        <div className="p-5 sm:p-6 md:p-8 flex flex-col justify-between flex-1 gap-5">
+                          <div>
+                            <ul className="flex flex-wrap gap-2 mb-3.5">
+                              {mach.technicalSpecs?.map((spec, i) => (
+                                <li
+                                  key={i}
+                                  className={`text-[11px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 border border-black ${
+                                    i === 0
+                                      ? primaryPillClass
+                                      : i === 1
+                                        ? "bg-[#FFD700] text-black"
+                                        : "bg-[#F6F5F0] text-black border-black/25"
+                                  }`}
+                                >
+                                  {spec}
+                                </li>
+                              ))}
+                            </ul>
 
-                          <h3 className="text-xl sm:text-2xl md:text-3xl font-black uppercase tracking-tight leading-tight text-black mb-1.5 break-words">
-                            {pressTitle}
-                          </h3>
-                          <p className="text-sm sm:text-base font-medium text-neutral-700">
-                            {mach.capacity}
-                          </p>
-                        </div>
+                            <h3 className="text-xl sm:text-2xl md:text-3xl font-black uppercase tracking-tight leading-tight text-black mb-1.5 break-words">
+                              {pressTitle}
+                            </h3>
+                            <p className="text-sm sm:text-base font-medium text-neutral-700">
+                              {mach.capacity}
+                            </p>
+                          </div>
 
-                        <div className="pt-4 border-t border-black/15 flex flex-wrap items-center gap-3">
-                          <Link
-                            href="/machinery"
-                            className="min-h-11 inline-flex items-center justify-center gap-1.5 border-2 border-black bg-white text-black hover:bg-[#111114] hover:text-white px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider transition-colors"
-                          >
-                            <span>FULL FLEET</span>
-                            <span aria-hidden="true">&rarr;</span>
-                          </Link>
-                          <Link
-                            href={`/quote?machine=${encodeURIComponent(pressTitle)}`}
-                            className="min-h-11 inline-flex items-center justify-center gap-1.5 border-2 border-black bg-[#FFD700] text-black hover:bg-[#00B7EB] hover:text-black px-4 py-2 font-mono text-xs font-black uppercase tracking-wider shadow-[2px_2px_0_#000] transition-colors"
-                          >
-                            <span>BOOK THIS PRESS</span>
-                          </Link>
+                          <div className="pt-4 border-t border-black/15">
+                            <span className="font-mono text-xs font-black uppercase tracking-wider text-black group-hover:underline decoration-2 underline-offset-4">
+                              VIEW FULL FLEET -&gt;
+                            </span>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  </article>
-                );
-              })}
+                    </Link>
+                  );
+                })}
+              </div>
             </div>
           </section>
         </ScrollReveal>

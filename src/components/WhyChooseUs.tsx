@@ -2,6 +2,10 @@ import React from "react";
 import Link from "next/link";
 import AnimatedStatCounter from "./AnimatedStatCounter";
 import ScrollReveal from "./ScrollReveal";
+import {
+  DEDICATED_SERVICE_LINKS,
+  GEO_PLANT_SUMMARY,
+} from "@/data/geoAndServices";
 
 interface MetricBlockConfig {
   id: string;
@@ -88,13 +92,34 @@ export function WhyChooseUs({ className = "" }: WhyChooseUsProps) {
                 </h2>
 
                 <p className="text-base sm:text-lg font-medium text-neutral-800 leading-relaxed">
-                  Operating from our 18,000 sq. ft. facility in Bamunimaidam,
-                  Guwahati, Aurora Fine Arts runs commercial offset, web,
-                  digital, and automated bindery lines completely in-house.
-                  Publishers, institutions, and brands across Northeast India
-                  rely on us for consistent color accuracy and on-time bulk
-                  delivery.
+                  {GEO_PLANT_SUMMARY}
                 </p>
+
+                <div className="mt-6 pt-5 border-t border-black/15">
+                  <span className="block font-mono text-[11px] font-bold uppercase tracking-wider text-neutral-600 mb-2.5">
+                    5 DEDICATED SERVICE LINES
+                  </span>
+                  <nav
+                    aria-label="Dedicated Printing Service Lines"
+                    className="flex flex-wrap gap-2"
+                  >
+                    {DEDICATED_SERVICE_LINKS.map((item) => (
+                      <Link
+                        key={item.slug}
+                        href={item.href}
+                        className="inline-flex items-center gap-1.5 border-2 border-black bg-[#F6F5F0] hover:bg-[#FFD700] text-black px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider transition-colors"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="w-2 h-2 shrink-0 border border-black/40"
+                          style={{ backgroundColor: item.accentColor }}
+                        />
+                        <span>{item.title}</span>
+                        <span aria-hidden="true">-&gt;</span>
+                      </Link>
+                    ))}
+                  </nav>
+                </div>
               </div>
 
               <div className="pt-5 border-t border-black/15 flex flex-wrap items-center justify-between gap-4">

@@ -5,6 +5,7 @@ export interface MachineryItem {
   name: string;
   machineName: string;
   pressName?: string;
+  alt?: string;
   fileName?: string;
   capacity: string;
   outputLine?: string;

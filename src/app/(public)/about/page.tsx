@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "About Us | Aurora Fine Arts",
     description:
-      "Over 30+ years of commercial printing heritage across Northeast India — 18,000 sq. ft. pressroom and 100+ skilled personnel in Guwahati.",
+      "Over 30 years of commercial printing in Northeast India, with an 18,000 sq. ft. pressroom and 100+ skilled personnel in Bamunimaidam, Guwahati.",
     url: "/about",
     type: "website",
   },
@@ -50,7 +50,7 @@ const TIMELINE_MILESTONES: TimelineMilestone[] = [
       "Commissioning of permanent industrial press premises at Bamunimaidam Industrial Estate, Guwahati.",
   },
   {
-    year: "1995–1996",
+    year: "1995 to 1996",
     title: "OFFSET DIVISION EXPANSION",
     code: "INDUSTRIAL SCALE",
     cmykChannel: "Y",
@@ -158,8 +158,8 @@ export default function AboutPage() {
                 </h1>
 
                 <p className="text-base sm:text-lg md:text-xl font-medium text-neutral-800 leading-relaxed max-w-2xl">
-                  Founded and led by Munin Misra and Uddhab Pathak—both trained
-                  in Printing Technology and Economics—Aurora Fine Arts operates
+                  Founded and led by Munin Misra and Uddhab Pathak (both trained
+                  in Printing Technology and Economics), Aurora Fine Arts operates
                   an 18,000 sq. ft. plant in Bamunimaidam with 100+ skilled
                   specialists serving every North Eastern state.
                 </p>
@@ -279,7 +279,7 @@ export default function AboutPage() {
 
               <div className="p-6 sm:p-8 md:p-10">
                 <div className="inline-block border-2 border-black px-3 py-1 mb-5 bg-[#FFD700] text-black font-mono text-xs font-black uppercase tracking-wider">
-                  1992 — PRESENT
+                  1992 TO PRESENT
                 </div>
 
                 <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tighter leading-none text-black mb-5">
@@ -293,10 +293,10 @@ export default function AboutPage() {
                     end-to-end printing houses.
                   </p>
                   <p>
-                    Every stage—from thermal CTP platesetting and 4-colour
+                    Every stage, from thermal CTP platesetting and 4-colour
                     Komori offset to reel-fed web printing and 6-clamp
-                    bindery—runs under one roof in Bamunimaidam for dependable
-                    quality and fast turnaround.
+                    bindery, runs under one roof in Bamunimaidam for dependable
+                    quality and steady turnaround.
                   </p>
                 </div>
 
@@ -313,7 +313,7 @@ export default function AboutPage() {
                       1993
                     </div>
                     <div className="py-2 px-1 bg-[#FFD700] text-black text-center border-r border-black">
-                      95–96
+                      95/96
                     </div>
                     <div className="py-2 px-1 bg-[#111114] text-white text-center">
                       NOW
