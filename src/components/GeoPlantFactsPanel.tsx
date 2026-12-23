@@ -19,6 +19,12 @@ export interface GeoPlantFactsPanelProps {
   className?: string;
 }
 
+function normalizeBadgeContrast(badgeClass: string): string {
+  return badgeClass
+    .replace(/bg-\[#EC008C\]/gi, "bg-[#C40074]")
+    .replace(/bg-\[#00B7EB\]\s+text-white/gi, "bg-[#00B7EB] text-[#111114]");
+}
+
 export default function GeoPlantFactsPanel({
   variant = "home",
   showSummary = true,
@@ -131,7 +137,7 @@ export default function GeoPlantFactsPanel({
                   <div className="p-4 flex flex-col justify-between flex-1 gap-3">
                     <div>
                       <span
-                        className={`inline-block border border-black px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider mb-2 ${item.badgeClass}`}
+                        className={`inline-block border border-black px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider mb-2 ${normalizeBadgeContrast(item.badgeClass)}`}
                       >
                         {item.badge}
                       </span>

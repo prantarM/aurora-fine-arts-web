@@ -98,7 +98,7 @@ const CORE_CAPABILITY_FALLBACKS: HomeServiceItem[] = [
 
 function getAccentBadgeClass(hex: string): string {
   if (hex === "#EC008C" || hex === "#E30066") {
-    return "bg-[#EC008C] text-white";
+    return "bg-[#C40074] text-white";
   }
   if (hex === "#FFD700") {
     return "bg-[#FFD700] text-black";
@@ -377,11 +377,7 @@ export default function HomeClient({
                           basePath={card.image}
                           has1200={card.has1200}
                           alt={card.alt}
-                          sizes={
-                            index === 2
-                              ? "(max-width: 768px) 82vw, 33vw"
-                              : "(max-width: 768px) 82vw, 33vw"
-                          }
+                          sizes="(max-width: 767px) 82vw, (max-width: 1024px) 50vw, 33vw"
                           className="w-full h-full object-cover object-center smooth-gpu-filter"
                         />
                       </div>
@@ -470,7 +466,7 @@ export default function HomeClient({
                   const isMagenta = index % 2 !== 0;
                   const machAccentColor = isMagenta ? "#EC008C" : "#00B7EB";
                   const primaryPillClass = isMagenta
-                    ? "bg-[#EC008C] text-white"
+                    ? "bg-[#C40074] text-white"
                     : "bg-[#00B7EB] text-black";
                   const pressTitle =
                     mach.machineName || mach.pressName || "Industrial Press";
@@ -492,7 +488,7 @@ export default function HomeClient({
                             }
                             has1200={Boolean(mach.has1200)}
                             alt={mach.alt || pressTitle}
-                            sizes="(max-width: 768px) 82vw, 50vw"
+                            sizes="(max-width: 767px) 82vw, 50vw"
                             className="w-full h-full object-cover object-center smooth-gpu-filter"
                           />
                         </div>

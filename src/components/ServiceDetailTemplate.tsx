@@ -48,6 +48,12 @@ export interface ServiceDetailConfig {
   buyerQuestions: QaItem[];
 }
 
+function normalizeBadgeContrast(badgeClass: string): string {
+  return badgeClass
+    .replace(/bg-\[#EC008C\]/gi, "bg-[#C40074]")
+    .replace(/bg-\[#00B7EB\]\s+text-white/gi, "bg-[#00B7EB] text-[#111114]");
+}
+
 export default function ServiceDetailTemplate({
   config,
 }: {
@@ -149,7 +155,7 @@ export default function ServiceDetailTemplate({
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div className="max-w-4xl">
                 <span
-                  className={`inline-block border border-black font-mono text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 mb-3 ${config.badgeClass}`}
+                  className={`inline-block border border-black font-mono text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 mb-3 ${normalizeBadgeContrast(config.badgeClass)}`}
                 >
                   {config.badge}
                 </span>
@@ -339,7 +345,7 @@ export default function ServiceDetailTemplate({
           <div className="border-2 border-black bg-white shadow-[5px_5px_0_#000] overflow-hidden flex flex-col">
             <div className="h-1.5 w-full bg-[#EC008C]" aria-hidden="true" />
             <div className="p-5 sm:p-7 flex-1">
-              <span className="inline-block border border-black bg-[#EC008C] text-white font-mono text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 mb-3">
+              <span className="inline-block border border-black bg-[#C40074] text-white font-mono text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 mb-3">
                 SUBSTRATES &amp; POST-PRESS
               </span>
               <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-black mb-4">
@@ -449,7 +455,7 @@ export default function ServiceDetailTemplate({
                 <div className="p-4 flex flex-col justify-between flex-1 gap-3">
                   <div>
                     <span
-                      className={`inline-block border border-black px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider mb-2 ${sibling.badgeClass}`}
+                      className={`inline-block border border-black px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider mb-2 ${normalizeBadgeContrast(sibling.badgeClass)}`}
                     >
                       {sibling.badge}
                     </span>

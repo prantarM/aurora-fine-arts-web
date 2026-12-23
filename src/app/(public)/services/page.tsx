@@ -77,7 +77,7 @@ export const CORE_MANUFACTURING_SERVICES: ServiceCardItem[] = [
     imageUrl: "/images/services/02-greeting-cards",
     has1200: false,
     accentColor: "#EC008C",
-    badgeClass: "bg-[#EC008C] text-white",
+    badgeClass: "bg-[#C40074] text-white",
     gridSpan: "col-span-1",
     priority: false,
     sizes: "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw",
@@ -157,7 +157,7 @@ export const CORE_MANUFACTURING_SERVICES: ServiceCardItem[] = [
     imageUrl: "/images/services/06-institutional-periodicals",
     has1200: true,
     accentColor: "#EC008C",
-    badgeClass: "bg-[#EC008C] text-white",
+    badgeClass: "bg-[#C40074] text-white",
     gridSpan: "col-span-1 xl:col-span-2",
     priority: false,
     sizes: "(max-width: 768px) 100vw, 50vw",
@@ -188,7 +188,7 @@ export const EXTENDED_CAPABILITIES: ExtendedCapabilitySpec[] = [
   {
     code: "LABELS & TAGS",
     accentColor: "#EC008C",
-    badgeClass: "bg-[#EC008C] text-white",
+    badgeClass: "bg-[#C40074] text-white",
     title: "LABELS, STICKERS & VOUCHERS",
     description:
       "Chromo art stickers, product labels, event badges, certificates, and numbered security vouchers.",

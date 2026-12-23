@@ -18,7 +18,7 @@ const NAV_LINKS = [
   {
     label: "About",
     href: "/about",
-    hoverClasses: "hover:bg-[#EC008C] hover:text-white",
+    hoverClasses: "hover:bg-[#C40074] hover:text-white",
   },
   {
     label: "Services",
@@ -33,7 +33,7 @@ const NAV_LINKS = [
   {
     label: "Contact",
     href: "/contact",
-    hoverClasses: "hover:bg-[#EC008C] hover:text-white",
+    hoverClasses: "hover:bg-[#C40074] hover:text-white",
   },
   {
     label: "Request Quote",
@@ -174,7 +174,7 @@ export default function Footer() {
               >
                 <div
                   aria-hidden="true"
-                  className="w-11 h-11 shrink-0 bg-[#EC008C] text-white border border-black flex items-center justify-center"
+                  className="w-11 h-11 shrink-0 bg-[#C40074] text-white border border-black flex items-center justify-center"
                 >
                   <svg
                     viewBox="0 0 24 24"
